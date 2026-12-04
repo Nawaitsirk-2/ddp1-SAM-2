@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Beri Nilai" %} · {{ doc.student.display_name }}{% endblock %}
+{% block page_name %}{% trans "Beri Nilai" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_detail' doc.quiz.pk %}">{{ doc.quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{{ doc.student.display_name }}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_detail' doc.quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke" %} {{ doc.quiz.title }}</a>
+
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ doc.quiz.section.course.code }} · {{ doc.quiz.title }}</div>
+    <h1>{% trans "Penilaian" %} · {{ doc.student.display_name }}</h1>
+    <p class="subtitle">NPM: {{ doc.student.npm_nip|default:doc.student.username }} · {% trans "Nilai maksimum:" %} {{ doc.quiz.max_score|score }}</p>
+  </div>
+  <div class="page-actions">
+    {{ doc|doc_badge }}
+    <a href="{% url 'workspace_edit' doc.pk %}" class="btn btn-soft"><i class="bi bi-pen"></i>{% trans "Buka Ruang Koreksi" %}</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-head">
+        <h3><i class="bi bi-file-earmark-pdf me-2 text-primary"></i>{% trans "Pratinjau Dokumen Asli" %}</h3>
+        <a href="{% url 'document_file' doc.pk %}" target="_blank" class="btn btn-light-k btn-sm"><i class="bi bi-box-arrow-up-right"></i>{% trans "Tab Baru" %}</a>
+      </div>
+      <div class="card-body-k">
+        <div class="doc-preview">
+          {% if doc.is_image %}
+            <img src="{% url 'document_file' doc.pk %}" alt="{{ doc.student.display_name }}">
+          {% else %}
+            <iframe src="{% url 'document_file' doc.pk %}" title="{{ doc.student.display_name }}"></iframe>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5 d-flex flex-column gap-3">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Input & Revisi Nilai" %}</h2>
+      <form method="post" data-loading>{% csrf_token %}
+        {% if rubric_rows %}
+        <div class="p-3 rounded-3 mb-3" style="background:var(--blue-softer);border:1px solid #BFD3FB">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong class="small text-primary">{% trans "Rubrik Penilaian" %}</strong>
+            <span class="small text-muted">{% trans "Otomatis menjumlah ke nilai" %}</span>
+          </div>
+          {% for r in rubric_rows %}
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <label class="small mb-0 flex-grow-1" for="rub_{{ r.item.pk }}">
+              <strong>{{ r.item.title }}</strong> <span class="text-muted">({% trans "maks." %} {{ r.item.max_points|score }})</span>
+              {% if r.item.description %}<div class="text-muted" style="font-size:.72rem">{{ r.item.description }}</div>{% endif %}
+            </label>
+            <input id="rub_{{ r.item.pk }}" name="rubric_{{ r.item.pk }}" type="number" step="0.01" min="0" max="{{ r.item.max_points }}" value="{{ r.points }}" class="form-control form-control-sm rubric-input" style="width:92px">
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.score.id_for_label }}">{{ form.score.label }}</label>
+          {{ form.score }}
+          <div class="form-text">{% trans "Nilai maksimum kuis:" %} {{ doc.quiz.max_score|score }}</div>
+          {% for e in form.score.errors %}<div class="invalid-msg"><i class="bi bi-exclamation-circle"></i>{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.feedback.id_for_label }}">{{ form.feedback.label }}</label>
+          {{ form.feedback }}
+          {% for e in form.feedback.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>
+          {{ form.reason }}
+          {% if doc.is_published %}
+            <div class="form-text text-danger">{% trans "Hasil sudah dipublikasikan. Perubahan nilai akan langsung terlihat oleh mahasiswa dan tercatat sebagai Koreksi oleh asdos." %}</div>
+          {% endif %}
+          {% for e in form.reason.errors %}<div class="invalid-msg"><i class="bi bi-exclamation-circle"></i>{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary" data-loading-text="{% trans 'Menyimpan…' %}"><i class="bi bi-check2-circle"></i><span class="btn-label">{% trans "Simpan Nilai" %}</span></button>
+          {% if not doc.is_published %}
+          <button type="submit" name="publish_now" value="1" class="btn btn-success"><i class="bi bi-broadcast"></i>{% trans "Simpan & Publikasikan" %}</button>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    {% if doc.revisions.all %}
+    <div class="card-k">
+      <h2 class="h6 mb-3"><i class="bi bi-clock-history me-2 text-primary"></i>{% trans "Riwayat Perubahan Nilai" %}</h2>
+      <ul class="timeline">
+        {% for r in doc.revisions.all %}
+        <li class="{{ r.source }}">
+          <div class="t-head">
+            {{ r|revision_badge }}
+            <span class="text-muted">{{ r.created_at|date:"j M Y H:i" }}</span>
+          </div>
+          <div class="t-score">{{ r.old_score|score }} &rarr; {{ r.new_score|score }}</div>
+          <div class="t-reason">{{ r.reason }}{% if r.revised_by %} · {% trans "oleh" %} {{ r.revised_by.display_name }}{% endif %}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+<script>
+document.querySelectorAll('input[type=number],input[type=text],textarea').forEach(i=>i.classList.add('form-control'));
+const rubInputs = document.querySelectorAll('.rubric-input');
+const scoreInput = document.getElementById('{{ form.score.id_for_label }}');
+if (rubInputs.length && scoreInput) {
+  rubInputs.forEach(inp => inp.addEventListener('input', () => {
+    let sum = 0, any = false;
+    rubInputs.forEach(x => { const v = parseFloat(x.value); if (!isNaN(v)) { sum += v; any = true; } });
+    if (any) scoreInput.value = sum.toFixed(2);
+  }));
+}
+</script>
+{% endblock %}

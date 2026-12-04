@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Rubrik Penilaian" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Rubrik Penilaian" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_detail' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{% trans "Rubrik" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_detail' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke" %} {{ quiz.title }}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Nilai Maksimum Kuis" %} {{ quiz.max_score|score }}</div>
+    <h1>{% trans "Rubrik Penilaian" %} · {{ quiz.title }}</h1>
+    <p class="subtitle">{% trans "Susun komponen penilaian agar input nilai di halaman koreksi lebih cepat dan konsisten." %}</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-head">
+        <h3>{% trans "Daftar Komponen Rubrik" %}</h3>
+        <span class="badge-status {% if total_points == quiz.max_score %}badge-success{% else %}badge-info{% endif %}">
+          {% trans "Total poin:" %} {{ total_points|score }} / {{ quiz.max_score|score }}
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table class="table-k table-stack">
+          <thead><tr><th>{% trans "Komponen" %}</th><th>{% trans "Kriteria" %}</th><th>{% trans "Poin Maks." %}</th><th></th></tr></thead>
+          <tbody>
+            {% for item in items %}
+            <tr>
+              <td data-label="{% trans 'Komponen' %}" class="fw-600">{{ item.title }}</td>
+              <td data-label="{% trans 'Kriteria' %}" class="small text-muted">{{ item.description|default:"–" }}</td>
+              <td data-label="{% trans 'Poin Maks.' %}" class="fw-600">{{ item.max_points|score }}</td>
+              <td data-label="" class="actions">
+                <form method="post" action="{% url 'rubric_delete' item.pk %}">{% csrf_token %}
+                  <button class="btn btn-soft-red btn-sm"><i class="bi bi-trash"></i>{% trans "Hapus" %}</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="4">{% trans "Belum ada komponen rubrik. Tambahkan komponen di sebelah kanan." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Tambah Komponen Rubrik" %}</h2>
+      <form method="post" data-loading>{% csrf_token %}
+        {% for f in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+          {{ f }}
+          {% for e in f.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary w-100" data-loading-text="{% trans 'Menyimpan…' %}"><i class="bi bi-plus-lg"></i><span class="btn-label">{% trans "Tambah Komponen" %}</span></button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('input').forEach(i=>i.classList.add('form-control'));</script>
+{% endblock %}

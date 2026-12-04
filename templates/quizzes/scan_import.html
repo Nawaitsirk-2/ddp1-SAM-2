@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Impor Scan ADF" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Impor Scan ADF" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_detail' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{% trans "Impor Scan ADF" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_detail' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke" %} {{ quiz.title }}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</div>
+    <h1>{% trans "Impor Banyak PDF & Pemisahan Otomatis (ADF)" %}</h1>
+    <p class="subtitle">{% trans "Unggah satu atau beberapa file PDF/gambar hasil pemindai. Sistem membaca kode QR pada tiap halaman (atau mencocokkan nama file dengan NPM) lalu memisahkannya per mahasiswa." %}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'quiz_answer_sheets' quiz.pk %}" class="btn btn-soft"><i class="bi bi-qr-code"></i>{% trans "Unduh Lembar QR" %}</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Unggah File Hasil Pindai" %}</h2>
+      <form method="post" enctype="multipart/form-data" data-loading>{% csrf_token %}
+        <div class="mb-3">
+          <div class="drop-zone">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <div class="fw-600 mt-1">{% trans "Pilih atau seret file PDF / foto ke sini" %}</div>
+            <div class="small text-muted">{% trans "Mendukung banyak file sekaligus (PDF, JPG, PNG)" %}</div>
+            <div class="file-names"></div>
+            {{ form.files }}
+          </div>
+          {% for e in form.files.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form.replace_existing }}
+          <label class="form-check-label" for="{{ form.replace_existing.id_for_label }}">{{ form.replace_existing.label }}</label>
+        </div>
+
+        <button class="btn btn-primary w-100" data-loading-text="{% trans 'Memproses & memindai QR…' %}">
+          <i class="bi bi-upc-scan"></i><span class="btn-label">{% trans "Proses & Pisahkan Dokumen" %}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    {% if summary %}
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Hasil Pemrosesan" %}</h2>
+      <dl class="dl-k mb-3">
+        <dt>{% trans "Dokumen baru dibuat" %}</dt><dd class="text-success">{{ summary.created|length }} {% trans "mahasiswa" %}</dd>
+        <dt>{% trans "Dokumen diperbarui" %}</dt><dd class="text-primary">{{ summary.replaced|length }} {% trans "mahasiswa" %}</dd>
+        <dt>{% trans "Dilewati (sudah ada)" %}</dt><dd>{{ summary.skipped|length }} {% trans "mahasiswa" %}</dd>
+        <dt>{% trans "Halaman tidak dikenali" %}</dt><dd class="{% if unassigned %}text-danger{% endif %}">{{ unassigned|length }} {% trans "halaman" %}</dd>
+      </dl>
+
+      {% if by_filename %}
+      <div class="alert-k alert-info">
+        <i class="bi bi-info-circle"></i>
+        <div><strong>{% trans "Cocok lewat nama file:" %}</strong>
+          {% for fname, st in by_filename %}{{ fname }} &rarr; {{ st.display_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if unassigned %}
+      <div class="small fw-600 text-danger mb-2">{% trans "Halaman yang perlu diunggah manual:" %}</div>
+      <ul class="small ps-3 mb-3">
+        {% for fname, pno, reason in unassigned %}
+        <li>{{ fname }} ({% trans "halaman" %} {{ pno }}): {{ reason }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <a href="{% url 'quiz_detail' quiz.pk %}" class="btn btn-primary btn-sm">{% trans "Lihat Daftar Mahasiswa" %}</a>
+    </div>
+    {% else %}
+    <div class="card-k">
+      <h2 class="h6 mb-2">{% trans "Cara Kerja Pemisahan Otomatis" %}</h2>
+      <ol class="small text-muted ps-3 mb-0 d-flex flex-column gap-2">
+        <li>{% trans "Cetak Lembar Jawaban Ber-QR untuk kuis ini dan bagikan ke mahasiswa." %}</li>
+        <li>{% trans "Setelah kuis selesai, pindai seluruh tumpukan kertas dengan mesin pemindai ADF (atau foto/PDF satuan)." %}</li>
+        <li>{% trans "Unggah file PDF hasil pindai di samping. Setiap halaman ber-QR otomatis masuk ke akun mahasiswa masing-masing; halaman lanjutan tanpa QR ikut ke mahasiswa sebelumnya." %}</li>
+        <li>{% trans "Untuk file tanpa QR, beri nama file sesuai NPM atau username (mis. 2606800001.pdf)." %}</li>
+      </ol>
+    </div>
+    {% endif %}
+  </div>
+</div>
+<script>document.querySelectorAll('input[type=checkbox]').forEach(i=>i.classList.add('form-check-input'));</script>
+{% endblock %}

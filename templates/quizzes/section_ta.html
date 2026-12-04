@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{{ section.course.name }} · {% trans "Kelas" %} {{ section.name }}{% endblock %}
+{% block page_name %}{% trans "Kelas" %} {{ section.name }}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'ta_classes' %}">{% trans "Kelas yang Diampu" %}</a><span class="sep">/</span>
+  <span class="current">{{ section.course.code }} · {% trans "Kelas" %} {{ section.name }}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'ta_classes' %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Semua kelas yang diampu" %}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ section.course.code }} · {{ section.term }}</div>
+    <h1>{{ section.course.name }} · {% trans "Kelas" %} {{ section.name }}</h1>
+    <p class="subtitle">{{ students|length }} {% trans "mahasiswa terdaftar" %} · {{ quizzes|length }} {% trans "kuis dibuat" %}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{% url 'quiz_create' section.pk %}"><i class="bi bi-plus-lg"></i>{% trans "Buat Kuis Baru" %}</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-head">
+        <h3><i class="bi bi-clipboard2-check me-2 text-primary"></i>{% trans "Daftar Kuis" %}</h3>
+        <span class="hint">{% trans "Klik kuis untuk unggah lembar & koreksi" %}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table-k table-stack">
+          <thead><tr><th>{% trans "Judul Kuis" %}</th><th>{% trans "Maks. Nilai" %}</th><th>{% trans "Unggah / Dinilai / Terbit" %}</th><th>{% trans "Dibuat" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for q in quizzes %}
+            <tr>
+              <td data-label="{% trans 'Judul' %}" class="fw-600"><a href="{% url 'quiz_detail' q.pk %}">{{ q.title }}</a></td>
+              <td data-label="{% trans 'Maks.' %}">{{ q.max_score|score }}</td>
+              <td data-label="{% trans 'Progres' %}" class="small">
+                <span class="tag">{{ q.doc_count }} {% trans "diunggah" %}</span>
+                <span class="tag">{{ q.graded_count }} {% trans "dinilai" %}</span>
+                <span class="tag">{{ q.published_count }} {% trans "terbit" %}</span>
+              </td>
+              <td data-label="{% trans 'Dibuat' %}" class="small text-muted">{{ q.created_at|date:"j M Y" }}</td>
+              <td data-label="" class="actions">
+                <a href="{% url 'quiz_stats' q.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Statistik' %}"><i class="bi bi-bar-chart"></i></a>
+                <a href="{% url 'quiz_detail' q.pk %}" class="btn btn-primary btn-sm">{% trans "Kelola" %}</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="5">{% trans "Belum ada kuis di kelas ini. Klik Buat Kuis Baru untuk memulai." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 d-flex flex-column gap-3">
+    <div class="card">
+      <div class="card-head"><h3>{% trans "Asisten Dosen Pengampu" %}</h3></div>
+      <ul class="list-k">
+        {% for t in tas %}
+        <li>
+          <span class="avatar sm">{{ t.display_name|slice:":1"|upper }}</span>
+          <div class="grow">
+            <div class="title">{{ t.display_name }}</div>
+            <div class="sub">{{ t.npm_nip|default:t.username }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>{% trans "Mahasiswa Terdaftar" %}</h3>
+        <span class="hint">{{ students|length }} {% trans "orang" %}</span>
+      </div>
+      <ul class="list-k" style="max-height:360px;overflow-y:auto">
+        {% for st in students %}
+        <li>
+          <span class="avatar sm blue">{{ st.display_name|slice:":1"|upper }}</span>
+          <div class="grow">
+            <div class="title">{{ st.display_name }}</div>
+            <div class="sub mono">{{ st.npm_nip|default:st.username }}</div>
+          </div>
+        </li>
+        {% empty %}
+        <li class="text-muted justify-content-center py-3">{% trans "Belum ada mahasiswa terdaftar." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Tinjau Banding" %}{% endblock %}
+{% block page_name %}{% trans "Tinjau Banding" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'appeal_list' %}">{% trans "Banding" %}</a><span class="sep">/</span>
+  <span class="current">{% trans "Tinjau" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'appeal_list' %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar banding" %}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ doc.quiz.section.course.name }} · {% trans "Kelas" %} {{ doc.quiz.section.name }}</div>
+    <h1>{% trans "Tinjau Banding" %} · {{ appeal.student.display_name }}</h1>
+    <p class="subtitle">{{ doc.quiz.title }} · {% trans "Diajukan" %} {{ appeal.created_at|date:"j M Y H:i" }}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'workspace_edit' doc.pk %}" class="btn btn-soft"><i class="bi bi-pen"></i>{% trans "Buka Ruang Koreksi" %}</a>
+    <a href="{% url 'document_file' doc.pk %}" target="_blank" class="btn btn-light-k"><i class="bi bi-file-earmark-pdf"></i>{% trans "Dokumen Asli" %}</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-k mb-3">
+      <h2 class="h6 mb-3">{% trans "Informasi Mahasiswa & Nilai" %}</h2>
+      <dl class="dl-k mb-3">
+        <dt>{% trans "Mahasiswa" %}</dt><dd>{{ appeal.student.display_name }} ({{ appeal.student.npm_nip|default:appeal.student.username }})</dd>
+        <dt>{% trans "Nilai saat ini" %}</dt><dd><span class="score-pill info">{{ doc.score|score }} <small>/ {{ doc.quiz.max_score|score }}</small></span></dd>
+        <dt>{% trans "Status banding" %}</dt><dd>{{ appeal|appeal_badge }}</dd>
+      </dl>
+      <div class="small text-muted mb-1 fw-600">{% trans "Alasan Banding Mahasiswa" %}</div>
+      <div class="quote red">{{ appeal.reason|linebreaksbr }}</div>
+    </div>
+
+    {% if doc.revisions.all %}
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Riwayat Nilai Sebelumnya" %}</h2>
+      <ul class="timeline">
+        {% for r in doc.revisions.all %}
+        <li class="{{ r.source }}">
+          <div class="t-head">
+            {{ r|revision_badge }}
+            <span class="text-muted">{{ r.created_at|date:"j M Y H:i" }}</span>
+          </div>
+          <div class="t-score">{{ r.old_score|score }} &rarr; {{ r.new_score|score }}</div>
+          <div class="t-reason">{{ r.reason }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Keputusan Asisten Dosen" %}</h2>
+      <form method="post" data-loading>{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">{{ form.decision.label }}</label>
+          <div class="choice-cards">
+            {% for val, label in form.decision.field.choices %}
+            <div class="choice-card">
+              <input type="radio" name="decision" id="dec_{{ val }}" value="{{ val }}" {% if form.decision.value == val %}checked{% endif %} required>
+              <label for="dec_{{ val }}" class="{% if val == 'reject' %}reject{% endif %}">
+                <i class="bi {% if val == 'approve' %}bi-check-circle{% else %}bi-x-circle{% endif %}"></i>
+                <span>{{ label }}</span>
+              </label>
+            </div>
+            {% endfor %}
+          </div>
+          {% for e in form.decision.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3" id="newScoreWrap">
+          <label class="form-label" for="{{ form.new_score.id_for_label }}">{{ form.new_score.label }}</label>
+          {{ form.new_score }}
+          <div class="form-text">{% trans "Nilai maksimum kuis ini:" %} {{ doc.quiz.max_score|score }}</div>
+          {% for e in form.new_score.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.response.id_for_label }}">{{ form.response.label }}</label>
+          {{ form.response }}
+          {% for e in form.response.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary" data-loading-text="{% trans 'Menyimpan…' %}"><i class="bi bi-check2-circle"></i><span class="btn-label">{% trans "Simpan Keputusan" %}</span></button>
+          <a href="{% url 'appeal_list' %}" class="btn btn-light-k">{% trans "Batal" %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('input[type=number],textarea').forEach(i=>i.classList.add('form-control'));
+const toggleScore = () => {
+  const checked = document.querySelector('input[name="decision"]:checked')?.value;
+  document.getElementById('newScoreWrap').style.opacity = checked === 'reject' ? '0.5' : '1';
+};
+document.querySelectorAll('input[name="decision"]').forEach(r => r.addEventListener('change', toggleScore));
+toggleScore();
+</script>
+{% endblock %}

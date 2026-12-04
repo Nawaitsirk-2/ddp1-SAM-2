@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Manajemen Pengguna" %}{% endblock %}
+{% block page_name %}{% trans "Manajemen Pengguna" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Administrator" %}</div>
+    <h1>{% trans "Manajemen Pengguna" %}</h1>
+    <p class="subtitle">{% trans "Kelola akun mahasiswa, asisten dosen, dan status aktivasi pengguna." %}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'admin:accounts_user_changelist' %}" class="btn btn-light-k"><i class="bi bi-shield-lock"></i>{% trans "Admin Django" %}</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card">
+      <form method="get" class="filter-bar">
+        <div class="search input-icon">
+          <i class="bi bi-search"></i>
+          <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari username, nama, atau NPM/NIP…' %}">
+        </div>
+        <select name="role" class="form-select w-auto" aria-label="{% trans 'Filter peran' %}">
+          <option value="">{% trans "Semua peran" %}</option>
+          <option value="student" {% if role == 'student' %}selected{% endif %}>{% trans "Mahasiswa" %}</option>
+          <option value="asdos" {% if role == 'asdos' %}selected{% endif %}>{% trans "Asisten Dosen" %}</option>
+        </select>
+        <button class="btn btn-primary btn-sm">{% trans "Terapkan" %}</button>
+        {% if q or role %}<a href="{% url 'admin_users' %}" class="btn btn-light-k btn-sm">{% trans "Reset" %}</a>{% endif %}
+      </form>
+      <div class="table-wrap">
+        <table class="table-k table-stack">
+          <thead><tr><th>{% trans "Pengguna" %}</th><th>NPM / NIP</th><th>{% trans "Peran" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for u in page_obj %}
+            <tr>
+              <td data-label="{% trans 'Pengguna' %}">
+                <div class="cell-user">
+                  <span class="avatar sm blue">{{ u.display_name|slice:":1"|upper }}</span>
+                  <div><strong>{{ u.display_name }}</strong><span>@{{ u.username }}</span></div>
+                </div>
+              </td>
+              <td data-label="NPM / NIP" class="mono small">{{ u.npm_nip|default:"–" }}</td>
+              <td data-label="{% trans 'Peran' %}">
+                <span class="badge-status {% if u.is_staff %}badge-accent{% elif u.role == 'asdos' %}badge-navy{% else %}badge-info{% endif %}">
+                  {% if u.is_staff %}Admin · {% endif %}{{ u.get_role_display }}
+                </span>
+              </td>
+              <td data-label="{% trans 'Status' %}">
+                {% if u.is_active %}<span class="badge-status badge-success">{% trans "Aktif" %}</span>{% else %}<span class="badge-status badge-muted">{% trans "Nonaktif" %}</span>{% endif %}
+              </td>
+              <td data-label="" class="actions">
+                <a href="{% url 'admin:accounts_user_change' u.pk %}" class="btn btn-light-k btn-sm">{% trans "Ubah" %}</a>
+                {% if u.pk != user.pk %}
+                <form method="post" action="{% url 'admin_user_toggle' u.pk %}">{% csrf_token %}
+                  <button class="btn {% if u.is_active %}btn-soft-red{% else %}btn-soft{% endif %} btn-sm">
+                    {% if u.is_active %}{% trans "Nonaktifkan" %}{% else %}{% trans "Aktifkan" %}{% endif %}
+                  </button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="5">{% trans "Tidak ada pengguna yang cocok." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include 'includes/pagination.html' %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-k">
+      <h2 class="h6 mb-3"><i class="bi bi-person-plus me-2 text-primary"></i>{% trans "Tambah Pengguna Baru" %}</h2>
+      <form method="post" data-loading>{% csrf_token %}
+        {% for f in form %}
+        <div class="mb-3">
+          {% if f.field.widget.input_type == 'checkbox' %}
+            <div class="form-check">
+              {{ f }} <label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+            </div>
+          {% else %}
+            <label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+            {{ f }}
+          {% endif %}
+          {% for e in f.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary w-100" data-loading-text="{% trans 'Menyimpan…' %}"><span class="btn-label">{% trans "Simpan Pengguna" %}</span></button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('form select').forEach(e=>e.classList.add('form-select'));
+document.querySelectorAll('form input:not([type=checkbox])').forEach(e=>e.classList.add('form-control'));
+document.querySelectorAll('form input[type=checkbox]').forEach(e=>e.classList.add('form-check-input'));</script>
+{% endblock %}

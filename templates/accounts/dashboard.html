@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Beranda" %}{% endblock %}
+{% block page_name %}{% trans "Beranda" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative" style="z-index:1">
+    <div>
+      <div class="small text-uppercase fw-bold" style="color:#FF8A93;letter-spacing:.08em">{{ nav_role_label }}</div>
+      <h1>{% blocktrans with name=user.display_name %}Halo, {{ name }}{% endblocktrans %}</h1>
+      <p>{% trans "Pantau aktivitas kuis, dokumen koreksi, nilai terbaru, dan status banding Anda dari satu tempat." %}</p>
+    </div>
+    <div class="hero-actions mt-0">
+      {% if ta_ctx %}
+        <a href="{% url 'ta_quizzes' %}" class="btn btn-light-k"><i class="bi bi-clipboard2-check"></i>{% trans "Kelola Kuis" %}</a>
+      {% endif %}
+      {% if student_ctx %}
+        <a href="{% url 'student_archive' %}" class="btn btn-accent"><i class="bi bi-folder2-open"></i>{% trans "Arsip Kuis" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if ta_ctx %}
+<section class="mb-5">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <div class="page-eyebrow">{% trans "Asisten Dosen" %}</div>
+      <h2 class="h5 mb-0">{% trans "Ringkasan Tugas Mengajar" %}</h2>
+    </div>
+    <a href="{% url 'ta_classes' %}" class="btn btn-soft btn-sm">{% trans "Lihat semua kelas" %} <i class="bi bi-arrow-right"></i></a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon navy"><i class="bi bi-easel2-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Kelas Diampu" %}</div>
+          <div class="stat-value">{{ ta_ctx.sections_count }}</div>
+          <div class="stat-note">{% trans "Semester aktif" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon blue"><i class="bi bi-clipboard2-check-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Kuis Dibuat" %}</div>
+          <div class="stat-value">{{ ta_ctx.quizzes_count }}</div>
+          <div class="stat-note">{% trans "Total seluruh kelas" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon amber"><i class="bi bi-hourglass-split"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Belum Dinilai" %}</div>
+          <div class="stat-value">{{ ta_ctx.ungraded_count }}</div>
+          <div class="stat-note">{% trans "Dokumen menunggu nilai" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon red"><i class="bi bi-inboxes-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Banding Menunggu" %}</div>
+          <div class="stat-value">{{ ta_ctx.pending_appeals_count }}</div>
+          <div class="stat-note">{% trans "Perlu keputusan asdos" %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8">
+      <div class="card mb-3">
+        <div class="card-head">
+          <h3><i class="bi bi-easel2 me-2 text-primary"></i>{% trans "Kelas yang Diampu" %}</h3>
+          <a href="{% url 'ta_classes' %}" class="small fw-600">{% trans "Semua kelas" %}</a>
+        </div>
+        <div class="card-body-k">
+          <div class="row g-3">
+            {% for s in ta_sections %}
+            <div class="col-md-6">
+              <div class="card course-card">
+                <div class="course-band"></div>
+                <div class="course-body">
+                  <div class="course-code">{{ s.course.code }}</div>
+                  <div class="course-name">{{ s.course.name }}</div>
+                  <div class="course-meta">
+                    <span><i class="bi bi-people"></i>{% trans "Kelas" %} {{ s.name }}</span>
+                    <span><i class="bi bi-calendar3"></i>{{ s.term }}</span>
+                    <span><i class="bi bi-file-earmark-text"></i>{{ s.quiz_count }} {% trans "kuis" %} · {{ s.student_count }} {% trans "mhs" %}</span>
+                  </div>
+                </div>
+                <div class="course-foot">
+                  <a href="{% url 'section_detail' s.pk %}" class="btn btn-primary btn-sm flex-grow-1">{% trans "Kelola Kuis" %}</a>
+                  <a href="{% url 'quiz_create' s.pk %}" class="btn btn-soft btn-sm" title="{% trans 'Buat kuis baru' %}"><i class="bi bi-plus-lg"></i></a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="bi bi-pencil-square me-2 text-primary"></i>{% trans "Dokumen Perlu Dikoreksi" %}</h3>
+          <a href="{% url 'ta_archive' %}?status=ungraded" class="small fw-600">{% trans "Lihat semua" %}</a>
+        </div>
+        <ul class="list-k">
+          {% for d in ta_ctx.ungraded_docs %}
+          <li>
+            <div class="avatar sm blue">{{ d.student.display_name|slice:":1"|upper }}</div>
+            <div class="grow">
+              <div class="title">{{ d.student.display_name }} · {{ d.quiz.title }}</div>
+              <div class="sub">{{ d.quiz.section.course.name }} ({% trans "Kelas" %} {{ d.quiz.section.name }})</div>
+            </div>
+            <div class="d-flex gap-1">
+              <a href="{% url 'workspace_edit' d.pk %}" class="btn btn-primary btn-sm">{% trans "Koreksi" %}</a>
+              <a href="{% url 'grade_document' d.pk %}" class="btn btn-light-k btn-sm">{% trans "Nilai" %}</a>
+            </div>
+          </li>
+          {% empty %}
+          <li class="text-muted justify-content-center py-4">{% trans "Semua dokumen yang sudah diunggah telah diberi nilai." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4 d-flex flex-column gap-3">
+      <div class="card">
+        <div class="card-head"><h3>{% trans "Aksi Cepat" %}</h3></div>
+        <div class="card-body-k">
+          <div class="quick-actions">
+            <a class="quick-action" href="{% url 'ta_quizzes' %}"><i class="bi bi-clipboard2-check"></i><span>{% trans "Kelola Kuis" %}</span></a>
+            <a class="quick-action" href="{% url 'ta_archive' %}?status=ungraded"><i class="bi bi-file-earmark-check"></i><span>{% trans "Belum Dinilai" %}</span></a>
+            <a class="quick-action accent" href="{% url 'appeal_list' %}"><i class="bi bi-inboxes"></i><span>{% trans "Tinjau Banding" %}</span></a>
+            <a class="quick-action" href="{% url 'ta_stats_overview' %}"><i class="bi bi-bar-chart"></i><span>{% trans "Statistik Nilai" %}</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>{% trans "Kuis Terbaru" %}</h3>
+          <a href="{% url 'ta_quizzes' %}" class="small fw-600">{% trans "Semua" %}</a>
+        </div>
+        <ul class="list-k">
+          {% for q in ta_ctx.recent_quizzes %}
+          <li>
+            <div class="grow">
+              <div class="title">{{ q.title }}</div>
+              <div class="sub">{{ q.section.course.code }} · {% trans "Kelas" %} {{ q.section.name }}</div>
+            </div>
+            <a href="{% url 'quiz_detail' q.pk %}" class="btn btn-light-k btn-sm">{% trans "Buka" %}</a>
+          </li>
+          {% empty %}
+          <li class="text-muted justify-content-center py-3">{% trans "Belum ada kuis." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>{% trans "Banding Menunggu" %}</h3>
+          <a href="{% url 'appeal_list' %}" class="small fw-600">{% trans "Semua" %}</a>
+        </div>
+        <ul class="list-k">
+          {% for a in ta_ctx.pending_appeals %}
+          <li>
+            <div class="grow">
+              <div class="title">{{ a.student.display_name }}</div>
+              <div class="sub">{{ a.document.quiz.title }} · {{ a.reason|truncatechars:40 }}</div>
+            </div>
+            <a href="{% url 'review_appeal' a.pk %}" class="btn btn-accent btn-sm">{% trans "Tinjau" %}</a>
+          </li>
+          {% empty %}
+          <li class="text-muted justify-content-center py-3">{% trans "Tidak ada banding menunggu." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if student_ctx %}
+<section>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <div class="page-eyebrow">{% trans "Mahasiswa" %}</div>
+      <h2 class="h5 mb-0">{% trans "Ringkasan Akademik Saya" %}</h2>
+    </div>
+    <a href="{% url 'my_classes' %}" class="btn btn-soft btn-sm">{% trans "Lihat semua kelas" %} <i class="bi bi-arrow-right"></i></a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon navy"><i class="bi bi-journal-bookmark-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Kelas Diikuti" %}</div>
+          <div class="stat-value">{{ student_ctx.sections_count }}</div>
+          <div class="stat-note">{% trans "Terdaftar aktif" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon blue"><i class="bi bi-file-earmark-check-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Kuis Dipublikasikan" %}</div>
+          <div class="stat-value">{{ student_ctx.published_count }}</div>
+          <div class="stat-note">{% trans "Siap dilihat & diunduh" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon green"><i class="bi bi-graph-up-arrow"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Rata-rata Pribadi" %}</div>
+          <div class="stat-value">{% if student_ctx.avg_pct != None %}{{ student_ctx.avg_pct|floatformat:1 }}<small>%</small>{% else %}–{% endif %}</div>
+          <div class="stat-note">{% trans "Dari nilai maksimum" %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-xl-3">
+      <div class="card stat-card">
+        <div class="stat-icon red"><i class="bi bi-chat-square-text-fill"></i></div>
+        <div>
+          <div class="stat-label">{% trans "Banding Diproses" %}</div>
+          <div class="stat-value">{{ student_ctx.pending_appeals_count }}</div>
+          <div class="stat-note">{% trans "Menunggu keputusan asdos" %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card mb-3">
+        <div class="card-head">
+          <h3><i class="bi bi-journal-bookmark me-2 text-primary"></i>{% trans "Kelas Saya" %}</h3>
+          <a href="{% url 'my_classes' %}" class="small fw-600">{% trans "Lihat detail" %}</a>
+        </div>
+        <div class="card-body-k">
+          <div class="row g-3">
+            {% for s in student_sections %}
+            <div class="col-md-6">
+              <div class="card course-card">
+                <div class="course-band red"></div>
+                <div class="course-body">
+                  <div class="course-code">{{ s.course.code }}</div>
+                  <div class="course-name">{{ s.course.name }}</div>
+                  <div class="course-meta">
+                    <span><i class="bi bi-people"></i>{% trans "Kelas" %} {{ s.name }}</span>
+                    <span><i class="bi bi-calendar3"></i>{{ s.term }}</span>
+                  </div>
+                </div>
+                <div class="course-foot">
+                  <a href="{% url 'section_detail' s.pk %}" class="btn btn-soft btn-sm flex-grow-1">{% trans "Arsip Kuis Kelas" %}</a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="bi bi-award me-2 text-primary"></i>{% trans "Nilai & Kuis Terbaru" %}</h3>
+          <a href="{% url 'student_archive' %}" class="small fw-600">{% trans "Semua arsip" %}</a>
+        </div>
+        <div class="table-wrap">
+          <table class="table-k table-stack">
+            <thead><tr><th>{% trans "Kuis" %}</th><th>{% trans "Mata Kuliah" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+            <tbody>
+              {% for d in student_ctx.recent_docs %}
+              <tr>
+                <td data-label="{% trans 'Kuis' %}" class="fw-600">{{ d.quiz.title }}</td>
+                <td data-label="{% trans 'Mata Kuliah' %}" class="small text-muted">{{ d.quiz.section.course.name }} ({{ d.quiz.section.name }})</td>
+                <td data-label="{% trans 'Nilai' %}"><span class="score-pill {{ d.score_pct|pct_tone }}">{{ d.score|score }} <small>/ {{ d.quiz.max_score|score }}</small></span></td>
+                <td data-label="{% trans 'Status' %}">{{ d|doc_badge }}</td>
+                <td data-label="" class="actions">
+                  <a href="{% url 'workspace_view' d.pk %}" class="btn btn-soft btn-sm">{% trans "Lihat Koreksi" %}</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr class="empty-row"><td colspan="5">{% trans "Belum ada hasil kuis yang dipublikasikan." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 d-flex flex-column gap-3">
+      <div class="card">
+        <div class="card-head"><h3>{% trans "Aksi Cepat" %}</h3></div>
+        <div class="card-body-k">
+          <div class="quick-actions">
+            <a class="quick-action" href="{% url 'student_archive' %}"><i class="bi bi-folder2-open"></i><span>{% trans "Arsip Kuis" %}</span></a>
+            <a class="quick-action" href="{% url 'student_stats' %}"><i class="bi bi-bar-chart-line"></i><span>{% trans "Statistik Nilai" %}</span></a>
+            <a class="quick-action" href="{% url 'grade_calculator' %}"><i class="bi bi-calculator"></i><span>{% trans "Kalkulator Nilai" %}</span></a>
+            <a class="quick-action accent" href="{% url 'appeal_list' %}"><i class="bi bi-chat-square-text"></i><span>{% trans "Status Banding" %}</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>{% trans "Status Banding Terbaru" %}</h3>
+          <a href="{% url 'appeal_list' %}" class="small fw-600">{% trans "Semua" %}</a>
+        </div>
+        <ul class="list-k">
+          {% for a in student_ctx.recent_appeals %}
+          <li>
+            <div class="grow">
+              <div class="title">{{ a.document.quiz.title }}</div>
+              <div class="sub">{{ a.response|default:a.reason|truncatechars:50 }}</div>
+            </div>
+            {{ a|appeal_badge }}
+          </li>
+          {% empty %}
+          <li class="text-muted justify-content-center py-3">{% trans "Belum ada pengajuan banding." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if not ta_sections and not student_sections %}
+<div class="card">
+  <div class="empty-state">
+    <div class="icon"><i class="bi bi-journal-x"></i></div>
+    <h3>{% trans "Belum terdaftar di kelas mana pun" %}</h3>
+    <p>{% trans "Akun Anda belum terhubung dengan kelas kuliah atau penugasan asisten dosen. Silakan hubungi administrator." %}</p>
+    {% if user.is_staff %}
+      <a href="{% url 'admin:index' %}" class="btn btn-primary">{% trans "Buka Panel Admin" %}</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

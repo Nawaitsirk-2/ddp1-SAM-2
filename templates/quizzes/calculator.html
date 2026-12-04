@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Kalkulator Nilai" %}{% endblock %}
+{% block page_name %}{% trans "Kalkulator Nilai" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Mahasiswa" %}</div>
+    <h1>{% trans "Kalkulator Simulasi Nilai" %}</h1>
+    <p class="subtitle">{% trans "Uji perkiraan nilai akhir dengan menggabungkan nilai kuis yang sudah terbit dan komponen lainnya." %}</p>
+  </div>
+</div>
+{% include 'includes/calculator_widget.html' with show_course=True %}
+{% endblock %}

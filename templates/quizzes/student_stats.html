@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Statistik Nilai Saya" %}{% endblock %}
+{% block page_name %}{% trans "Statistik Nilai" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Mahasiswa" %}</div>
+    <h1>{% trans "Statistik Nilai Pribadi" %}</h1>
+    <p class="subtitle">{% trans "Ringkasan pencapaian nilai kuis Anda di seluruh kelas yang diikuti." %}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'grade_calculator' %}" class="btn btn-soft"><i class="bi bi-calculator"></i>{% trans "Buka Kalkulator Nilai" %}</a>
+  </div>
+</div>
+
+{% if overall %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon blue"><i class="bi bi-graph-up"></i></div><div><div class="stat-label">{% trans "Rata-rata" %}</div><div class="stat-value">{{ overall.avg|floatformat:1 }}<small>%</small></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon green"><i class="bi bi-trophy"></i></div><div><div class="stat-label">{% trans "Tertinggi" %}</div><div class="stat-value">{{ overall.best|floatformat:1 }}<small>%</small></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon red"><i class="bi bi-arrow-down-circle"></i></div><div><div class="stat-label">{% trans "Terendah" %}</div><div class="stat-value">{{ overall.worst|floatformat:1 }}<small>%</small></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon navy"><i class="bi bi-file-earmark-check"></i></div><div><div class="stat-label">{% trans "Kuis Terbit" %}</div><div class="stat-value">{{ overall.n }}</div></div></div></div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-head"><h3>{% trans "Ringkasan per Kelas" %}</h3></div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Mata Kuliah" %}</th><th>{% trans "Kuis Terbit" %}</th><th>{% trans "Rata-rata" %}</th><th>{% trans "Tertinggi" %}</th><th>{% trans "Terendah" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for row in per_sec %}
+        <tr>
+          <td data-label="{% trans 'Mata Kuliah' %}" class="fw-600">{{ row.section.course.name }} · {% trans "Kelas" %} {{ row.section.name }}</td>
+          <td data-label="{% trans 'Kuis' %}">{{ row.count }}</td>
+          <td data-label="{% trans 'Rata-rata' %}">{% if row.avg != None %}{{ row.avg|floatformat:1 }}%{% else %}–{% endif %}</td>
+          <td data-label="{% trans 'Tertinggi' %}">{% if row.best != None %}{{ row.best|floatformat:1 }}%{% else %}–{% endif %}</td>
+          <td data-label="{% trans 'Terendah' %}">{% if row.worst != None %}{{ row.worst|floatformat:1 }}%{% else %}–{% endif %}</td>
+          <td data-label="" class="actions"><a href="{% url 'section_detail' row.section.pk %}" class="btn btn-soft btn-sm">{% trans "Arsip Kelas" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="icon"><i class="bi bi-bar-chart-line"></i></div>
+    <h3>{% trans "Belum ada statistik nilai" %}</h3>
+    <p>{% trans "Statistik pribadi akan muncul setelah asisten dosen memublikasikan hasil kuis Anda." %}</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

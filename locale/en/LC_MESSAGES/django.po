@@ -1,0 +1,1456 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Pilih bahasa"
+msgstr "Select language"
+
+msgid "Buka menu navigasi"
+msgstr "Open navigation menu"
+
+msgid "Navigasi utama"
+msgstr "Main navigation"
+
+msgid "Portal Koreksi Akademik"
+msgstr "Academic Grading Portal"
+
+msgid "Kuis Digital · Sistem Manajemen & Koreksi Kuis Akademik"
+msgstr "Kuis Digital · Digital Quiz Management & Grading System"
+
+msgid "Umum"
+msgstr "General"
+
+msgid "Beranda"
+msgstr "Dashboard"
+
+msgid "Mahasiswa"
+msgstr "Student"
+
+msgid "Asisten Dosen"
+msgstr "Teaching Assistant"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Pengguna"
+msgstr "User"
+
+msgid "Kelas Saya"
+msgstr "My Classes"
+
+msgid "Arsip Kuis"
+msgstr "Quiz Archive"
+
+msgid "Statistik Nilai"
+msgstr "Grade Statistics"
+
+msgid "Kalkulator Nilai"
+msgstr "Grade Calculator"
+
+msgid "Banding"
+msgstr "Appeals"
+
+msgid "Kelas yang Diampu"
+msgstr "Assigned Classes"
+
+msgid "Kelola Kuis"
+msgstr "Manage Quizzes"
+
+msgid "Manajemen Pengguna"
+msgstr "User Management"
+
+msgid "Riwayat Aktivitas"
+msgstr "Activity Log"
+
+msgid "Pengaturan"
+msgstr "Settings"
+
+msgid "Panel Admin Django"
+msgstr "Django Admin Panel"
+
+msgid "Daftar Banding"
+msgstr "Appeals List"
+
+msgid "Pengaturan & Cadangan"
+msgstr "Settings & Backup"
+
+msgid "Keluar"
+msgstr "Log Out"
+
+msgid "Pilih Portal Masuk"
+msgstr "Choose Login Portal"
+
+msgid "Sistem Manajemen Kuis Akademik"
+msgstr "Academic Quiz Management System"
+
+msgid "Masuk sesuai peran Anda untuk pengalaman kerja yang terfokus."
+msgstr "Sign in according to your role for a focused workspace."
+
+msgid "Portal Mahasiswa dan Portal Asisten Dosen dipisahkan agar hak akses, menu navigasi, dan alur kerja tetap aman serta rapi."
+msgstr "The Student Portal and Teaching Assistant Portal are separated so permissions, navigation, and workflows stay secure and organized."
+
+msgid "Dwibahasa (ID / EN) · Hak akses terisolasi per peran & kelas"
+msgstr "Bilingual (ID / EN) · Role & class-isolated access control"
+
+msgid "Portal Akademik"
+msgstr "Academic Portal"
+
+msgid "Selamat Datang di Kuis Digital"
+msgstr "Welcome to Kuis Digital"
+
+msgid "Pilih halaman masuk sesuai peran akun Anda."
+msgstr "Select the login page that matches your account role."
+
+msgid "Masuk sebagai Mahasiswa"
+msgstr "Sign in as Student"
+
+msgid "Lihat hasil koreksi kuis, statistik pribadi, kalkulator nilai, dan ajukan banding."
+msgstr "View graded quizzes, personal statistics, grade calculator, and submit appeals."
+
+msgid "Masuk sebagai Asisten Dosen"
+msgstr "Sign in as Teaching Assistant"
+
+msgid "Kelola kuis, unggah lembar atau impor scan ADF, koreksi PDF, beri nilai, dan tinjau banding."
+msgstr "Manage quizzes, upload sheets or import ADF scans, annotate PDFs, enter grades, and review appeals."
+
+msgid "Masuk Mahasiswa"
+msgstr "Student Login"
+
+msgid "Masuk Asisten Dosen"
+msgstr "Teaching Assistant Login"
+
+msgid "Portal Mahasiswa"
+msgstr "Student Portal"
+
+msgid "Portal Asisten Dosen"
+msgstr "Teaching Assistant Portal"
+
+msgid "Ruang kerja terpadu untuk koreksi & penilaian asdos."
+msgstr "Unified workspace for TA grading & annotation."
+
+msgid "Kelola kelas yang diampu, cetak lembar ber-QR, pisahkan hasil scan ADF, koreksi PDF secara digital, dan tinjau banding mahasiswa."
+msgstr "Manage assigned classes, print QR sheets, split ADF scans, annotate PDFs digitally, and review student appeals."
+
+msgid "Akses hasil kuis dan koreksi Anda dengan lebih mudah."
+msgstr "Access your quiz results and feedback more easily."
+
+msgid "Lihat lembar kuis yang sudah dikoreksi asdos, pantau statistik nilai pribadi, hitung simulasi nilai akhir, dan ajukan banding."
+msgstr "View TA-annotated quiz sheets, track personal grade statistics, simulate final grades, and submit appeals."
+
+msgid "Ganti portal masuk"
+msgstr "Switch login portal"
+
+msgid "Kelola dan akses hasil kuis Anda dengan lebih mudah."
+msgstr "Manage and access your quiz results with ease."
+
+msgid "Gagal masuk."
+msgstr "Sign-in failed."
+
+msgid "Username atau kata sandi tidak sesuai."
+msgstr "Incorrect username or password."
+
+msgid "Username atau kata sandi tidak sesuai. Periksa kembali lalu coba lagi."
+msgstr "Incorrect username or password. Please check and try again."
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Masukkan username"
+msgstr "Enter username"
+
+msgid "Kata sandi"
+msgstr "Password"
+
+msgid "Masukkan kata sandi"
+msgstr "Enter password"
+
+msgid "Tampilkan kata sandi"
+msgstr "Show password"
+
+msgid "Memproses…"
+msgstr "Signing in…"
+
+msgid "Masuk sebagai Asdos"
+msgstr "Sign in as TA"
+
+msgid "Bukan asisten dosen?"
+msgstr "Not a teaching assistant?"
+
+msgid "Masuk di Halaman Mahasiswa"
+msgstr "Sign in on Student Page"
+
+msgid "Anda asisten dosen?"
+msgstr "Are you a teaching assistant?"
+
+msgid "Masuk di Halaman Asdos"
+msgstr "Sign in on TA Page"
+
+msgid "Halo, %(name)s"
+msgstr "Hello, %(name)s"
+
+msgid "Pantau aktivitas kuis, dokumen koreksi, nilai terbaru, dan status banding Anda dari satu tempat."
+msgstr "Monitor your quizzes, annotated documents, recent grades, and appeal status from one place."
+
+msgid "Ringkasan Tugas Mengajar"
+msgstr "Teaching Overview"
+
+msgid "Lihat semua kelas"
+msgstr "View all classes"
+
+msgid "Kelas Diampu"
+msgstr "Assigned Classes"
+
+msgid "Semester aktif"
+msgstr "Active term"
+
+msgid "Kuis Dibuat"
+msgstr "Quizzes Created"
+
+msgid "Total seluruh kelas"
+msgstr "Across all classes"
+
+msgid "Belum Dinilai"
+msgstr "Ungraded"
+
+msgid "Dokumen menunggu nilai"
+msgstr "Documents awaiting grades"
+
+msgid "Banding Menunggu"
+msgstr "Pending Appeals"
+
+msgid "Perlu keputusan asdos"
+msgstr "Awaiting TA decision"
+
+msgid "Semua kelas"
+msgstr "All classes"
+
+msgid "Kelas"
+msgstr "Class"
+
+msgid "kuis"
+msgstr "quizzes"
+
+msgid "mhs"
+msgstr "students"
+
+msgid "Buat kuis baru"
+msgstr "Create new quiz"
+
+msgid "Dokumen Perlu Dikoreksi"
+msgstr "Documents to Grade"
+
+msgid "Lihat semua"
+msgstr "View all"
+
+msgid "Koreksi"
+msgstr "Annotate"
+
+msgid "Nilai"
+msgstr "Grade"
+
+msgid "Semua dokumen yang sudah diunggah telah diberi nilai."
+msgstr "All uploaded documents have been graded."
+
+msgid "Aksi Cepat"
+msgstr "Quick Actions"
+
+msgid "Tinjau Banding"
+msgstr "Review Appeals"
+
+msgid "Kuis Terbaru"
+msgstr "Recent Quizzes"
+
+msgid "Semua"
+msgstr "All"
+
+msgid "Buka"
+msgstr "Open"
+
+msgid "Belum ada kuis."
+msgstr "No quizzes yet."
+
+msgid "Tinjau"
+msgstr "Review"
+
+msgid "Tidak ada banding menunggu."
+msgstr "No pending appeals."
+
+msgid "Ringkasan Akademik Saya"
+msgstr "My Academic Summary"
+
+msgid "Kelas Diikuti"
+msgstr "Enrolled Classes"
+
+msgid "Terdaftar aktif"
+msgstr "Actively enrolled"
+
+msgid "Kuis Dipublikasikan"
+msgstr "Published Quizzes"
+
+msgid "Siap dilihat & diunduh"
+msgstr "Ready to view & download"
+
+msgid "Rata-rata Pribadi"
+msgstr "Personal Average"
+
+msgid "Dari nilai maksimum"
+msgstr "Of maximum score"
+
+msgid "Banding Diproses"
+msgstr "Pending Appeals"
+
+msgid "Menunggu keputusan asdos"
+msgstr "Awaiting TA decision"
+
+msgid "Lihat detail"
+msgstr "View details"
+
+msgid "Arsip Kuis Kelas"
+msgstr "Class Quiz Archive"
+
+msgid "Nilai & Kuis Terbaru"
+msgstr "Recent Grades & Quizzes"
+
+msgid "Semua arsip"
+msgstr "All archives"
+
+msgid "Kuis"
+msgstr "Quiz"
+
+msgid "Mata Kuliah"
+msgstr "Course"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Lihat Koreksi"
+msgstr "View Corrections"
+
+msgid "Belum ada hasil kuis yang dipublikasikan."
+msgstr "No published quiz results yet."
+
+msgid "Status Banding Terbaru"
+msgstr "Recent Appeal Status"
+
+msgid "Belum ada pengajuan banding."
+msgstr "No appeals submitted yet."
+
+msgid "Belum terdaftar di kelas mana pun"
+msgstr "Not enrolled in any class yet"
+
+msgid "Akun Anda belum terhubung dengan kelas kuliah atau penugasan asisten dosen. Silakan hubungi administrator."
+msgstr "Your account is not linked to any course or teaching assistant assignment yet. Please contact an administrator."
+
+msgid "Buka Panel Admin"
+msgstr "Open Admin Panel"
+
+msgid "Belum diunggah"
+msgstr "Not uploaded"
+
+msgid "Belum dinilai"
+msgstr "Not graded"
+
+msgid "Sudah dinilai"
+msgstr "Graded"
+
+msgid "Dipublikasikan"
+msgstr "Published"
+
+msgid "Menunggu"
+msgstr "Pending"
+
+msgid "Disetujui"
+msgstr "Approved"
+
+msgid "Ditolak"
+msgstr "Rejected"
+
+msgid "Input nilai awal"
+msgstr "Initial grade"
+
+msgid "Koreksi oleh asdos"
+msgstr "TA grade revision"
+
+msgid "Revisi melalui banding"
+msgstr "Appeal grade revision"
+
+msgid "Peninjauan Nilai"
+msgstr "Grade Review"
+
+msgid "Ajukan keberatan penilaian atau tinjau pengajuan banding dari mahasiswa kelas yang Anda ampu."
+msgstr "Submit a grade appeal or review appeals from students in your assigned classes."
+
+msgid "Daftar mata kuliah yang Anda ikuti beserta ringkasan nilai kuis yang telah dipublikasikan."
+msgstr "List of courses you are enrolled in with a summary of published quiz grades."
+
+msgid "Arsip Kuis Saya"
+msgstr "My Quiz Archive"
+
+msgid "Semua lembar kuis, hasil koreksi, nilai, dan catatan asdos yang sudah dipublikasikan."
+msgstr "All published quiz sheets, annotations, grades, and TA feedback."
+
+msgid "Statistik Nilai Saya"
+msgstr "My Grade Statistics"
+
+msgid "Statistik Nilai Pribadi"
+msgstr "Personal Grade Statistics"
+
+msgid "Ringkasan pencapaian nilai kuis Anda di seluruh kelas yang diikuti."
+msgstr "Summary of your quiz performance across all enrolled classes."
+
+msgid "Buka Kalkulator Nilai"
+msgstr "Open Grade Calculator"
+
+msgid "Kalkulator Simulasi Nilai"
+msgstr "Grade Simulation Calculator"
+
+msgid "Uji perkiraan nilai akhir dengan menggabungkan nilai kuis yang sudah terbit dan komponen lainnya."
+msgstr "Estimate your final grade by combining published quiz scores and other components."
+
+msgid "Pilih kelas untuk mengelola kuis, melihat daftar mahasiswa, dan memeriksa progres penilaian."
+msgstr "Select a class to manage quizzes, view enrolled students, and track grading progress."
+
+msgid "Daftar seluruh kuis di kelas yang Anda ampu beserta progres unggah, penilaian, dan publikasi."
+msgstr "All quizzes in your assigned classes with upload, grading, and publication progress."
+
+msgid "Arsip Dokumen Kuis"
+msgstr "Quiz Document Archive"
+
+msgid "Cari dan saring lembar jawaban mahasiswa lintas kuis dan kelas yang Anda ampu."
+msgstr "Search and filter student answer sheets across quizzes and assigned classes."
+
+msgid "Statistik Nilai Kuis"
+msgstr "Quiz Grade Statistics"
+
+msgid "Ringkasan rata-rata, nilai tertinggi, dan nilai terendah untuk setiap kuis yang Anda ampu."
+msgstr "Average, highest, and lowest score summary for each quiz you manage."
+
+msgid "Menampilkan %(s)s–%(e)s dari %(c)s data"
+msgstr "Showing %(s)s–%(e)s of %(c)s items"
+
+msgid "Sebelumnya"
+msgstr "Previous"
+
+msgid "Berikutnya"
+msgstr "Next"
+
+msgid "Total bobot"
+msgstr "Total weight"
+
+msgid "(idealnya 100%)"
+msgstr "(ideally 100%)"
+
+msgid "Nama komponen"
+msgstr "Component name"
+
+msgid "Kalkulator nilai"
+msgstr "Grade calculator"
+
+msgid "Simulasi nilai akhir berdasarkan bobot komponen (tidak mengubah nilai resmi)."
+msgstr "Simulate your final grade using component weights (does not change official grades)."
+
+msgid "Nilai akhir simulasi"
+msgstr "Simulated final grade"
+
+msgid "Komponen"
+msgstr "Component"
+
+msgid "Nilai (0–100)"
+msgstr "Score (0–100)"
+
+msgid "Bobot (%)"
+msgstr "Weight (%)"
+
+msgid "Contoh: Kuis 1"
+msgstr "Example: Quiz 1"
+
+msgid "Tambah komponen (misalnya UTS / UAS)"
+msgstr "Add component (e.g. Midterm / Final)"
+
+msgid "Kuis terbit"
+msgstr "Published quizzes"
+
+msgid "Rata-rata Anda"
+msgstr "Your average"
+
+msgid "Asdos:"
+msgstr "TAs:"
+
+msgid "Buka Arsip Kelas"
+msgstr "Open Class Archive"
+
+msgid "Belum terdaftar di kelas kuliah"
+msgstr "Not enrolled in any course"
+
+msgid "Anda belum terdaftar pada kelas mana pun semester ini."
+msgstr "You are not enrolled in any class this term."
+
+msgid "Cari nama kuis, mata kuliah, atau catatan…"
+msgstr "Search quiz title, course, or feedback…"
+
+msgid "Filter kelas"
+msgstr "Filter class"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Nama Kuis"
+msgstr "Quiz Name"
+
+msgid "Status Koreksi"
+msgstr "Grading Status"
+
+msgid "Catatan Asdos"
+msgstr "TA Feedback"
+
+msgid "Catatan"
+msgstr "Feedback"
+
+msgid "Hasil Koreksi"
+msgstr "Corrections"
+
+msgid "Unduh PDF"
+msgstr "Download PDF"
+
+msgid "Rata-rata"
+msgstr "Average"
+
+msgid "Tertinggi"
+msgstr "Highest"
+
+msgid "Terendah"
+msgstr "Lowest"
+
+msgid "Kuis Terbit"
+msgstr "Published Quizzes"
+
+msgid "Ringkasan per Kelas"
+msgstr "Summary by Class"
+
+msgid "Arsip Kelas"
+msgstr "Class Archive"
+
+msgid "Belum ada statistik nilai"
+msgstr "No grade statistics yet"
+
+msgid "Statistik pribadi akan muncul setelah asisten dosen memublikasikan hasil kuis Anda."
+msgstr "Personal statistics will appear after your teaching assistant publishes quiz results."
+
+msgid "Jumlah kuis"
+msgstr "Quiz count"
+
+msgid "Kelola Kelas"
+msgstr "Manage Class"
+
+msgid "Belum ada penugasan kelas"
+msgstr "No class assignments yet"
+
+msgid "Anda belum ditugaskan sebagai asisten dosen pada kelas mana pun."
+msgstr "You have not been assigned as a teaching assistant to any class yet."
+
+msgid "Cari judul kuis atau mata kuliah…"
+msgstr "Search quiz title or course…"
+
+msgid "Judul Kuis"
+msgstr "Quiz Title"
+
+msgid "Judul"
+msgstr "Title"
+
+msgid "Maks."
+msgstr "Max."
+
+msgid "Progres"
+msgstr "Progress"
+
+msgid "diunggah"
+msgstr "uploaded"
+
+msgid "dinilai"
+msgstr "graded"
+
+msgid "terbit"
+msgstr "published"
+
+msgid "Impor Scan ADF"
+msgstr "Import ADF Scans"
+
+msgid "Statistik"
+msgstr "Statistics"
+
+msgid "Kelola"
+msgstr "Manage"
+
+msgid "Belum ada kuis. Pilih kelas di menu Kelas yang Diampu untuk membuat kuis baru."
+msgstr "No quizzes yet. Select a class in Assigned Classes to create a new quiz."
+
+msgid "Cari nama mahasiswa, NPM, atau judul kuis…"
+msgstr "Search student name, ID, or quiz title…"
+
+msgid "Filter status"
+msgstr "Filter status"
+
+msgid "Semua status"
+msgstr "All statuses"
+
+msgid "Unduh PDF hasil koreksi"
+msgstr "Download annotated PDF"
+
+msgid "Tidak ada dokumen yang sesuai dengan kriteria pencarian."
+msgstr "No documents match your search criteria."
+
+msgid "Dinilai"
+msgstr "Graded"
+
+msgid "Detail Grafik"
+msgstr "View Chart"
+
+msgid "Belum ada kuis untuk ditampilkan."
+msgstr "No quizzes to display."
+
+msgid "Cari judul kuis, nama mahasiswa, NPM, atau alasan…"
+msgstr "Search quiz title, student name, ID, or reason…"
+
+msgid "Filter status banding"
+msgstr "Filter appeal status"
+
+msgid "Banding Mahasiswa (Asisten Dosen)"
+msgstr "Student Appeals (Teaching Assistant)"
+
+msgid "Kelas yang Anda ampu"
+msgstr "Your assigned classes"
+
+msgid "Nilai Saat Ini"
+msgstr "Current Score"
+
+msgid "Alasan"
+msgstr "Reason"
+
+msgid "Detail Nilai"
+msgstr "Grade Details"
+
+msgid "Belum ada pengajuan banding pada kelas yang Anda ampu."
+msgstr "No appeals submitted for your assigned classes yet."
+
+msgid "Banding Saya"
+msgstr "My Appeals"
+
+msgid "Riwayat pengajuan Anda"
+msgstr "Your submission history"
+
+msgid "Alasan Anda"
+msgstr "Your Reason"
+
+msgid "Tanggapan Asdos"
+msgstr "TA Response"
+
+msgid "Tanggapan"
+msgstr "Response"
+
+msgid "Menunggu tanggapan asdos."
+msgstr "Awaiting TA response."
+
+msgid "Anda belum pernah mengajukan banding."
+msgstr "You have not submitted any appeals yet."
+
+msgid "Ajukan Banding"
+msgstr "Submit Appeal"
+
+msgid "Kembali ke arsip kelas"
+msgstr "Back to class archive"
+
+msgid "Ringkasan Penilaian Saat Ini"
+msgstr "Current Grading Summary"
+
+msgid "Nilai saat ini"
+msgstr "Current score"
+
+msgid "Catatan asdos"
+msgstr "TA feedback"
+
+msgid "Lihat Hasil Koreksi PDF"
+msgstr "View Annotated PDF"
+
+msgid "Formulir Pengajuan Banding"
+msgstr "Appeal Submission Form"
+
+msgid "Mengirim…"
+msgstr "Submitting…"
+
+msgid "Kirim Banding"
+msgstr "Submit Appeal"
+
+msgid "Batal"
+msgstr "Cancel"
+
+msgid "Tinjau Banding"
+msgstr "Review Appeal"
+
+msgid "Kembali ke daftar banding"
+msgstr "Back to appeals list"
+
+msgid "Diajukan"
+msgstr "Submitted"
+
+msgid "Buka Ruang Koreksi"
+msgstr "Open Annotation Workspace"
+
+msgid "Dokumen Asli"
+msgstr "Original Document"
+
+msgid "Informasi Mahasiswa & Nilai"
+msgstr "Student & Score Information"
+
+msgid "Status banding"
+msgstr "Appeal status"
+
+msgid "Alasan Banding Mahasiswa"
+msgstr "Student Appeal Reason"
+
+msgid "Riwayat Nilai Sebelumnya"
+msgstr "Previous Grade History"
+
+msgid "Keputusan Asisten Dosen"
+msgstr "Teaching Assistant Decision"
+
+msgid "Nilai maksimum kuis ini:"
+msgstr "Maximum score for this quiz:"
+
+msgid "Menyimpan…"
+msgstr "Saving…"
+
+msgid "Simpan Keputusan"
+msgstr "Save Decision"
+
+msgid "Semua kelas yang diampu"
+msgstr "All assigned classes"
+
+msgid "mahasiswa terdaftar"
+msgstr "enrolled students"
+
+msgid "kuis dibuat"
+msgstr "quizzes created"
+
+msgid "Buat Kuis Baru"
+msgstr "Create New Quiz"
+
+msgid "Daftar Kuis"
+msgstr "Quiz List"
+
+msgid "Klik kuis untuk unggah lembar & koreksi"
+msgstr "Click a quiz to upload sheets & grade"
+
+msgid "Maks. Nilai"
+msgstr "Max. Score"
+
+msgid "Unggah / Dinilai / Terbit"
+msgstr "Uploaded / Graded / Published"
+
+msgid "Dibuat"
+msgstr "Created"
+
+msgid "Belum ada kuis di kelas ini. Klik Buat Kuis Baru untuk memulai."
+msgstr "No quizzes in this class yet. Click Create New Quiz to begin."
+
+msgid "Asisten Dosen Pengampu"
+msgstr "Assigned Teaching Assistants"
+
+msgid "Mahasiswa Terdaftar"
+msgstr "Enrolled Students"
+
+msgid "orang"
+msgstr "students"
+
+msgid "Belum ada mahasiswa terdaftar."
+msgstr "No enrolled students yet."
+
+msgid "Kembali ke kelas saya"
+msgstr "Back to my classes"
+
+msgid "Hasil Kuis Dipublikasikan"
+msgstr "Published Quiz Results"
+
+msgid "Dokumen Koreksi"
+msgstr "Annotated Document"
+
+msgid "Ajukan banding"
+msgstr "Submit appeal"
+
+msgid "Belum ada hasil kuis yang dipublikasikan untuk kelas ini."
+msgstr "No published quiz results for this class yet."
+
+msgid "Statistik Pribadi"
+msgstr "Personal Statistics"
+
+msgid "Rata-rata nilai"
+msgstr "Average score"
+
+msgid "Nilai tertinggi"
+msgstr "Highest score"
+
+msgid "Nilai terendah"
+msgstr "Lowest score"
+
+msgid "Dihitung dalam persen terhadap nilai maksimum tiap kuis yang sudah terbit."
+msgstr "Calculated as percentages of each published quiz's maximum score."
+
+msgid "Buat Kuis"
+msgstr "Create Quiz"
+
+msgid "Kembali ke kelas"
+msgstr "Back to class"
+
+msgid "Simpan Kuis"
+msgstr "Save Quiz"
+
+msgid "Kembali ke daftar kuis"
+msgstr "Back to quiz list"
+
+msgid "Nilai Maks."
+msgstr "Max. Score"
+
+msgid "Rubrik"
+msgstr "Rubric"
+
+msgid "Lembar QR"
+msgstr "QR Sheets"
+
+msgid "Statistik & CSV"
+msgstr "Stats & CSV"
+
+msgid "Mempublikasikan…"
+msgstr "Publishing…"
+
+msgid "Publikasikan Semua"
+msgstr "Publish All"
+
+msgid "Unggah Foto / PDF Lembar Kuis (Satuan)"
+msgstr "Upload Quiz Sheet Photo / PDF (Single)"
+
+msgid "Untuk banyak halaman hasil pindai sekaligus, gunakan menu"
+msgstr "For multi-page scanned batches, use"
+
+msgid "Mengunggah…"
+msgstr "Uploading…"
+
+msgid "Unggah"
+msgstr "Upload"
+
+msgid "Cari NPM atau nama mahasiswa…"
+msgstr "Search student ID or name…"
+
+msgid "Dokumen"
+msgstr "Document"
+
+msgid "Lihat Asli"
+msgstr "View Original"
+
+msgid "Publikasikan"
+msgstr "Publish"
+
+msgid "Tidak ada mahasiswa yang sesuai dengan filter."
+msgstr "No students match the filter."
+
+msgid "Beri Nilai"
+msgstr "Enter Grade"
+
+msgid "Kembali ke"
+msgstr "Back to"
+
+msgid "Penilaian"
+msgstr "Grading"
+
+msgid "Nilai maksimum:"
+msgstr "Maximum score:"
+
+msgid "Pratinjau Dokumen Asli"
+msgstr "Original Document Preview"
+
+msgid "Tab Baru"
+msgstr "New Tab"
+
+msgid "Input & Revisi Nilai"
+msgstr "Score Input & Revision"
+
+msgid "Rubrik Penilaian"
+msgstr "Grading Rubric"
+
+msgid "Otomatis menjumlah ke nilai"
+msgstr "Auto-sums into total score"
+
+msgid "maks."
+msgstr "max."
+
+msgid "Nilai maksimum kuis:"
+msgstr "Quiz maximum score:"
+
+msgid "Hasil sudah dipublikasikan. Perubahan nilai akan langsung terlihat oleh mahasiswa dan tercatat sebagai Koreksi oleh asdos."
+msgstr "Results are already published. Score changes will be immediately visible to the student and logged as TA grade revision."
+
+msgid "Simpan Nilai"
+msgstr "Save Grade"
+
+msgid "Simpan & Publikasikan"
+msgstr "Save & Publish"
+
+msgid "Riwayat Perubahan Nilai"
+msgstr "Grade Revision History"
+
+msgid "oleh"
+msgstr "by"
+
+msgid "Nilai maksimum"
+msgstr "Maximum score"
+
+msgid "Ekspor ke CSV"
+msgstr "Export to CSV"
+
+msgid "Sudah Dinilai"
+msgstr "Graded"
+
+msgid "Distribusi Nilai"
+msgstr "Score Distribution"
+
+msgid "Persentase terhadap nilai maksimum"
+msgstr "Percentage of maximum score"
+
+msgid "Rentang nilai ≥ 40%"
+msgstr "Score range ≥ 40%"
+
+msgid "Rentang nilai < 40%"
+msgstr "Score range < 40%"
+
+msgid "Belum ada nilai untuk dihitung"
+msgstr "No scores to calculate yet"
+
+msgid "Masukkan nilai mahasiswa terlebih dahulu pada halaman kuis untuk melihat statistik dan distribusi nilai."
+msgstr "Enter student scores on the quiz page first to view statistics and score distribution."
+
+msgid "Kembali ke Kuis"
+msgstr "Back to Quiz"
+
+msgid "Ruang Koreksi"
+msgstr "Annotation Workspace"
+
+msgid "Kembali"
+msgstr "Back"
+
+msgid "halaman"
+msgstr "pages"
+
+msgid "Simpan Anotasi"
+msgstr "Save Annotations"
+
+msgid "Publikasikan Hasil"
+msgstr "Publish Results"
+
+msgid "Unduh PDF Hasil Koreksi"
+msgstr "Download Annotated PDF"
+
+msgid "Alat anotasi dokumen"
+msgstr "Document annotation tools"
+
+msgid "Pena (1)"
+msgstr "Pen (1)"
+
+msgid "Pena"
+msgstr "Pen"
+
+msgid "Stabilo (2)"
+msgstr "Highlighter (2)"
+
+msgid "Stabilo"
+msgstr "Highlighter"
+
+msgid "Centang Benar (3)"
+msgstr "Checkmark (3)"
+
+msgid "Centang"
+msgstr "Check"
+
+msgid "Silang Salah (4)"
+msgstr "Cross Mark (4)"
+
+msgid "Silang"
+msgstr "Cross"
+
+msgid "Teks / Komentar (5)"
+msgstr "Text / Comment (5)"
+
+msgid "Teks"
+msgstr "Text"
+
+msgid "Penghapus (6)"
+msgstr "Eraser (6)"
+
+msgid "Hapus"
+msgstr "Delete"
+
+msgid "Geser Halaman"
+msgstr "Pan Page"
+
+msgid "Geser"
+msgstr "Pan"
+
+msgid "Warna anotasi"
+msgstr "Annotation color"
+
+msgid "Merah"
+msgstr "Red"
+
+msgid "Biru"
+msgstr "Blue"
+
+msgid "Hijau"
+msgstr "Green"
+
+msgid "Hitam"
+msgstr "Black"
+
+msgid "Pilih warna lain"
+msgstr "Pick custom color"
+
+msgid "Warna kustom"
+msgstr "Custom color"
+
+msgid "Ketebalan pena"
+msgstr "Pen thickness"
+
+msgid "Tipis"
+msgstr "Thin"
+
+msgid "Sedang"
+msgstr "Medium"
+
+msgid "Tebal"
+msgstr "Thick"
+
+msgid "Urungkan (Ctrl+Z)"
+msgstr "Undo (Ctrl+Z)"
+
+msgid "Ulangi (Ctrl+Y)"
+msgstr "Redo (Ctrl+Y)"
+
+msgid "Tampilkan koreksi asdos"
+msgstr "Show TA annotations"
+
+msgid "Perkecil"
+msgstr "Zoom out"
+
+msgid "Perbesar"
+msgstr "Zoom in"
+
+msgid "Sesuaikan lebar"
+msgstr "Fit width"
+
+msgid "Halaman sebelumnya"
+msgstr "Previous page"
+
+msgid "Nomor halaman"
+msgstr "Page number"
+
+msgid "Halaman berikutnya"
+msgstr "Next page"
+
+msgid "Memuat halaman…"
+msgstr "Loading page…"
+
+msgid "Ringkasan Dokumen"
+msgstr "Document Summary"
+
+msgid "Catatan Asisten Dosen"
+msgstr "Teaching Assistant Feedback"
+
+msgid "Ajukan Banding Nilai"
+msgstr "Submit Grade Appeal"
+
+msgid "Informasi Dokumen Asli"
+msgstr "Original Document Info"
+
+msgid "Anotasi disimpan terpisah dari file asli mahasiswa. Dokumen asli tetap utuh dan tidak pernah ditimpa."
+msgstr "Annotations are stored separately from the student's original file. The original file remains untouched."
+
+msgid "Buka Dokumen Asli"
+msgstr "Open Original Document"
+
+msgid "Pintasan Papan Ketik"
+msgstr "Keyboard Shortcuts"
+
+msgid "Pilih alat koreksi"
+msgstr "Select annotation tool"
+
+msgid "Simpan anotasi"
+msgstr "Save annotations"
+
+msgid "Urungkan / Ulangi"
+msgstr "Undo / Redo"
+
+msgid "Tambah Komentar Teks"
+msgstr "Add Text Comment"
+
+msgid "Komentar akan ditempel pada posisi yang Anda klik di halaman ini."
+msgstr "The comment will be placed where you clicked on this page."
+
+msgid "Tulis catatan atau koreksi singkat…"
+msgstr "Write a short note or comment…"
+
+msgid "Tempel Komentar"
+msgstr "Place Comment"
+
+msgid "Nilai Maksimum Kuis"
+msgstr "Quiz Maximum Score"
+
+msgid "Susun komponen penilaian agar input nilai di halaman koreksi lebih cepat dan konsisten."
+msgstr "Define grading criteria to make score entry faster and more consistent."
+
+msgid "Daftar Komponen Rubrik"
+msgstr "Rubric Components"
+
+msgid "Total poin:"
+msgstr "Total points:"
+
+msgid "Kriteria"
+msgstr "Criteria"
+
+msgid "Poin Maks."
+msgstr "Max. Points"
+
+msgid "Belum ada komponen rubrik. Tambahkan komponen di sebelah kanan."
+msgstr "No rubric components yet. Add one on the right."
+
+msgid "Tambah Komponen Rubrik"
+msgstr "Add Rubric Component"
+
+msgid "Tambah Komponen"
+msgstr "Add Component"
+
+msgid "Lembar Jawaban Ber-QR"
+msgstr "QR Answer Sheets"
+
+msgid "Cetak Lembar Jawaban Ber-QR"
+msgstr "Print QR Answer Sheets"
+
+msgid "Sistem akan membuat satu PDF berisi lembar jawaban untuk %(c)s mahasiswa terdaftar, lengkap dengan kode QR unik per mahasiswa agar hasil pindai ADF dapat dipisahkan otomatis."
+msgstr "Generates a single PDF containing answer sheets for %(c)s enrolled students, each stamped with a unique QR code for automatic ADF scan splitting."
+
+msgid "Unduh PDF Lembar Jawaban (%(c)s Mahasiswa)"
+msgstr "Download Answer Sheet PDF (%(c)s Students)"
+
+msgid "Impor Banyak PDF & Pemisahan Otomatis (ADF)"
+msgstr "Batch PDF Import & Auto-Split (ADF)"
+
+msgid "Unggah satu atau beberapa file PDF/gambar hasil pemindai. Sistem membaca kode QR pada tiap halaman (atau mencocokkan nama file dengan NPM) lalu memisahkannya per mahasiswa."
+msgstr "Upload one or more scanned PDF/image files. The system reads QR codes on each page (or matches filenames to student IDs) and splits them per student."
+
+msgid "Unduh Lembar QR"
+msgstr "Download QR Sheets"
+
+msgid "Unggah File Hasil Pindai"
+msgstr "Upload Scanned Files"
+
+msgid "Pilih atau seret file PDF / foto ke sini"
+msgstr "Choose or drag PDF / photo files here"
+
+msgid "Mendukung banyak file sekaligus (PDF, JPG, PNG)"
+msgstr "Supports multiple files at once (PDF, JPG, PNG)"
+
+msgid "Memproses & memindai QR…"
+msgstr "Processing & scanning QR…"
+
+msgid "Proses & Pisahkan Dokumen"
+msgstr "Process & Split Documents"
+
+msgid "Hasil Pemrosesan"
+msgstr "Processing Results"
+
+msgid "Dokumen baru dibuat"
+msgstr "New documents created"
+
+msgid "mahasiswa"
+msgstr "students"
+
+msgid "Dokumen diperbarui"
+msgstr "Documents replaced"
+
+msgid "Dilewati (sudah ada)"
+msgstr "Skipped (already exists)"
+
+msgid "Halaman tidak dikenali"
+msgstr "Unrecognized pages"
+
+msgid "Cocok lewat nama file:"
+msgstr "Matched by filename:"
+
+msgid "Halaman yang perlu diunggah manual:"
+msgstr "Pages requiring manual upload:"
+
+msgid "Lihat Daftar Mahasiswa"
+msgstr "View Student List"
+
+msgid "Cara Kerja Pemisahan Otomatis"
+msgstr "How Auto-Splitting Works"
+
+msgid "Cetak Lembar Jawaban Ber-QR untuk kuis ini dan bagikan ke mahasiswa."
+msgstr "Print the QR Answer Sheets for this quiz and distribute them to students."
+
+msgid "Setelah kuis selesai, pindai seluruh tumpukan kertas dengan mesin pemindai ADF (atau foto/PDF satuan)."
+msgstr "After the quiz, scan the entire stack with an ADF scanner (or upload individual photos/PDFs)."
+
+msgid "Unggah file PDF hasil pindai di samping. Setiap halaman ber-QR otomatis masuk ke akun mahasiswa masing-masing; halaman lanjutan tanpa QR ikut ke mahasiswa sebelumnya."
+msgstr "Upload the scanned PDF(s) on the left. Each QR page is routed to the matching student; continuation pages without a QR stay with the previous student."
+
+msgid "Untuk file tanpa QR, beri nama file sesuai NPM atau username (mis. 2606800001.pdf)."
+msgstr "For files without a QR code, name the file using the student ID or username (e.g. 2606800001.pdf)."
+
+msgid "Kelola akun mahasiswa, asisten dosen, dan status aktivasi pengguna."
+msgstr "Manage student and teaching assistant accounts and activation status."
+
+msgid "Admin Django"
+msgstr "Django Admin"
+
+msgid "Cari username, nama, atau NPM/NIP…"
+msgstr "Search username, name, or ID…"
+
+msgid "Filter peran"
+msgstr "Filter role"
+
+msgid "Semua peran"
+msgstr "All roles"
+
+msgid "Terapkan"
+msgstr "Apply"
+
+msgid "Peran"
+msgstr "Role"
+
+msgid "Aktif"
+msgstr "Active"
+
+msgid "Nonaktif"
+msgstr "Inactive"
+
+msgid "Ubah"
+msgstr "Edit"
+
+msgid "Nonaktifkan"
+msgstr "Deactivate"
+
+msgid "Aktifkan"
+msgstr "Activate"
+
+msgid "Tidak ada pengguna yang cocok."
+msgstr "No matching users."
+
+msgid "Tambah Pengguna Baru"
+msgstr "Add New User"
+
+msgid "Simpan Pengguna"
+msgstr "Save User"
+
+msgid "Riwayat Aktivitas Sistem"
+msgstr "System Activity Log"
+
+msgid "Catatan audit login, unggah dokumen, perubahan nilai, banding, dan ekspor."
+msgstr "Audit log of logins, uploads, grade changes, appeals, and exports."
+
+msgid "Cari pengguna atau keterangan…"
+msgstr "Search user or details…"
+
+msgid "Filter aksi"
+msgstr "Filter action"
+
+msgid "Semua aksi"
+msgstr "All actions"
+
+msgid "Waktu"
+msgstr "Time"
+
+msgid "Aksi"
+msgstr "Action"
+
+msgid "Keterangan"
+msgstr "Details"
+
+msgid "Sistem"
+msgstr "System"
+
+msgid "Belum ada catatan aktivitas yang cocok."
+msgstr "No matching activity logs."
+
+msgid "Pengaturan & Cadangan Data"
+msgstr "Settings & Data Backup"
+
+msgid "Konfigurasi sistem dan pengelolaan arsip cadangan database serta dokumen kuis."
+msgstr "System configuration and management of database and quiz document backup archives."
+
+msgid "Membuat cadangan…"
+msgstr "Creating backup…"
+
+msgid "Buat Cadangan Sekarang"
+msgstr "Create Backup Now"
+
+msgid "Informasi Konfigurasi"
+msgstr "Configuration Info"
+
+msgid "Batas unggah satuan"
+msgstr "Single upload limit"
+
+msgid "Batas unggah pindai ADF"
+msgstr "ADF scan upload limit"
+
+msgid "Retensi arsip cadangan"
+msgstr "Backup retention"
+
+msgid "arsip terbaru"
+msgstr "latest archives"
+
+msgid "Mode Debug"
+msgstr "Debug Mode"
+
+msgid "Aktif (Lokal)"
+msgstr "Enabled (Local)"
+
+msgid "Nonaktif (Produksi)"
+msgstr "Disabled (Production)"
+
+msgid "Perintah cron cadangan"
+msgstr "Backup cron command"
+
+msgid "Arsip Cadangan Tersimpan"
+msgstr "Saved Backup Archives"
+
+msgid "Berisi database SQLite & folder media"
+msgstr "Contains SQLite database & media folder"
+
+msgid "Nama Arsip"
+msgstr "Archive Name"
+
+msgid "Waktu Dibuat"
+msgstr "Created At"
+
+msgid "Ukuran"
+msgstr "Size"
+
+msgid "Unduh"
+msgstr "Download"
+
+msgid "Belum ada arsip cadangan. Klik Buat Cadangan Sekarang untuk membuat arsip pertama."
+msgstr "No backup archives yet. Click Create Backup Now to create the first archive."
+
+msgid "Kata sandi awal"
+msgstr "Initial password"
+
+msgid "Nama depan"
+msgstr "First name"
+
+msgid "Nama belakang"
+msgstr "Last name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "NPM / NIP"
+msgstr "Student / Staff ID"
+
+msgid "Peran utama"
+msgstr "Primary role"
+
+msgid "Akses administrator"
+msgstr "Administrator access"
+
+msgid "Alasan banding"
+msgstr "Appeal reason"
+
+msgid "Jelaskan bagian penilaian yang menurut Anda kurang tepat."
+msgstr "Explain which part of the grading you believe is inaccurate."
+
+msgid "Setujui (revisi nilai)"
+msgstr "Approve (revise score)"
+
+msgid "Tolak"
+msgstr "Reject"
+
+msgid "Keputusan"
+msgstr "Decision"
+
+msgid "Nilai baru (jika disetujui)"
+msgstr "New score (if approved)"
+
+msgid "Tanggapan untuk mahasiswa"
+msgstr "Response to student"
+
+msgid "Isi nilai baru jika banding disetujui."
+msgstr "Enter a new score if the appeal is approved."
+
+msgid "Nilai tidak boleh melebihi %(max)s."
+msgstr "Score cannot exceed %(max)s."
+
+msgid "Format tidak didukung. Gunakan PDF, JPG, atau PNG."
+msgstr "Unsupported format. Use PDF, JPG, or PNG."
+
+msgid "Ukuran file maksimal %(mb)s MB."
+msgstr "Maximum file size is %(mb)s MB."
+
+msgid "Isi file tidak sesuai dengan ekstensinya."
+msgstr "File contents do not match its extension."
+
+msgid "Judul kuis"
+msgstr "Quiz title"
+
+msgid "Nilai maksimum"
+msgstr "Maximum score"
+
+msgid "— Pilih mahasiswa —"
+msgstr "— Select student —"
+
+msgid "Foto atau PDF lembar kuis"
+msgstr "Quiz sheet photo or PDF"
+
+msgid "Catatan untuk mahasiswa"
+msgstr "Feedback for student"
+
+msgid "Alasan revisi (wajib jika mengubah nilai sebelumnya)"
+msgstr "Revision reason (required when changing an existing score)"
+
+msgid "Isi alasan karena nilai ini mengubah nilai sebelumnya."
+msgstr "Provide a reason since this changes the previous score."
+
+msgid "Nama komponen"
+msgstr "Component name"
+
+msgid "Kriteria penilaian (opsional)"
+msgstr "Grading criteria (optional)"
+
+msgid "Poin maksimum"
+msgstr "Maximum points"
+
+msgid "Poin maksimum harus lebih dari 0."
+msgstr "Maximum points must be greater than 0."
+
+msgid "Jumlah halaman per mahasiswa"
+msgstr "Pages per student"
+
+msgid "Setiap halaman memuat kode QR unik agar hasil pindai dapat dipisahkan otomatis."
+msgstr "Each page includes a unique QR code so scanned batches can be split automatically."
+
+msgid "Pilih satu atau beberapa file PDF/foto hasil pindai (ADF)"
+msgstr "Select one or more scanned PDF/photo files (ADF)"
+
+msgid "Timpa dokumen mahasiswa yang sudah pernah diunggah"
+msgstr "Overwrite existing student documents"
+
+msgid "Pilih minimal satu file PDF atau gambar."
+msgstr "Select at least one PDF or image file."
+
+msgid "Maksimal %(n)s file dalam satu kali unggah."
+msgstr "Maximum %(n)s files per upload."
+
+msgid "Akun Anda tidak terdaftar sebagai Asisten Dosen. Silakan masuk melalui halaman Login Mahasiswa."
+msgstr "Your account is not registered as a Teaching Assistant. Please sign in on the Student Login page."
+
+msgid "Akun Anda tidak terdaftar sebagai Mahasiswa. Silakan masuk melalui halaman Login Asisten Dosen."
+msgstr "Your account is not registered as a Student. Please sign in on the Teaching Assistant Login page."

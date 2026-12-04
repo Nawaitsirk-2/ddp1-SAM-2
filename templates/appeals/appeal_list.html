@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Banding Nilai" %}{% endblock %}
+{% block page_name %}{% trans "Banding" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Peninjauan Nilai" %}</div>
+    <h1>{% trans "Daftar Banding" %}</h1>
+    <p class="subtitle">{% trans "Ajukan keberatan penilaian atau tinjau pengajuan banding dari mahasiswa kelas yang Anda ampu." %}</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <form method="get" class="filter-bar">
+    <div class="search input-icon">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari judul kuis, nama mahasiswa, NPM, atau alasan…' %}">
+    </div>
+    <select name="status" class="form-select w-auto" aria-label="{% trans 'Filter status banding' %}">
+      <option value="">{% trans "Semua status" %}</option>
+      <option value="pending" {% if status == 'pending' %}selected{% endif %}>{% trans "Menunggu" %}</option>
+      <option value="approved" {% if status == 'approved' %}selected{% endif %}>{% trans "Disetujui" %}</option>
+      <option value="rejected" {% if status == 'rejected' %}selected{% endif %}>{% trans "Ditolak" %}</option>
+    </select>
+    <button class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if q or status %}<a href="{% url 'appeal_list' %}" class="btn btn-light-k btn-sm">{% trans "Reset" %}</a>{% endif %}
+  </form>
+</div>
+
+{% if has_ta %}
+<div class="card mb-4">
+  <div class="card-head">
+    <h3><i class="bi bi-inboxes me-2 text-danger"></i>{% trans "Banding Mahasiswa (Asisten Dosen)" %}</h3>
+    <span class="hint">{% trans "Kelas yang Anda ampu" %}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Mahasiswa" %}</th><th>{% trans "Kuis" %}</th><th>{% trans "Nilai Saat Ini" %}</th><th>{% trans "Alasan" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for a in to_review %}
+        <tr>
+          <td data-label="{% trans 'Mahasiswa' %}">
+            <div class="cell-user">
+              <span class="avatar sm blue">{{ a.student.display_name|slice:":1"|upper }}</span>
+              <div><strong>{{ a.student.display_name }}</strong><span>{{ a.student.npm_nip|default:a.student.username }}</span></div>
+            </div>
+          </td>
+          <td data-label="{% trans 'Kuis' %}">
+            <div class="fw-600">{{ a.document.quiz.title }}</div>
+            <div class="small text-muted">{{ a.document.quiz.section.course.name }} · {% trans "Kelas" %} {{ a.document.quiz.section.name }}</div>
+          </td>
+          <td data-label="{% trans 'Nilai' %}"><span class="score-pill info">{{ a.document.score|score }} <small>/ {{ a.document.quiz.max_score|score }}</small></span></td>
+          <td data-label="{% trans 'Alasan' %}" class="small">{{ a.reason|truncatechars:85 }}</td>
+          <td data-label="{% trans 'Status' %}">{{ a|appeal_badge }}</td>
+          <td data-label="" class="actions">
+            {% if a.status == 'pending' %}
+              <a class="btn btn-accent btn-sm" href="{% url 'review_appeal' a.pk %}">{% trans "Tinjau" %}</a>
+            {% else %}
+              <a class="btn btn-light-k btn-sm" href="{% url 'grade_document' a.document_id %}">{% trans "Detail Nilai" %}</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="6">{% trans "Belum ada pengajuan banding pada kelas yang Anda ampu." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% if has_student %}
+<div class="card">
+  <div class="card-head">
+    <h3><i class="bi bi-chat-square-text me-2 text-primary"></i>{% trans "Banding Saya" %}</h3>
+    <span class="hint">{% trans "Riwayat pengajuan Anda" %}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Kuis" %}</th><th>{% trans "Alasan Anda" %}</th><th>{% trans "Status" %}</th><th>{% trans "Tanggapan Asdos" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for a in mine %}
+        <tr>
+          <td data-label="{% trans 'Kuis' %}">
+            <div class="fw-600">{{ a.document.quiz.title }}</div>
+            <div class="small text-muted">{{ a.document.quiz.section.course.name }} · {{ a.created_at|date:"j M Y" }}</div>
+          </td>
+          <td data-label="{% trans 'Alasan' %}" class="small">{{ a.reason|truncatechars:80 }}</td>
+          <td data-label="{% trans 'Status' %}">{{ a|appeal_badge }}</td>
+          <td data-label="{% trans 'Tanggapan' %}" class="small">{% if a.response %}{{ a.response }}{% else %}{% trans "Menunggu tanggapan asdos." %}{% endif %}</td>
+          <td data-label="" class="actions">
+            <a href="{% url 'workspace_view' a.document_id %}" class="btn btn-soft btn-sm">{% trans "Lihat Koreksi" %}</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="5">{% trans "Anda belum pernah mengajukan banding." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

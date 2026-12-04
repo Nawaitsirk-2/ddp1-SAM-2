@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Statistik Nilai" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Statistik Nilai" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_detail' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{% trans "Statistik" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_detail' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke" %} {{ quiz.title }}</a>
+
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</div>
+    <h1>{% trans "Statistik Nilai" %} · {{ quiz.title }}</h1>
+    <p class="subtitle">{% trans "Nilai maksimum" %} {{ quiz.max_score|score }} · {{ total }} {% trans "mahasiswa terdaftar" %}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{% url 'export_csv' quiz.pk %}"><i class="bi bi-filetype-csv"></i>{% trans "Ekspor ke CSV" %}</a>
+  </div>
+</div>
+
+{% if s %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon blue"><i class="bi bi-calculator"></i></div><div><div class="stat-label">{% trans "Rata-rata" %}</div><div class="stat-value">{{ s.avg|floatformat:2 }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon green"><i class="bi bi-trophy"></i></div><div><div class="stat-label">{% trans "Tertinggi" %}</div><div class="stat-value">{{ s.max|score }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon red"><i class="bi bi-arrow-down-circle"></i></div><div><div class="stat-label">{% trans "Terendah" %}</div><div class="stat-value">{{ s.min|score }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon navy"><i class="bi bi-people"></i></div><div><div class="stat-label">{% trans "Sudah Dinilai" %}</div><div class="stat-value">{{ s.n }} <small>/ {{ total }}</small></div></div></div></div>
+</div>
+
+<div class="card-k">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h6 mb-0">{% trans "Distribusi Nilai" %}</h2>
+      <div class="small text-muted">{% trans "Persentase terhadap nilai maksimum" %} ({{ quiz.max_score|score }})</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--blue)"></i>{% trans "Rentang nilai ≥ 40%" %}</span>
+      <span><i style="background:var(--red)"></i>{% trans "Rentang nilai < 40%" %}</span>
+    </div>
+  </div>
+  <div class="histogram">
+    {% for d in s.dist %}
+    <div class="bar-col">
+      <div class="bar-count">{{ d.count }}</div>
+      <div class="bar {% if d.is_low %}low{% endif %}" style="height:{% if d.count %}{{ d.width }}%{% else %}3px{% endif %}" title="{{ d.label }}: {{ d.count }}"></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="histogram-labels">
+    {% for d in s.dist %}<span>{{ d.label }}</span>{% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="icon"><i class="bi bi-bar-chart"></i></div>
+    <h3>{% trans "Belum ada nilai untuk dihitung" %}</h3>
+    <p>{% trans "Masukkan nilai mahasiswa terlebih dahulu pada halaman kuis untuk melihat statistik dan distribusi nilai." %}</p>
+    <a href="{% url 'quiz_detail' quiz.pk %}" class="btn btn-primary">{% trans "Kembali ke Kuis" %}</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

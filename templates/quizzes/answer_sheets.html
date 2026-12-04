@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Lembar Jawaban Ber-QR" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Lembar Jawaban Ber-QR" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_detail' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{% trans "Lembar QR" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_detail' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke" %} {{ quiz.title }}</a>
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card-k">
+      <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</div>
+      <h1 class="h4 mb-2">{% trans "Cetak Lembar Jawaban Ber-QR" %}</h1>
+      <p class="text-muted small mb-4">{% blocktrans with c=student_count %}Sistem akan membuat satu PDF berisi lembar jawaban untuk {{ c }} mahasiswa terdaftar, lengkap dengan kode QR unik per mahasiswa agar hasil pindai ADF dapat dipisahkan otomatis.{% endblocktrans %}</p>
+
+      <form method="get">
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.pages_per_student.id_for_label }}">{{ form.pages_per_student.label }}</label>
+          {{ form.pages_per_student }}
+          <div class="form-text">{{ form.pages_per_student.help_text }}</div>
+        </div>
+        <input type="hidden" name="unduh" value="1">
+        <button class="btn btn-primary"><i class="bi bi-qr-code"></i>{% blocktrans with c=student_count %}Unduh PDF Lembar Jawaban ({{ c }} Mahasiswa){% endblocktrans %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('input').forEach(i=>i.classList.add('form-control'));</script>
+{% endblock %}

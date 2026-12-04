@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static i18n ui %}
+{% block title %}{% if editable %}{% trans "Ruang Koreksi" %}{% else %}{% trans "Hasil Koreksi" %}{% endif %} · {{ doc.quiz.title }}{% endblock %}
+{% block page_name %}{% if editable %}{% trans "Ruang Koreksi" %}{% else %}{% trans "Hasil Koreksi" %}{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% if editable %}
+    <a href="{% url 'quiz_detail' doc.quiz_id %}">{{ doc.quiz.title }}</a><span class="sep">/</span>
+    <span class="current">{% trans "Koreksi" %} · {{ doc.student.display_name }}</span>
+  {% else %}
+    <a href="{% url 'student_archive' %}">{% trans "Arsip Kuis" %}</a><span class="sep">/</span>
+    <span class="current">{{ doc.quiz.title }}</span>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="page-header mb-3">
+  <div>
+    <a href="{% if editable %}{% url 'quiz_detail' doc.quiz_id %}{% else %}{% url 'section_detail' doc.quiz.section_id %}{% endif %}" class="back-link">
+      <i class="bi bi-arrow-left"></i>{% trans "Kembali" %}
+    </a>
+    <h1 class="h4 mb-0">{{ doc.quiz.title }} · {{ doc.student.display_name }}</h1>
+    <p class="subtitle mb-0">{{ doc.quiz.section.course.code }} · {% trans "Kelas" %} {{ doc.quiz.section.name }} · {{ page_total }} {% trans "halaman" %}</p>
+  </div>
+  <div class="page-actions">
+    {% if editable %}
+      <button type="button" id="btnSave" class="btn btn-primary"><i class="bi bi-cloud-check"></i>{% trans "Simpan Anotasi" %}</button>
+      <a class="btn btn-soft" href="{% url 'grade_document' doc.pk %}"><i class="bi bi-pencil-square"></i>{% trans "Beri Nilai" %}</a>
+      {% if not doc.is_published and doc.score is not None %}
+        <form method="post" action="{% url 'publish_document' doc.pk %}" class="d-inline">{% csrf_token %}
+          <button type="submit" class="btn btn-success"><i class="bi bi-broadcast"></i>{% trans "Publikasikan Hasil" %}</button>
+        </form>
+      {% endif %}
+    {% endif %}
+    <a class="btn btn-light-k" href="{% url 'download_corrected' doc.pk %}"><i class="bi bi-download"></i>{% trans "Unduh PDF Hasil Koreksi" %}</a>
+  </div>
+</div>
+
+<div id="wsRoot"
+     data-editable="{{ editable|yesno:'true,false' }}"
+     data-total="{{ page_total }}"
+     data-ann-url="{% url 'annotations' doc.pk %}"
+     data-csrf="{{ csrf_token }}"
+     data-img-tpl="{% url 'page_image' doc.pk 0 %}">
+
+  <div class="ws">
+    <div>
+      <div class="ws-toolbar" role="toolbar" aria-label="{% trans 'Alat anotasi dokumen' %}">
+        {% if editable %}
+        <div class="tool-group" id="tools">
+          <button type="button" class="tool-btn active" data-tool="pen" title="{% trans 'Pena (1)' %}"><i class="bi bi-pen"></i><span class="lbl">{% trans "Pena" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="hl" title="{% trans 'Stabilo (2)' %}"><i class="bi bi-highlighter"></i><span class="lbl">{% trans "Stabilo" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="check" title="{% trans 'Centang Benar (3)' %}"><i class="bi bi-check-lg text-success"></i><span class="lbl">{% trans "Centang" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="cross" title="{% trans 'Silang Salah (4)' %}"><i class="bi bi-x-lg text-danger"></i><span class="lbl">{% trans "Silang" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="text" title="{% trans 'Teks / Komentar (5)' %}"><i class="bi bi-chat-left-text"></i><span class="lbl">{% trans "Teks" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="eraser" title="{% trans 'Penghapus (6)' %}"><i class="bi bi-eraser"></i><span class="lbl">{% trans "Hapus" %}</span></button>
+          <button type="button" class="tool-btn" data-tool="pan" title="{% trans 'Geser Halaman' %}"><i class="bi bi-arrows-move"></i><span class="lbl">{% trans "Geser" %}</span></button>
+        </div>
+
+        <span class="tool-sep"></span>
+
+        <div class="d-flex align-items-center gap-1" title="{% trans 'Warna anotasi' %}">
+          <button type="button" class="swatch active" data-color="#e11d48" style="background:#e11d48" aria-label="{% trans 'Merah' %}"></button>
+          <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb" aria-label="{% trans 'Biru' %}"></button>
+          <button type="button" class="swatch" data-color="#16a34a" style="background:#16a34a" aria-label="{% trans 'Hijau' %}"></button>
+          <button type="button" class="swatch" data-color="#111827" style="background:#111827" aria-label="{% trans 'Hitam' %}"></button>
+          <input type="color" id="colorPicker" class="color-input" value="#e11d48" title="{% trans 'Pilih warna lain' %}" aria-label="{% trans 'Warna kustom' %}">
+        </div>
+
+        <select id="width" class="form-select form-select-sm w-auto" aria-label="{% trans 'Ketebalan pena' %}">
+          <option value="0.002">{% trans "Tipis" %}</option>
+          <option value="0.004" selected>{% trans "Sedang" %}</option>
+          <option value="0.008">{% trans "Tebal" %}</option>
+        </select>
+
+        <div class="tool-group">
+          <button type="button" id="btnUndo" class="tool-btn" title="{% trans 'Urungkan (Ctrl+Z)' %}" disabled><i class="bi bi-arrow-counterclockwise"></i></button>
+          <button type="button" id="btnRedo" class="tool-btn" title="{% trans 'Ulangi (Ctrl+Y)' %}" disabled><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+        {% else %}
+        <div class="form-check form-switch mb-0 ms-1">
+          <input class="form-check-input" type="checkbox" id="showAnn" checked>
+          <label class="form-check-label small fw-600" for="showAnn">{% trans "Tampilkan koreksi asdos" %}</label>
+        </div>
+        {% endif %}
+
+        <div class="d-flex align-items-center gap-2 ms-auto flex-wrap">
+          <span id="status" class="save-state"></span>
+
+          <div class="tool-group">
+            <button type="button" id="zOut" class="tool-btn" title="{% trans 'Perkecil' %}"><i class="bi bi-zoom-out"></i></button>
+            <span class="zoom-val" id="zoomVal">100%</span>
+            <button type="button" id="zIn" class="tool-btn" title="{% trans 'Perbesar' %}"><i class="bi bi-zoom-in"></i></button>
+            <button type="button" id="zFit" class="tool-btn" title="{% trans 'Sesuaikan lebar' %}"><i class="bi bi-arrows-angle-expand"></i></button>
+          </div>
+
+          <div class="page-ctl">
+            <button type="button" id="prev" class="btn btn-light-k btn-sm btn-icon" title="{% trans 'Halaman sebelumnya' %}"><i class="bi bi-chevron-left"></i></button>
+            <input type="number" id="pageInput" min="1" max="{{ page_total }}" value="1" aria-label="{% trans 'Nomor halaman' %}">
+            <span>/ {{ page_total }}</span>
+            <button type="button" id="next" class="btn btn-light-k btn-sm btn-icon" title="{% trans 'Halaman berikutnya' %}"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage" class="ws-stage {% if editable %}edit tool-pen{% endif %}">
+        <div id="wsLoading" class="ws-loading">{% trans "Memuat halaman…" %}</div>
+        <canvas id="cv"></canvas>
+      </div>
+    </div>
+
+    <aside class="ws-side">
+      <div class="card-k">
+        <h2 class="h6 mb-3">{% trans "Ringkasan Dokumen" %}</h2>
+        <dl class="dl-k">
+          <dt>{% trans "Mahasiswa" %}</dt><dd>{{ doc.student.display_name }}</dd>
+          <dt>NPM</dt><dd class="mono">{{ doc.student.npm_nip|default:doc.student.username }}</dd>
+          <dt>{% trans "Status" %}</dt><dd>{{ doc|doc_badge }}</dd>
+          <dt>{% trans "Nilai" %}</dt>
+          <dd>
+            {% if doc.score is not None %}
+              <span class="score-pill {{ doc.score_pct|pct_tone }}">{{ doc.score|score }} <small>/ {{ doc.quiz.max_score|score }}</small></span>
+            {% else %}
+              <span class="text-muted">{% trans "Belum dinilai" %}</span>
+            {% endif %}
+          </dd>
+        </dl>
+        {% if doc.feedback %}
+          <hr>
+          <div class="small fw-600 text-muted mb-1">{% trans "Catatan Asisten Dosen" %}</div>
+          <div class="quote">{{ doc.feedback }}</div>
+        {% endif %}
+        {% if not editable and doc.is_published %}
+          <hr>
+          <a href="{% url 'submit_appeal' doc.pk %}" class="btn btn-soft-red btn-sm w-100"><i class="bi bi-chat-square-text"></i>{% trans "Ajukan Banding Nilai" %}</a>
+        {% endif %}
+      </div>
+
+      <div class="card-k">
+        <h2 class="h6 mb-2">{% trans "Informasi Dokumen Asli" %}</h2>
+        <p class="small text-muted mb-2">{% trans "Anotasi disimpan terpisah dari file asli mahasiswa. Dokumen asli tetap utuh dan tidak pernah ditimpa." %}</p>
+        <a href="{% url 'document_file' doc.pk %}" target="_blank" class="btn btn-light-k btn-sm w-100"><i class="bi bi-file-earmark"></i>{% trans "Buka Dokumen Asli" %}</a>
+      </div>
+
+      {% if editable %}
+      <div class="card-k d-none d-lg-block">
+        <h2 class="h6 mb-2">{% trans "Pintasan Papan Ketik" %}</h2>
+        <div class="small text-muted d-flex flex-column gap-1">
+          <div><span class="kbd">1</span>–<span class="kbd">6</span> {% trans "Pilih alat koreksi" %}</div>
+          <div><span class="kbd">Ctrl</span>+<span class="kbd">S</span> {% trans "Simpan anotasi" %}</div>
+          <div><span class="kbd">Ctrl</span>+<span class="kbd">Z</span> / <span class="kbd">Y</span> {% trans "Urungkan / Ulangi" %}</div>
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+
+{% if editable %}
+<dialog id="textDialog" class="text-dialog">
+  <form id="textDialogForm" class="p-4">
+    <h2 class="h6 mb-2">{% trans "Tambah Komentar Teks" %}</h2>
+    <p class="small text-muted mb-3">{% trans "Komentar akan ditempel pada posisi yang Anda klik di halaman ini." %}</p>
+    <textarea id="textDialogInput" class="form-control mb-3" rows="3" maxlength="300" placeholder="{% trans 'Tulis catatan atau koreksi singkat…' %}" required></textarea>
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" id="textDialogCancel" class="btn btn-light-k btn-sm">{% trans "Batal" %}</button>
+      <button type="submit" class="btn btn-primary btn-sm">{% trans "Tempel Komentar" %}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/annotation.js' %}"></script>
+{% endblock %}

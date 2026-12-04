@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Arsip Kuis" %} · {{ section.course.name }}{% endblock %}
+{% block page_name %}{{ section.course.code }} · {% trans "Kelas" %} {{ section.name }}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'my_classes' %}">{% trans "Kelas Saya" %}</a><span class="sep">/</span>
+  <span class="current">{{ section.course.name }} · {% trans "Kelas" %} {{ section.name }}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'my_classes' %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke kelas saya" %}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ section.course.code }} · {{ section.term }}</div>
+    <h1>{% trans "Arsip Kuis" %} · {{ section.course.name }} ({% trans "Kelas" %} {{ section.name }})</h1>
+    <p class="subtitle">{% trans "Menampilkan hasil kuis Anda yang telah dipublikasikan oleh asisten dosen." %}</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-head">
+    <h3><i class="bi bi-folder2-open me-2 text-primary"></i>{% trans "Hasil Kuis Dipublikasikan" %}</h3>
+    <span class="hint">{{ documents|length }} {% trans "kuis" %}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Kuis" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Catatan Asdos" %}</th><th>{% trans "Dokumen Koreksi" %}</th><th>{% trans "Banding" %}</th></tr></thead>
+      <tbody>
+        {% for d in documents %}
+        <tr>
+          <td data-label="{% trans 'Kuis' %}" class="fw-600">{{ d.quiz.title }}</td>
+          <td data-label="{% trans 'Nilai' %}">
+            <span class="score-pill {{ d.pct|pct_tone }}">{{ d.score|score }} <small>/ {{ d.quiz.max_score|score }}</small></span>
+          </td>
+          <td data-label="{% trans 'Catatan' %}" class="small">{{ d.feedback|default:"–" }}</td>
+          <td data-label="{% trans 'Dokumen' %}">
+            <div class="d-flex flex-wrap gap-1">
+              <a href="{% url 'workspace_view' d.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-eye"></i>{% trans "Lihat Koreksi" %}</a>
+              <a href="{% url 'download_corrected' d.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Unduh PDF hasil koreksi' %}"><i class="bi bi-download"></i></a>
+            </div>
+          </td>
+          <td data-label="{% trans 'Banding' %}">
+            <div class="d-flex flex-wrap align-items-center gap-1">
+              {% for a in d.appeals.all %}{{ a|appeal_badge }}{% endfor %}
+              <a class="btn btn-light-k btn-sm" href="{% url 'submit_appeal' d.pk %}">{% trans "Ajukan banding" %}</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="5">{% trans "Belum ada hasil kuis yang dipublikasikan untuk kelas ini." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if stats %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card-k h-100">
+      <h2 class="h6 mb-3"><i class="bi bi-bar-chart-line me-2 text-primary"></i>{% trans "Statistik Pribadi" %}</h2>
+      <dl class="dl-k">
+        <dt>{% trans "Rata-rata nilai" %}</dt><dd class="text-primary">{{ stats.avg|floatformat:1 }}%</dd>
+        <dt>{% trans "Nilai tertinggi" %}</dt><dd class="text-success">{{ stats.best|floatformat:1 }}%</dd>
+        <dt>{% trans "Nilai terendah" %}</dt><dd class="text-danger">{{ stats.worst|floatformat:1 }}%</dd>
+      </dl>
+      <div class="small text-muted mt-3">{% trans "Dihitung dalam persen terhadap nilai maksimum tiap kuis yang sudah terbit." %}</div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    {% include 'includes/calculator_widget.html' with show_course=False %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% load i18n %}
+<header class="topbar">
+  <button class="topbar-toggle" type="button" id="sidebarToggle" aria-label="{% trans 'Buka menu navigasi' %}">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{% url 'dashboard' %}"><i class="bi bi-house-door"></i></a>
+    <span class="sep">/</span>
+    {% block breadcrumb %}<span class="current">{% block page_name %}{% trans "Beranda" %}{% endblock %}</span>{% endblock %}
+  </nav>
+
+  <div class="d-flex align-items-center gap-2">
+    {% include 'includes/lang_switch.html' %}
+
+    <span class="role-chip d-none d-md-inline-flex">
+      <i class="bi bi-person-badge"></i>{{ nav_role_label }}
+    </span>
+
+    <div class="user-menu" id="userMenu">
+      <button type="button" class="user-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true">
+        <span class="avatar sm">{{ nav_initials }}</span>
+        <span class="user-meta">
+          <strong>{{ user.display_name }}</strong>
+          <span>{{ user.npm_nip|default:user.username }}</span>
+        </span>
+        <i class="bi bi-chevron-down small text-muted ms-1"></i>
+      </button>
+
+      <div class="menu-pop" role="menu">
+        <div class="menu-head">
+          <div class="fw-bold">{{ user.display_name }}</div>
+          <div class="small text-muted">@{{ user.username }}{% if user.npm_nip %} · {{ user.npm_nip }}{% endif %}</div>
+          <div class="mt-1"><span class="role-chip">{{ nav_role_label }}</span></div>
+        </div>
+        <a class="menu-link" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2"></i>{% trans "Beranda" %}</a>
+        <a class="menu-link" href="{% url 'appeal_list' %}"><i class="bi bi-chat-square-text"></i>{% trans "Daftar Banding" %}</a>
+        {% if user.is_staff %}
+        <a class="menu-link" href="{% url 'admin_settings' %}"><i class="bi bi-sliders"></i>{% trans "Pengaturan & Cadangan" %}</a>
+        {% endif %}
+        <hr class="my-1">
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button type="submit" class="menu-link danger"><i class="bi bi-box-arrow-right"></i>{% trans "Keluar" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>

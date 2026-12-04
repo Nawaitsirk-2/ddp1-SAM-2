@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Pengaturan & Cadangan" %}{% endblock %}
+{% block page_name %}{% trans "Pengaturan" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Administrator" %}</div>
+    <h1>{% trans "Pengaturan & Cadangan Data" %}</h1>
+    <p class="subtitle">{% trans "Konfigurasi sistem dan pengelolaan arsip cadangan database serta dokumen kuis." %}</p>
+  </div>
+  <div class="page-actions">
+    <form method="post" action="{% url 'admin_create_backup' %}" data-loading>{% csrf_token %}
+      <button class="btn btn-primary" data-loading-text="{% trans 'Membuat cadangan…' %}">
+        <i class="bi bi-cloud-arrow-down"></i><span class="btn-label">{% trans "Buat Cadangan Sekarang" %}</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Informasi Konfigurasi" %}</h2>
+      <dl class="dl-k">
+        <dt>{% trans "Batas unggah satuan" %}</dt><dd>{{ max_upload_mb }} MB</dd>
+        <dt>{% trans "Batas unggah pindai ADF" %}</dt><dd>{{ max_batch_mb }} MB / file</dd>
+        <dt>{% trans "Retensi arsip cadangan" %}</dt><dd>{{ backup_keep }} {% trans "arsip terbaru" %}</dd>
+        <dt>{% trans "Mode Debug" %}</dt><dd>{% if debug %}{% trans "Aktif (Lokal)" %}{% else %}{% trans "Nonaktif (Produksi)" %}{% endif %}</dd>
+        <dt>{% trans "Perintah cron cadangan" %}</dt><dd class="mono small">manage.py backup_data</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-head">
+        <h3>{% trans "Arsip Cadangan Tersimpan" %}</h3>
+        <span class="hint">{% trans "Berisi database SQLite & folder media" %}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table-k table-stack">
+          <thead><tr><th>{% trans "Nama Arsip" %}</th><th>{% trans "Waktu Dibuat" %}</th><th>{% trans "Ukuran" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for b in backups %}
+            <tr>
+              <td data-label="{% trans 'Nama Arsip' %}" class="mono small fw-600">{{ b.name }}</td>
+              <td data-label="{% trans 'Waktu' %}" class="small text-muted">{{ b.mtime|date:"j M Y H:i" }}</td>
+              <td data-label="{% trans 'Ukuran' %}" class="small">{{ b.size_kb }} KB</td>
+              <td data-label="" class="actions">
+                <a href="{% url 'admin_download_backup' b.name %}" class="btn btn-soft btn-sm"><i class="bi bi-download"></i>{% trans "Unduh" %}</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="4">{% trans "Belum ada arsip cadangan. Klik Buat Cadangan Sekarang untuk membuat arsip pertama." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

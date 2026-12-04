@@ -1,0 +1,21 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="pager">
+  <span>{% blocktrans with s=page_obj.start_index e=page_obj.end_index c=page_obj.paginator.count %}Menampilkan {{ s }}–{{ e }} dari {{ c }} data{% endblocktrans %}</span>
+  <div class="pages">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if status %}&status={{ status|urlencode }}{% endif %}{% if sec_id %}&kelas={{ sec_id|urlencode }}{% endif %}{% if role %}&role={{ role|urlencode }}{% endif %}{% if action %}&action={{ action|urlencode }}{% endif %}" aria-label="{% trans 'Sebelumnya' %}">&lsaquo;</a>
+    {% endif %}
+    {% for n in page_obj.paginator.page_range %}
+      {% if n == page_obj.number %}
+        <span class="cur">{{ n }}</span>
+      {% elif n >= page_obj.number|add:"-2" and n <= page_obj.number|add:"2" %}
+        <a href="?page={{ n }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if status %}&status={{ status|urlencode }}{% endif %}{% if sec_id %}&kelas={{ sec_id|urlencode }}{% endif %}{% if role %}&role={{ role|urlencode }}{% endif %}{% if action %}&action={{ action|urlencode }}{% endif %}">{{ n }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if status %}&status={{ status|urlencode }}{% endif %}{% if sec_id %}&kelas={{ sec_id|urlencode }}{% endif %}{% if role %}&role={{ role|urlencode }}{% endif %}{% if action %}&action={{ action|urlencode }}{% endif %}" aria-label="{% trans 'Berikutnya' %}">&rsaquo;</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

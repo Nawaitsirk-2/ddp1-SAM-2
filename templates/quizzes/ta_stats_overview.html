@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Statistik Nilai" %}{% endblock %}
+{% block page_name %}{% trans "Statistik Nilai" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Asisten Dosen" %}</div>
+    <h1>{% trans "Statistik Nilai Kuis" %}</h1>
+    <p class="subtitle">{% trans "Ringkasan rata-rata, nilai tertinggi, dan nilai terendah untuk setiap kuis yang Anda ampu." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Kuis" %}</th><th>{% trans "Kelas" %}</th><th>{% trans "Dinilai" %}</th><th>{% trans "Rata-rata" %}</th><th>{% trans "Tertinggi" %}</th><th>{% trans "Terendah" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td data-label="{% trans 'Kuis' %}" class="fw-600">{{ row.quiz.title }}</td>
+          <td data-label="{% trans 'Kelas' %}" class="small text-muted">{{ row.quiz.section.course.code }} · {% trans "Kelas" %} {{ row.quiz.section.name }}</td>
+          <td data-label="{% trans 'Dinilai' %}">{% if row.s %}{{ row.s.n }} / {{ row.total }}{% else %}0 / {{ row.total }}{% endif %}</td>
+          <td data-label="{% trans 'Rata-rata' %}">{% if row.s %}{{ row.s.avg|floatformat:2 }}{% else %}–{% endif %}</td>
+          <td data-label="{% trans 'Tertinggi' %}">{% if row.s %}{{ row.s.max|score }}{% else %}–{% endif %}</td>
+          <td data-label="{% trans 'Terendah' %}">{% if row.s %}{{ row.s.min|score }}{% else %}–{% endif %}</td>
+          <td data-label="" class="actions">
+            <a href="{% url 'quiz_stats' row.quiz.pk %}" class="btn btn-soft btn-sm">{% trans "Detail Grafik" %}</a>
+            <a href="{% url 'export_csv' row.quiz.pk %}" class="btn btn-light-k btn-sm"><i class="bi bi-filetype-csv"></i>CSV</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="7">{% trans "Belum ada kuis untuk ditampilkan." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

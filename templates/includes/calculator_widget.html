@@ -1,0 +1,81 @@
+{% load i18n %}
+<div class="card-k" id="calcWidget" data-weight-label="{% trans 'Total bobot' %}" data-ideal-label="{% trans '(idealnya 100%)' %}" data-comp-placeholder="{% trans 'Nama komponen' %}">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h6 mb-0">{% trans "Kalkulator nilai" %}</h2>
+      <div class="small text-muted">{% trans "Simulasi nilai akhir berdasarkan bobot komponen (tidak mengubah nilai resmi)." %}</div>
+    </div>
+    <div class="text-end">
+      <div class="small text-muted">{% trans "Nilai akhir simulasi" %}</div>
+      <div class="h4 mb-0 text-primary" id="calcResult">-</div>
+      <div class="small text-muted" id="calcWeight"></div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k" id="calcTable">
+      <thead>
+        <tr>
+          <th>{% trans "Komponen" %}</th>
+          <th style="width:150px">{% trans "Nilai (0–100)" %}</th>
+          <th style="width:140px">{% trans "Bobot (%)" %}</th>
+          <th style="width:70px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in documents %}
+        <tr>
+          <td class="fw-600">{{ d.quiz.title }}{% if show_course %} <span class="text-muted fw-normal small">· {{ d.quiz.section.course.name }}</span>{% endif %}</td>
+          <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" value="{{ d.pct|floatformat:"2u" }}"></td>
+          <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" value="0"></td>
+          <td class="text-end"></td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td><input class="form-control form-control-sm" type="text" placeholder="{% trans 'Contoh: Kuis 1' %}"></td>
+          <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" value="80"></td>
+          <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" value="20"></td>
+          <td class="text-end"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-3">
+    <button type="button" class="btn btn-soft btn-sm" id="addCalcRow"><i class="bi bi-plus-lg"></i>{% trans "Tambah komponen (misalnya UTS / UAS)" %}</button>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.getElementById('calcWidget');
+  const tb = document.querySelector('#calcTable tbody');
+  const res = document.getElementById('calcResult');
+  const wEl = document.getElementById('calcWeight');
+  if (!tb || !res) return;
+  const wLbl = box?.dataset.weightLabel || 'Total bobot';
+  const iLbl = box?.dataset.idealLabel || '(idealnya 100%)';
+  const cPh = box?.dataset.compPlaceholder || 'Nama komponen';
+  const calc = () => {
+    let sum = 0, w = 0;
+    tb.querySelectorAll('tr').forEach(r => {
+      const ins = r.querySelectorAll('input[type=number]');
+      if (ins.length < 2) return;
+      const n = parseFloat(ins[0].value), k = parseFloat(ins[1].value);
+      if (!isNaN(n) && !isNaN(k) && k >= 0) { sum += n * k; w += k; }
+    });
+    res.textContent = w ? (sum / w).toFixed(2) : '-';
+    wEl.textContent = w ? `${wLbl} ${w.toFixed(1)}%${Math.abs(w - 100) > 0.1 ? ' ' + iLbl : ' ✓'}` : '';
+  };
+  tb.addEventListener('input', calc);
+  document.getElementById('addCalcRow')?.addEventListener('click', () => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input class="form-control form-control-sm" type="text" placeholder="${cPh}"></td>` +
+      '<td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100"></td>' +
+      '<td><input class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" value="0"></td>' +
+      '<td class="text-end"><button type="button" class="btn btn-sm btn-soft-red"><i class="bi bi-trash"></i></button></td>';
+    tr.querySelector('button').addEventListener('click', () => { tr.remove(); calc(); });
+    tb.appendChild(tr);
+    calc();
+  });
+  calc();
+})();
+</script>

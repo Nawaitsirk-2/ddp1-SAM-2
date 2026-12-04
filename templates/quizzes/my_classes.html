@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Kelas Saya" %}{% endblock %}
+{% block page_name %}{% trans "Kelas Saya" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Mahasiswa" %}</div>
+    <h1>{% trans "Kelas Saya" %}</h1>
+    <p class="subtitle">{% trans "Daftar mata kuliah yang Anda ikuti beserta ringkasan nilai kuis yang telah dipublikasikan." %}</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for r in rows %}
+  <div class="col-md-6 col-xl-4">
+    <div class="card course-card">
+      <div class="course-band red"></div>
+      <div class="course-body">
+        <div class="course-code">{{ r.section.course.code }}</div>
+        <div class="course-name">{{ r.section.course.name }}</div>
+        <div class="course-meta mb-3">
+          <span><i class="bi bi-people"></i>{% trans "Kelas" %} {{ r.section.name }}</span>
+          <span><i class="bi bi-calendar3"></i>{{ r.section.term }}</span>
+        </div>
+        <dl class="dl-k mb-2">
+          <dt>{% trans "Kuis terbit" %}</dt><dd>{{ r.published_count }} {% trans "kuis" %}</dd>
+          <dt>{% trans "Rata-rata Anda" %}</dt><dd>{% if r.avg_pct != None %}{{ r.avg_pct|floatformat:1 }}%{% else %}–{% endif %}</dd>
+        </dl>
+        {% if r.tas %}
+        <div class="small text-muted mt-2">
+          {% trans "Asdos:" %} {% for t in r.tas %}{{ t.display_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="course-foot">
+        <a href="{% url 'section_detail' r.section.pk %}" class="btn btn-primary btn-sm flex-grow-1">{% trans "Buka Arsip Kelas" %}</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card">
+      <div class="empty-state">
+        <div class="icon"><i class="bi bi-journal-x"></i></div>
+        <h3>{% trans "Belum terdaftar di kelas kuliah" %}</h3>
+        <p>{% trans "Anda belum terdaftar pada kelas mana pun semester ini." %}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

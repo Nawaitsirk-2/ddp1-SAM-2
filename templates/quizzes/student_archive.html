@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Arsip Kuis" %}{% endblock %}
+{% block page_name %}{% trans "Arsip Kuis" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Mahasiswa" %}</div>
+    <h1>{% trans "Arsip Kuis Saya" %}</h1>
+    <p class="subtitle">{% trans "Semua lembar kuis, hasil koreksi, nilai, dan catatan asdos yang sudah dipublikasikan." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="get" class="filter-bar">
+    <div class="search input-icon">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari nama kuis, mata kuliah, atau catatan…' %}">
+    </div>
+    <select name="kelas" class="form-select w-auto" aria-label="{% trans 'Filter kelas' %}">
+      <option value="">{% trans "Semua kelas" %}</option>
+      {% for s in sections %}
+        <option value="{{ s.pk }}" {% if sec_id == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.course.code }} · {% trans "Kelas" %} {{ s.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if q or sec_id %}<a href="{% url 'student_archive' %}" class="btn btn-light-k btn-sm">{% trans "Reset" %}</a>{% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Mata Kuliah" %}</th><th>{% trans "Nama Kuis" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Status Koreksi" %}</th><th>{% trans "Catatan Asdos" %}</th><th>{% trans "Banding" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for d in page_obj %}
+        <tr>
+          <td data-label="{% trans 'Mata Kuliah' %}">
+            <div class="fw-600">{{ d.quiz.section.course.name }}</div>
+            <div class="small text-muted">{% trans "Kelas" %} {{ d.quiz.section.name }}</div>
+          </td>
+          <td data-label="{% trans 'Nama Kuis' %}" class="fw-600">{{ d.quiz.title }}</td>
+          <td data-label="{% trans 'Nilai' %}"><span class="score-pill {{ d.score_pct|pct_tone }}">{{ d.score|score }} <small>/ {{ d.quiz.max_score|score }}</small></span></td>
+          <td data-label="{% trans 'Status' %}">{{ d|doc_badge }}</td>
+          <td data-label="{% trans 'Catatan' %}" class="small">{{ d.feedback|default:"–"|truncatechars:60 }}</td>
+          <td data-label="{% trans 'Banding' %}">
+            {% for a in d.appeals.all %}{{ a|appeal_badge }}{% empty %}<span class="text-muted small">–</span>{% endfor %}
+          </td>
+          <td data-label="" class="actions">
+            <a href="{% url 'workspace_view' d.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-eye"></i>{% trans "Hasil Koreksi" %}</a>
+            <a href="{% url 'download_corrected' d.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Unduh PDF' %}"><i class="bi bi-download"></i></a>
+            <a href="{% url 'submit_appeal' d.pk %}" class="btn btn-light-k btn-sm">{% trans "Banding" %}</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="7">{% trans "Belum ada dokumen kuis yang dipublikasikan." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'includes/pagination.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Ajukan Banding" %}{% endblock %}
+{% block page_name %}{% trans "Ajukan Banding" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'student_archive' %}">{% trans "Arsip Kuis" %}</a><span class="sep">/</span>
+  <span class="current">{% trans "Ajukan Banding" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'section_detail' doc.quiz.section_id %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke arsip kelas" %}</a>
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ doc.quiz.section.course.code }} · {% trans "Kelas" %} {{ doc.quiz.section.name }}</div>
+    <h1>{% trans "Ajukan Banding" %} · {{ doc.quiz.title }}</h1>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Ringkasan Penilaian Saat Ini" %}</h2>
+      <dl class="dl-k mb-3">
+        <dt>{% trans "Kuis" %}</dt><dd>{{ doc.quiz.title }}</dd>
+        <dt>{% trans "Nilai saat ini" %}</dt><dd><span class="score-pill info">{{ doc.score|score }} <small>/ {{ doc.quiz.max_score|score }}</small></span></dd>
+        <dt>{% trans "Status" %}</dt><dd>{{ doc|doc_badge }}</dd>
+      </dl>
+      {% if doc.feedback %}
+      <div class="small text-muted mb-1 fw-600">{% trans "Catatan asdos" %}</div>
+      <div class="quote mb-3">{{ doc.feedback }}</div>
+      {% endif %}
+      <a href="{% url 'workspace_view' doc.pk %}" class="btn btn-soft btn-sm w-100"><i class="bi bi-eye"></i>{% trans "Lihat Hasil Koreksi PDF" %}</a>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Formulir Pengajuan Banding" %}</h2>
+      <form method="post" data-loading>{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>
+          {{ form.reason }}
+          <div class="form-text">{{ form.reason.help_text }}</div>
+          {% for e in form.reason.errors %}<div class="invalid-msg"><i class="bi bi-exclamation-circle"></i>{{ e }}</div>{% endfor %}
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-accent" data-loading-text="{% trans 'Mengirim…' %}"><i class="bi bi-send"></i><span class="btn-label">{% trans "Kirim Banding" %}</span></button>
+          <a class="btn btn-light-k" href="{% url 'section_detail' doc.quiz.section_id %}">{% trans "Batal" %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('textarea').forEach(i=>i.classList.add('form-control'));</script>
+{% endblock %}

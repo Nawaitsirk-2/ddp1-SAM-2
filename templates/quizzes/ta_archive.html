@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load i18n ui %}
+{% block title %}{% trans "Arsip Dokumen Kuis" %}{% endblock %}
+{% block page_name %}{% trans "Arsip Kuis" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Asisten Dosen" %}</div>
+    <h1>{% trans "Arsip Dokumen Kuis" %}</h1>
+    <p class="subtitle">{% trans "Cari dan saring lembar jawaban mahasiswa lintas kuis dan kelas yang Anda ampu." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="get" class="filter-bar">
+    <div class="search input-icon">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari nama mahasiswa, NPM, atau judul kuis…' %}">
+    </div>
+    <select name="kelas" class="form-select w-auto" aria-label="{% trans 'Filter kelas' %}">
+      <option value="">{% trans "Semua kelas" %}</option>
+      {% for s in sections %}
+        <option value="{{ s.pk }}" {% if sec_id == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.course.code }} · {% trans "Kelas" %} {{ s.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="status" class="form-select w-auto" aria-label="{% trans 'Filter status' %}">
+      <option value="">{% trans "Semua status" %}</option>
+      <option value="ungraded" {% if status == 'ungraded' %}selected{% endif %}>{% trans "Belum dinilai" %}</option>
+      <option value="graded" {% if status == 'graded' %}selected{% endif %}>{% trans "Sudah dinilai" %}</option>
+      <option value="published" {% if status == 'published' %}selected{% endif %}>{% trans "Dipublikasikan" %}</option>
+    </select>
+    <button class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if q or status or sec_id %}<a href="{% url 'ta_archive' %}" class="btn btn-light-k btn-sm">{% trans "Reset" %}</a>{% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Mahasiswa" %}</th><th>{% trans "Kuis" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for d in page_obj %}
+        <tr>
+          <td data-label="{% trans 'Mahasiswa' %}">
+            <div class="cell-user">
+              <span class="avatar sm blue">{{ d.student.display_name|slice:":1"|upper }}</span>
+              <div><strong>{{ d.student.display_name }}</strong><span class="mono">{{ d.student.npm_nip|default:d.student.username }}</span></div>
+            </div>
+          </td>
+          <td data-label="{% trans 'Kuis' %}">
+            <div class="fw-600">{{ d.quiz.title }}</div>
+            <div class="small text-muted">{{ d.quiz.section.course.name }} · {% trans "Kelas" %} {{ d.quiz.section.name }}</div>
+          </td>
+          <td data-label="{% trans 'Nilai' %}">
+            {% if d.score is not None %}
+              <span class="score-pill {{ d.score_pct|pct_tone }}">{{ d.score|score }} <small>/ {{ d.quiz.max_score|score }}</small></span>
+            {% else %}–{% endif %}
+          </td>
+          <td data-label="{% trans 'Status' %}">{{ d|doc_badge }}</td>
+          <td data-label="" class="actions">
+            <a href="{% url 'workspace_edit' d.pk %}" class="btn btn-primary btn-sm">{% trans "Koreksi" %}</a>
+            <a href="{% url 'grade_document' d.pk %}" class="btn btn-soft btn-sm">{% trans "Nilai" %}</a>
+            <a href="{% url 'download_corrected' d.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Unduh PDF hasil koreksi' %}"><i class="bi bi-download"></i></a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="5">{% trans "Tidak ada dokumen yang sesuai dengan kriteria pencarian." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'includes/pagination.html' %}
+</div>
+{% endblock %}

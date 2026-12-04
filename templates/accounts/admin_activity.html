@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Riwayat Aktivitas" %}{% endblock %}
+{% block page_name %}{% trans "Riwayat Aktivitas" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Administrator" %}</div>
+    <h1>{% trans "Riwayat Aktivitas Sistem" %}</h1>
+    <p class="subtitle">{% trans "Catatan audit login, unggah dokumen, perubahan nilai, banding, dan ekspor." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="get" class="filter-bar">
+    <div class="search input-icon">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari pengguna atau keterangan…' %}">
+    </div>
+    <select name="action" class="form-select w-auto" aria-label="{% trans 'Filter aksi' %}">
+      <option value="">{% trans "Semua aksi" %}</option>
+      {% for act in actions %}
+        <option value="{{ act }}" {% if action == act %}selected{% endif %}>{{ act }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary btn-sm">{% trans "Filter" %}</button>
+    {% if q or action %}<a href="{% url 'admin_activity' %}" class="btn btn-light-k btn-sm">{% trans "Reset" %}</a>{% endif %}
+  </form>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead><tr><th>{% trans "Waktu" %}</th><th>{% trans "Pengguna" %}</th><th>{% trans "Aksi" %}</th><th>{% trans "Keterangan" %}</th></tr></thead>
+      <tbody>
+        {% for log in page_obj %}
+        <tr>
+          <td data-label="{% trans 'Waktu' %}" class="small text-muted text-nowrap">{{ log.created_at|date:"j M Y H:i" }}</td>
+          <td data-label="{% trans 'Pengguna' %}" class="fw-600">{% if log.user %}{{ log.user.display_name }}{% else %}{% trans "Sistem" %}{% endif %}</td>
+          <td data-label="{% trans 'Aksi' %}"><span class="badge-status badge-info">{{ log.action }}</span></td>
+          <td data-label="{% trans 'Keterangan' %}" class="small">{{ log.detail|default:"–" }}</td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="4">{% trans "Belum ada catatan aktivitas yang cocok." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'includes/pagination.html' %}
+</div>
+{% endblock %}

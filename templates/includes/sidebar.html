@@ -1,0 +1,88 @@
+{% load i18n ui %}
+<aside class="sidebar" aria-label="{% trans 'Navigasi utama' %}">
+  <a class="sidebar-brand" href="{% url 'dashboard' %}">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <path d="m9 15 2 2 4-4"/>
+      </svg>
+    </span>
+    <span>Kuis Digital<span class="brand-sub">{% trans "Portal Koreksi Akademik" %}</span></span>
+  </a>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-label">{% trans "Umum" %}</div>
+      <a class="nav-item-k {% active 'dashboard' %}" href="{% url 'dashboard' %}">
+        <i class="bi bi-grid-1x2-fill"></i><span>{% trans "Beranda" %}</span>
+      </a>
+    </div>
+
+    {% if nav_is_student %}
+    <div class="nav-group">
+      <div class="nav-label">{% trans "Mahasiswa" %}</div>
+      <a class="nav-item-k {% active 'my_classes' %}" href="{% url 'my_classes' %}">
+        <i class="bi bi-journal-bookmark-fill"></i><span>{% trans "Kelas Saya" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'student_archive' %}" href="{% url 'student_archive' %}">
+        <i class="bi bi-folder2-open"></i><span>{% trans "Arsip Kuis" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'student_stats' %}" href="{% url 'student_stats' %}">
+        <i class="bi bi-bar-chart-line-fill"></i><span>{% trans "Statistik Nilai" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'grade_calculator' %}" href="{% url 'grade_calculator' %}">
+        <i class="bi bi-calculator-fill"></i><span>{% trans "Kalkulator Nilai" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'appeal_list' 'submit_appeal' %}" href="{% url 'appeal_list' %}">
+        <i class="bi bi-chat-square-text-fill"></i><span>{% trans "Banding" %}</span>
+      </a>
+    </div>
+    {% endif %}
+
+    {% if nav_is_ta %}
+    <div class="nav-group">
+      <div class="nav-label">{% trans "Asisten Dosen" %}</div>
+      <a class="nav-item-k {% active 'ta_classes' %}" href="{% url 'ta_classes' %}">
+        <i class="bi bi-easel2-fill"></i><span>{% trans "Kelas yang Diampu" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'ta_quizzes' 'quiz_create' 'quiz_detail' 'quiz_rubric' 'quiz_answer_sheets' 'quiz_scan_import' 'grade_document' 'workspace_edit' %}" href="{% url 'ta_quizzes' %}">
+        <i class="bi bi-clipboard2-check-fill"></i><span>{% trans "Kelola Kuis" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'ta_archive' %}" href="{% url 'ta_archive' %}">
+        <i class="bi bi-archive-fill"></i><span>{% trans "Arsip Kuis" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'appeal_list' 'review_appeal' %}" href="{% url 'appeal_list' %}">
+        <i class="bi bi-inboxes-fill"></i><span>{% trans "Banding" %}</span>
+        {% if nav_pending_review %}<span class="nav-count">{{ nav_pending_review }}</span>{% endif %}
+      </a>
+      <a class="nav-item-k {% active 'ta_stats_overview' 'quiz_stats' %}" href="{% url 'ta_stats_overview' %}">
+        <i class="bi bi-pie-chart-fill"></i><span>{% trans "Statistik Nilai" %}</span>
+      </a>
+    </div>
+    {% endif %}
+
+    {% if user.is_staff %}
+    <div class="nav-group">
+      <div class="nav-label">{% trans "Administrator" %}</div>
+      <a class="nav-item-k {% active 'admin_users' %}" href="{% url 'admin_users' %}">
+        <i class="bi bi-people-fill"></i><span>{% trans "Manajemen Pengguna" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'admin_activity' %}" href="{% url 'admin_activity' %}">
+        <i class="bi bi-clock-history"></i><span>{% trans "Riwayat Aktivitas" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'admin_settings' %}" href="{% url 'admin_settings' %}">
+        <i class="bi bi-sliders"></i><span>{% trans "Pengaturan" %}</span>
+      </a>
+      <a class="nav-item-k" href="{% url 'admin:index' %}">
+        <i class="bi bi-shield-lock-fill"></i><span>{% trans "Panel Admin Django" %}</span>
+      </a>
+    </div>
+    {% endif %}
+  </nav>
+
+  <div class="sidebar-foot">
+    <div><strong class="text-white">{{ user.display_name }}</strong></div>
+    <div>{{ nav_role_label }}</div>
+  </div>
+</aside>
