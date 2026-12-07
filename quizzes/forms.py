@@ -5,7 +5,7 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
-from .models import Quiz, RubricItem
+from .models import ExamRoom, Quiz, RubricItem
 
 ALLOWED_EXT = {'.pdf', '.jpg', '.jpeg', '.png'}
 
@@ -96,6 +96,63 @@ class AnswerSheetForm(forms.Form):
     )
 
 
+class QuestionPaperQRForm(forms.Form):
+    POSITION_CHOICES = [
+        ('top_right', _('Pojok kanan atas')),
+        ('top_left', _('Pojok kiri atas')),
+        ('bottom_right', _('Pojok kanan bawah')),
+        ('bottom_left', _('Pojok kiri bawah')),
+        ('header_band', _('Pita header baru di atas halaman (tanpa menimpa soal)')),
+    ]
+    STAMP_CHOICES = [
+        ('all', _('Semua halaman kertas soal')),
+        ('first', _('Halaman pertama saja')),
+    ]
+    OUTPUT_CHOICES = [
+        ('combined_pdf', _('Satu PDF gabungan siap cetak (semua mahasiswa)')),
+        ('zip', _('Arsip ZIP per mahasiswa (Nama_NPM_KodeAsdos.pdf)')),
+    ]
+
+    question_paper = forms.FileField(
+        label=_('File kertas soal (PDF, JPG, atau PNG)'),
+        help_text=_('Sistem akan menyisipkan kode QR pengenal mahasiswa ke dalam kertas soal ini.'),
+    )
+    qr_position = forms.ChoiceField(
+        label=_('Posisi kode QR pada kertas soal'),
+        choices=POSITION_CHOICES,
+        initial='top_right',
+    )
+    stamp_pages = forms.ChoiceField(
+        label=_('Halaman yang diberi QR'),
+        choices=STAMP_CHOICES,
+        initial='all',
+    )
+    output_format = forms.ChoiceField(
+        label=_('Format unduhan'),
+        choices=OUTPUT_CHOICES,
+        initial='combined_pdf',
+    )
+    students = forms.ModelMultipleChoiceField(
+        queryset=User.objects.none(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label=_('Mahasiswa (kosongkan untuk semua mahasiswa bimbingan)'),
+    )
+
+    def __init__(self, *args, section=None, ta_user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if section is not None and ta_user is not None:
+            from academics.access import ta_students
+            self.fields['students'].queryset = ta_students(ta_user, section)
+        elif section is not None:
+            self.fields['students'].queryset = User.objects.filter(enrollments__section=section).order_by('npm_nip', 'username')
+        self.fields['students'].label_from_instance = lambda u: f'{u.npm_nip or "-"} · {u.display_name}'
+
+    def clean_question_paper(self):
+        f = validate_doc_file(self.cleaned_data['question_paper'], max_mb=getattr(settings, 'MAX_BATCH_UPLOAD_MB', 50))
+        return f
+
+
 class MultipleFileInput(forms.ClearableFileInput):
     allow_multiple_selected = True
 
@@ -130,3 +187,48 @@ class BatchScanForm(forms.Form):
         for f in files:
             validate_doc_file(f, max_mb=max_mb)
         return files
+
+
+class SeatingGeneratorForm(forms.Form):
+    ORDER_CHOICES = [
+        ('random', _('Acak (disarankan untuk mencegah kecurangan)')),
+        ('roll_asc', _('Berurutan berdasarkan Roll Number')),
+    ]
+    DISTRIBUTION_CHOICES = [
+        ('balanced', _('Bagi merata ke semua ruang terpilih')),
+        ('sequential', _('Isi ruang satu per satu secara berurutan')),
+    ]
+    SPACING_CHOICES = [
+        ('adjacent', _('Kursi bersebelahan (isi penuh)')),
+        ('alternate', _('Selang-seling / berjarak (jika kapasitas mencukupi)')),
+    ]
+
+    rooms = forms.ModelMultipleChoiceField(
+        queryset=ExamRoom.objects.none(),
+        widget=forms.CheckboxSelectMultiple,
+        label=_('Pilih ruang ujian'),
+        error_messages={'required': _('Pilih minimal satu ruang ujian.')},
+    )
+    order_mode = forms.ChoiceField(
+        label=_('Urutan penempatan mahasiswa'),
+        choices=ORDER_CHOICES,
+        initial='random',
+    )
+    distribution = forms.ChoiceField(
+        label=_('Distribusi antar ruang'),
+        choices=DISTRIBUTION_CHOICES,
+        initial='balanced',
+    )
+    spacing = forms.ChoiceField(
+        label=_('Pola jarak kursi'),
+        choices=SPACING_CHOICES,
+        initial='adjacent',
+    )
+
+    def __init__(self, *args, rooms_qs=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        qs = rooms_qs if rooms_qs is not None else ExamRoom.objects.all().order_by('code')
+        self.fields['rooms'].queryset = qs
+        self.fields['rooms'].label_from_instance = lambda r: f'{r.name} ({r.rows}×{r.cols} · Kapasitas {r.capacity})'
+        if not self.is_bound:
+            self.fields['rooms'].initial = list(qs.values_list('pk', flat=True))

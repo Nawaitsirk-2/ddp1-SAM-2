@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Persiapan Kuis" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Persiapan Kuis" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'ta_classes' %}">{% trans "Kelas yang Diampu" %}</a><span class="sep">/</span>
+  <a href="{% url 'section_detail' quiz.section.pk %}">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</a><span class="sep">/</span>
+  <span class="current">{{ quiz.title }} · {% trans "Persiapan Kuis" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'section_detail' quiz.section.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
+
+<div class="page-header mb-4">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }} · {% trans "Khusus Asisten Dosen" %}</div>
+    <h1>{{ quiz.title }} · {% trans "Persiapan Kuis" %}</h1>
+    <p class="subtitle">{% trans "Siapkan kertas kuis ber-QR, atur rubrik penilaian, dan buat denah tempat duduk ujian sebelum kuis dimulai." %}</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-k h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #bfdbfe; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <div class="stat-icon blue" style="width:52px;height:52px;font-size:1.5rem;flex-shrink:0;">
+          <i class="bi bi-qr-code-scan"></i>
+        </div>
+        <div>
+          <div class="page-eyebrow" style="color: var(--blue);">{% trans "Kertas Kuis & Identifikasi Otomatis" %}</div>
+          <h2 class="h4 mb-1">{% trans "Generator Kertas Kuis Ber-QR" %}</h2>
+          <p class="small text-muted mb-0">{% trans "Sisipkan kode QR pengenal unik setiap mahasiswa ke dalam file kertas soal (PDF/gambar) atau buat lembar jawaban kosong ber-QR siap cetak agar hasil pindai otomatis diganti namanya dan disortir ke folder tugas tiap mahasiswa." %}</p>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+        <span class="tag"><i class="bi bi-people me-1"></i>{{ student_count }} {% trans "mahasiswa bimbingan" %}</span>
+        <a href="{% url 'quiz_question_paper_qr' quiz.pk %}" class="btn btn-primary">
+          <i class="bi bi-qr-code-scan"></i>{% trans "Buka Generator Kertas Kuis Ber-QR" %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-k h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #cbd5e1; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 70%);">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <div class="stat-icon navy" style="width:52px;height:52px;font-size:1.5rem;flex-shrink:0;">
+          <i class="bi bi-list-check"></i>
+        </div>
+        <div>
+          <div class="page-eyebrow">{% trans "Kriteria Penilaian" %}</div>
+          <h2 class="h4 mb-1">{% trans "Rubrik" %}</h2>
+          <p class="small text-muted mb-0">{% trans "Atur komponen soal dan bobot poin untuk penjumlahan nilai otomatis saat koreksi." %}</p>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+        <span class="tag">{{ rubric_count }} {% trans "komponen" %}</span>
+        <a href="{% url 'quiz_rubric' quiz.pk %}" class="btn btn-soft">
+          <i class="bi bi-list-check"></i>{% trans "Kelola Rubrik" %}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4" style="border-top: 2px solid #cbd5e1; opacity: 1;">
+
+<div class="card-k mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h6 mb-0"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>{% trans "Pengaturan Generator Denah" %} ({{ student_count }} {% trans "mahasiswa bimbingan" %})</h2>
+    <a href="{% url 'user_profile' %}" class="btn btn-light-k btn-sm">
+      <i class="bi bi-person-lines-fill"></i>{% trans "Daftar Roll Number" %}
+    </a>
+  </div>
+  {% if form.non_field_errors %}
+    <div class="alert-k alert-danger mb-3">
+      <i class="bi bi-exclamation-octagon"></i>
+      <div>{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+    </div>
+  {% endif %}
+  <form method="post" data-loading>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <label class="form-label fw-600">{{ form.rooms.label }}</label>
+        <div class="p-3 border rounded bg-light d-flex flex-column gap-2">
+          {{ form.rooms }}
+        </div>
+        {% for e in form.rooms.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.order_mode.id_for_label }}">{{ form.order_mode.label }}</label>
+            {{ form.order_mode }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.distribution.id_for_label }}">{{ form.distribution.label }}</label>
+            {{ form.distribution }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="{{ form.spacing.id_for_label }}">{{ form.spacing.label }}</label>
+            {{ form.spacing }}
+          </div>
+        </div>
+        <div class="mt-3 d-flex flex-wrap align-items-center gap-2">
+          <button class="btn btn-primary" data-loading-text="{% trans 'Membuat denah…' %}">
+            <i class="bi bi-shuffle"></i><span class="btn-label">{% if has_assignments %}{% trans "Acak / Buat Ulang Denah" %}{% else %}{% trans "Generate Denah Tempat Duduk" %}{% endif %}</span>
+          </button>
+          <span class="small text-muted">
+            {% trans "Kursi pada denah Excel hanya menampilkan Roll Number mahasiswa agar aman ditempel di pintu ruang ujian." %}
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card-k mb-4" style="padding: 0.85rem 1.15rem; border: 2px solid #16a34a; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%);">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="d-flex align-items-center gap-3">
+      <div class="stat-icon green" style="width:38px;height:38px;font-size:1.15rem;flex-shrink:0;">
+        <i class="bi bi-file-earmark-excel-fill"></i>
+      </div>
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h2 class="h6 mb-0" style="color:#14532d;">
+            {% if has_assignments %}
+              {% trans "Denah Tempat Duduk Excel Siap Diunduh" %}
+            {% else %}
+              {% trans "Belum Ada File Excel Denah" %}
+            {% endif %}
+          </h2>
+          {% if has_assignments %}
+            <span class="badge-status badge-success mono"><i class="bi bi-file-earmark-spreadsheet me-1"></i>{{ excel_filename }}</span>
+          {% endif %}
+        </div>
+        {% if has_assignments %}
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+            {% for rg in occupied_rooms %}
+              <span class="tag">{{ rg.room.name }}: {{ rg.occupied_count }}/{{ rg.room.capacity }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="small text-muted">
+            {% trans "Klik tombol Generate Denah Tempat Duduk di atas untuk membuat file Excel (.xlsx) denah kursi ruang ujian." %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if has_assignments %}
+    <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+      <a href="{% url 'quiz_seating_xlsx' quiz.pk %}" class="btn btn-success btn-sm">
+        <i class="bi bi-file-earmark-excel me-1"></i>{% trans "Unduh Excel Denah (.xlsx)" %}
+      </a>
+      <a href="{% url 'quiz_seating_pdf' quiz.pk %}" class="btn btn-light-k btn-sm">
+        <i class="bi bi-file-earmark-pdf me-1"></i>{% trans "PDF" %}
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <h3><i class="bi bi-people me-2 text-primary"></i>{% trans "Daftar Referensi Roll Number Mahasiswa Bimbingan (Khusus Asisten Dosen)" %}</h3>
+    <span class="hint">{{ assigned_count }} / {{ student_count }} {% trans "mahasiswa ditempatkan" %}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead>
+        <tr>
+          <th>{% trans "Roll Number" %}</th>
+          <th>{% trans "Mahasiswa" %}</th>
+          <th>NPM</th>
+          <th>{% trans "Ruang Ujian" %}</th>
+          <th>{% trans "Nomor Kursi" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in roster_rows %}
+        <tr>
+          <td data-label="{% trans 'Roll Number' %}">
+            <span class="badge-status badge-navy mono">{{ row.student.roll_number|default:"–" }}</span>
+          </td>
+          <td data-label="{% trans 'Mahasiswa' %}">
+            <strong>{{ row.student.display_name }}</strong>
+            <div class="small text-muted">@{{ row.student.username }}</div>
+          </td>
+          <td data-label="NPM" class="mono small">{{ row.student.npm_nip|default:"–" }}</td>
+          <td data-label="{% trans 'Ruang Ujian' %}">
+            {% if row.assignment %}
+              <span class="fw-600">{{ row.assignment.room.name }}</span>
+            {% else %}
+              <span class="text-muted small">{% trans "Belum ditempatkan" %}</span>
+            {% endif %}
+          </td>
+          <td data-label="{% trans 'Nomor Kursi' %}" class="mono">
+            {% if row.assignment %}#{{ row.assignment.seat_number }}{% else %}–{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="5">{% trans "Belum ada mahasiswa bimbingan terdaftar di kelas ini." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('form select').forEach(s => s.classList.add('form-select'));
+  document.querySelectorAll('form input[type=checkbox]').forEach(c => c.classList.add('form-check-input', 'me-2'));
+</script>
+{% endblock %}

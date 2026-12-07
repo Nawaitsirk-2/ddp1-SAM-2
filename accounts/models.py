@@ -14,6 +14,19 @@ class User(AbstractUser):
     role = models.CharField('peran', max_length=10, choices=Role.choices, default=Role.STUDENT)
     # NPM (mahasiswa) atau NIP/ID asdos; dipakai untuk pencarian dan pemetaan SSO nanti.
     npm_nip = models.CharField('NPM/ID', max_length=30, unique=True, null=True, blank=True)
+    # Kode personal Asisten Dosen yang ditetapkan universitas (mis. BIO, APP).
+    ta_code = models.CharField('kode asdos', max_length=20, unique=True, null=True, blank=True)
+    # Nomor urut ujian (roll number) mahasiswa untuk denah duduk (mis. R001).
+    roll_number = models.CharField('nomor urut ujian', max_length=20, unique=True, null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if self.ta_code is not None:
+            cleaned = self.ta_code.strip().upper()
+            self.ta_code = cleaned or None
+        if self.roll_number is not None:
+            cleaned_rn = self.roll_number.strip().upper()
+            self.roll_number = cleaned_rn or None
+        super().save(*args, **kwargs)
 
     @property
     def display_name(self):

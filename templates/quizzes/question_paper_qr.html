@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Generator Kertas Kuis Ber-QR" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Generator Kertas Kuis Ber-QR" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'quiz_prepare' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <span class="current">{% trans "Generator Kertas Kuis Ber-QR" %}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'quiz_prepare' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke Persiapan" %} {{ quiz.title }}</a>
+
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }} · {% trans "Khusus Asisten Dosen" %}</div>
+    <h1>{% trans "Generator Kertas Kuis Ber-QR" %}</h1>
+    <p class="subtitle">{% trans "Sisipkan kode QR pengenal unik setiap mahasiswa ke dalam file kertas soal Anda, atau buat lembar jawaban kosong ber-QR siap cetak." %}</p>
+  </div>
+  <div class="page-actions">
+    <a href="{% url 'ta_code_settings' %}?next={{ request.path|urlencode }}" class="btn btn-light-k">
+      <i class="bi bi-person-vcard"></i>{% trans "Kode Asdos" %}: <strong class="mono ms-1">{{ user.ta_code|default:"–" }}</strong>
+    </a>
+    <a href="{% url 'quiz_scan_import' quiz.pk %}" class="btn btn-soft"><i class="bi bi-folder-plus"></i>{% trans "Impor Folder Pindai Massal" %}</a>
+  </div>
+</div>
+
+{% if not user.ta_code %}
+<div class="alert-k alert-warning mb-3">
+  <i class="bi bi-exclamation-triangle"></i>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 w-100">
+    <div>
+      <strong>{% trans "Kode Asisten Dosen belum diisi." %}</strong>
+      {% trans "Masukkan kode personal Asisten Dosen Anda (mis. BIO) agar penamaan file mengikuti kode resmi dari universitas." %}
+    </div>
+    <a href="{% url 'ta_code_settings' %}?next={{ request.path|urlencode }}" class="btn btn-primary btn-sm">{% trans "Atur Kode Asdos" %}</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-lg-6 d-flex flex-column gap-3">
+    <div class="card-k">
+      <h2 class="h6 mb-1"><i class="bi bi-qr-code-scan me-2 text-primary"></i>{% trans "Opsi 1: Sisipkan QR ke Dalam Kertas Soal" %}</h2>
+      <p class="small text-muted mb-3">{% trans "Unggah file kertas soal (PDF/gambar). Sistem menanamkan kode QR unik untuk setiap mahasiswa ke dalam salinan kertas soal tersebut." %}</p>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.question_paper.id_for_label }}">{{ form.question_paper.label }}</label>
+          <div class="drop-zone">
+            <i class="bi bi-file-earmark-arrow-up"></i>
+            <div class="fw-600 mt-1">{% trans "Pilih atau seret file kertas soal ke sini" %}</div>
+            <div class="small text-muted">{% trans "Mendukung PDF (1 atau banyak halaman), JPG, atau PNG" %}</div>
+            <div class="file-names"></div>
+            {{ form.question_paper }}
+          </div>
+          {% if form.question_paper.help_text %}<div class="form-text">{{ form.question_paper.help_text }}</div>{% endif %}
+          {% for e in form.question_paper.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.qr_position.id_for_label }}">{{ form.qr_position.label }}</label>
+          {{ form.qr_position }}
+          {% for e in form.qr_position.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.stamp_pages.id_for_label }}">{{ form.stamp_pages.label }}</label>
+            {{ form.stamp_pages }}
+            {% for e in form.stamp_pages.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.output_format.id_for_label }}">{{ form.output_format.label }}</label>
+            {{ form.output_format }}
+            {% for e in form.output_format.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+
+        {% if student_count %}
+        <details class="mb-3">
+          <summary class="small fw-600 text-primary" style="cursor:pointer;">
+            {% blocktrans with c=student_count %}Pilih mahasiswa tertentu (opsional — default seluruh {{ c }} mahasiswa bimbingan){% endblocktrans %}
+          </summary>
+          <div class="mt-2 p-2 border rounded" style="max-height: 220px; overflow-y: auto;">
+            {{ form.students }}
+          </div>
+          {% for e in form.students.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </details>
+        {% endif %}
+
+        <button class="btn btn-primary w-100" {% if not student_count %}disabled{% endif %}>
+          <i class="bi bi-qr-code"></i>
+          {% blocktrans with c=student_count %}Buat & Unduh Kertas Kuis Ber-QR ({{ c }} Mahasiswa){% endblocktrans %}
+        </button>
+      </form>
+    </div>
+
+    <div class="card-k">
+      <h2 class="h6 mb-1"><i class="bi bi-file-earmark-ruled me-2 text-primary"></i>{% trans "Opsi 2: Cetak Lembar Jawaban Kosong Ber-QR" %}</h2>
+      <p class="small text-muted mb-3">{% blocktrans with c=student_count %}Belum memakai file soal PDF? Buat satu PDF berisi lembar jawaban bergaris kosong dengan kode QR unik untuk {{ c }} mahasiswa bimbingan.{% endblocktrans %}</p>
+      <form method="get" action="{% url 'quiz_answer_sheets' quiz.pk %}">
+        <div class="mb-3">
+          <label class="form-label" for="{{ blank_form.pages_per_student.id_for_label }}">{{ blank_form.pages_per_student.label }}</label>
+          {{ blank_form.pages_per_student }}
+          <div class="form-text">{{ blank_form.pages_per_student.help_text }}</div>
+        </div>
+        <input type="hidden" name="unduh" value="1">
+        <button class="btn btn-soft w-100" {% if not student_count %}disabled{% endif %}>
+          <i class="bi bi-printer"></i>
+          {% blocktrans with c=student_count %}Unduh PDF Lembar Jawaban Kosong Ber-QR ({{ c }} Mahasiswa){% endblocktrans %}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6 d-flex flex-column gap-3">
+    <div class="card-k">
+      <h2 class="h6 mb-2">{% trans "Alur Kerja QR Kertas Soal & Pengurutan Otomatis" %}</h2>
+      <ol class="small text-muted ps-3 mb-0 d-flex flex-column gap-2">
+        <li>{% trans "Unggah file kertas soal di samping (atau cetak lembar jawaban kosong ber-QR) lalu bagikan sesuai nama & NPM pada lencana QR." %}</li>
+        <li>{% trans "Setelah mahasiswa mengerjakan, pindai seluruh kertas lalu unggah melalui fitur Impor Folder Pindai Massal." %}</li>
+        <li>{% trans "Sistem membaca QR pengenal mahasiswa, mengganti nama file menjadi" %} <code class="mono">StudentName_NPM_CodeOfTeachingAssistant.pdf</code>, {% trans "dan menyortirnya ke folder tugas" %} <code class="mono">{{ assignment_folder }}/</code> {% trans "untuk masing-masing mahasiswa." %}</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="h6 mb-0">{% trans "Pratinjau Penamaan File & Folder Tujuan" %}</h2>
+          <div class="small text-muted">{% trans "Folder tugas:" %} <code class="mono">quiz_docs/{{ assignment_folder }}/</code></div>
+        </div>
+        <span class="tag">{{ student_count }} {% trans "mahasiswa" %}</span>
+      </div>
+      <div class="table-wrap" style="max-height: 420px; overflow-y: auto;">
+        <table class="table-k table-stack">
+          <thead>
+            <tr>
+              <th>{% trans "Mahasiswa" %}</th>
+              <th>{% trans "Nama File Hasil" %}</th>
+              <th>{% trans "Folder Mahasiswa" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in preview_rows %}
+            <tr>
+              <td data-label="{% trans 'Mahasiswa' %}">
+                <strong>{{ row.student.display_name }}</strong>
+                <div class="small mono text-muted">{{ row.student.npm_nip|default:row.student.username }} · {{ row.ta_code }}</div>
+              </td>
+              <td data-label="{% trans 'Nama File Hasil' %}" class="mono small">{{ row.filename }}</td>
+              <td data-label="{% trans 'Folder Mahasiswa' %}" class="mono small text-muted">{{ row.folder }}/</td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="3">{% trans "Belum ada mahasiswa bimbingan terdaftar di kelas ini." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('form select').forEach(s => s.classList.add('form-select'));
+  document.querySelectorAll('form input[type=number]').forEach(n => n.classList.add('form-control'));
+  document.querySelectorAll('form input[type=checkbox]').forEach(c => c.classList.add('form-check-input', 'me-2'));
+</script>
+{% endblock %}

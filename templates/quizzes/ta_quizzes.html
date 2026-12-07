@@ -42,9 +42,9 @@
             <span class="tag">{{ qz.published_count }} {% trans "terbit" %}</span>
           </td>
           <td data-label="" class="actions">
-            <a href="{% url 'quiz_scan_import' qz.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Impor Scan ADF' %}"><i class="bi bi-upc-scan"></i></a>
+            <a href="{% url 'quiz_prepare' qz.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Persiapan Kuis (Denah & QR)' %}"><i class="bi bi-grid-3x3-gap"></i>{% trans "Persiapan" %}</a>
             <a href="{% url 'quiz_stats' qz.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Statistik' %}"><i class="bi bi-bar-chart"></i></a>
-            <a href="{% url 'quiz_detail' qz.pk %}" class="btn btn-primary btn-sm">{% trans "Kelola" %}</a>
+            <a href="{% url 'quiz_detail' qz.pk %}" class="btn btn-primary btn-sm">{% trans "Koreksi" %}</a>
           </td>
         </tr>
         {% empty %}

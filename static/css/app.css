@@ -530,3 +530,224 @@ a.list-row:hover { background: var(--blue-softer); }
 .lang-btn:hover { color: var(--blue); }
 .lang-btn.active { background: var(--navy); color: #fff; }
 
+
+
+/* ==========================================================================
+   Seating Arrangement Floorplan (Architectural Exam Room Diagram)
+   ========================================================================== */
+.room-plan-outer {
+  background: #ffffff;
+  border: 2.5px solid #111827;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.room-plan-inner {
+  width: 100%;
+  border: 2px solid #111827;
+  padding: 16px 14px 12px;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.room-seat-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--room-cols, 5), minmax(0, 1fr));
+  gap: 10px 8px;
+  margin-bottom: 18px;
+}
+
+.seat-chair {
+  aspect-ratio: 1.15 / 1;
+  min-height: 36px;
+  border: 1.5px dashed #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.02em;
+  user-select: all;
+}
+
+.seat-chair.occupied {
+  border: 2px solid #111827;
+  background: #f8fafc;
+}
+
+.seat-chair.mine {
+  border: 2.5px solid #e63946;
+  background: #fff1f2;
+  color: #9f1239;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.18);
+}
+
+.room-front-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  position: relative;
+}
+
+.room-door {
+  margin-bottom: -14px;
+  margin-left: 2px;
+  line-height: 0;
+}
+
+.room-lecturer-desk {
+  border: 2px solid #111827;
+  background: #ffffff;
+  padding: 8px 14px;
+  min-width: 112px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+  letter-spacing: 0.03em;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-plan-title-box {
+  margin-top: 14px;
+  border: 2px solid #111827;
+  padding: 10px 18px;
+  width: 82%;
+  text-align: center;
+  background: #ffffff;
+}
+
+.room-title-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.03em;
+}
+
+.room-title-cap {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #111827;
+  margin-top: 2px;
+}
+
+.room-plan-meta {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   Quiz 2-Phase Navigation Tabs & Compact Stats Strip
+   ========================================================================== */
+.quiz-phase-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.15rem;
+}
+
+.quiz-phase-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-phase-tab:hover {
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.quiz-phase-tab.active {
+  background: #ffffff;
+  color: var(--navy);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.quiz-phase-tab .tab-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .quiz-phase-tab .tab-sub {
+    display: inline;
+  }
+}
+
+.compact-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.compact-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.78rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.compact-stat .cs-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.compact-stat .cs-dot.navy { background: #E3E9F3; color: var(--navy); }
+.compact-stat .cs-dot.blue { background: var(--blue-soft); color: var(--blue); }
+.compact-stat .cs-dot.amber { background: var(--warning-soft); color: var(--warning); }
+.compact-stat .cs-dot.green { background: var(--success-soft); color: var(--success); }
+
+.compact-stat .cs-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.compact-stat .cs-lbl {
+  font-weight: 600;
+  color: var(--muted);
+}

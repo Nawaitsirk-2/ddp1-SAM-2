@@ -17,6 +17,9 @@
       <a class="nav-item-k {% active 'dashboard' %}" href="{% url 'dashboard' %}">
         <i class="bi bi-grid-1x2-fill"></i><span>{% trans "Beranda" %}</span>
       </a>
+      <a class="nav-item-k {% active 'user_profile' 'student_quiz_seating' %}" href="{% url 'user_profile' %}">
+        <i class="bi bi-person-badge-fill"></i><span>{% trans "Profil Saya" %}</span>
+      </a>
     </div>
 
     {% if nav_is_student %}
@@ -46,7 +49,7 @@
       <a class="nav-item-k {% active 'ta_classes' %}" href="{% url 'ta_classes' %}">
         <i class="bi bi-easel2-fill"></i><span>{% trans "Kelas yang Diampu" %}</span>
       </a>
-      <a class="nav-item-k {% active 'ta_quizzes' 'quiz_create' 'quiz_detail' 'quiz_rubric' 'quiz_answer_sheets' 'quiz_scan_import' 'grade_document' 'workspace_edit' %}" href="{% url 'ta_quizzes' %}">
+      <a class="nav-item-k {% active 'ta_quizzes' 'quiz_create' 'quiz_detail' 'quiz_prepare' 'quiz_rubric' 'quiz_answer_sheets' 'quiz_question_paper_qr' 'quiz_seating' 'quiz_scan_import' 'grade_document' 'workspace_edit' %}" href="{% url 'ta_quizzes' %}">
         <i class="bi bi-clipboard2-check-fill"></i><span>{% trans "Kelola Kuis" %}</span>
       </a>
       <a class="nav-item-k {% active 'ta_archive' %}" href="{% url 'ta_archive' %}">
@@ -58,6 +61,9 @@
       </a>
       <a class="nav-item-k {% active 'ta_stats_overview' 'quiz_stats' %}" href="{% url 'ta_stats_overview' %}">
         <i class="bi bi-pie-chart-fill"></i><span>{% trans "Statistik Nilai" %}</span>
+      </a>
+      <a class="nav-item-k {% active 'ta_code_settings' %}" href="{% url 'ta_code_settings' %}">
+        <i class="bi bi-person-vcard-fill"></i><span>{% trans "Kode Asdos" %}{% if user.ta_code %} ({{ user.ta_code }}){% endif %}</span>
       </a>
     </div>
     {% endif %}

@@ -6,9 +6,9 @@ from .models import ActivityLog, User
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    list_display = ('username', 'npm_nip', 'first_name', 'last_name', 'role', 'is_staff')
-    fieldsets = UserAdmin.fieldsets + (('Data tambahan', {'fields': ('role', 'npm_nip')}),)
-    add_fieldsets = UserAdmin.add_fieldsets + (('Data tambahan', {'fields': ('role', 'npm_nip')}),)
+    list_display = ('username', 'npm_nip', 'roll_number', 'ta_code', 'first_name', 'last_name', 'role', 'is_staff')
+    fieldsets = UserAdmin.fieldsets + (('Data tambahan', {'fields': ('role', 'npm_nip', 'roll_number', 'ta_code')}),)
+    add_fieldsets = UserAdmin.add_fieldsets + (('Data tambahan', {'fields': ('role', 'npm_nip', 'roll_number', 'ta_code')}),)
 
 
 @admin.register(ActivityLog)

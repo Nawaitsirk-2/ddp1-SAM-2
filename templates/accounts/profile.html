@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Profil Saya" %}{% endblock %}
+{% block page_name %}{% trans "Profil Saya" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ nav_role_label }}</div>
+    <h1>{% trans "Profil Saya" %}</h1>
+    <p class="subtitle">
+      {% if is_asdos_portal %}
+        {% trans "Informasi akun Asisten Dosen, kode asdos personal, dan daftar nomor urut ujian (roll number) seluruh mahasiswa bimbingan Anda." %}
+      {% else %}
+        {% trans "Informasi akun mahasiswa, nomor urut ujian (roll number) pribadi, dan penempatan ruang ujian Anda." %}
+      {% endif %}
+    </p>
+  </div>
+  {% if is_asdos_portal %}
+  <div class="page-actions">
+    <a href="{% url 'ta_code_settings' %}?next={{ request.path|urlencode }}" class="btn btn-soft">
+      <i class="bi bi-person-vcard"></i>{% trans "Ubah Kode Asdos" %}
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-5">
+    <div class="card-k h-100">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="avatar" style="width:52px;height:52px;font-size:1.2rem;">{{ nav_initials }}</span>
+        <div>
+          <h2 class="h5 mb-0">{{ user.display_name }}</h2>
+          <div class="small text-muted">@{{ user.username }}</div>
+        </div>
+      </div>
+      <dl class="dl-k mb-0">
+        <dt>{% trans "Peran" %}</dt>
+        <dd><span class="role-chip">{{ nav_role_label }}</span></dd>
+        <dt>{% if is_asdos_portal %}NIP / ID{% else %}NPM{% endif %}</dt>
+        <dd class="mono">{{ user.npm_nip|default:"–" }}</dd>
+        {% if is_student_portal %}
+        <dt>{% trans "Roll Number Ujian" %}</dt>
+        <dd>
+          {% if user.roll_number %}
+            <span class="badge-status badge-accent mono" style="font-size:0.95rem;">{{ user.roll_number }}</span>
+          {% else %}
+            <span class="text-muted">–</span>
+          {% endif %}
+        </dd>
+        {% endif %}
+        {% if is_asdos_portal %}
+        <dt>{% trans "Kode Asdos" %}</dt>
+        <dd>
+          {% if user.ta_code %}
+            <span class="badge-status badge-navy mono" style="font-size:0.95rem;">{{ user.ta_code }}</span>
+          {% else %}
+            <a href="{% url 'ta_code_settings' %}?next={{ request.path|urlencode }}" class="btn btn-primary btn-sm">{% trans "Atur Kode Asdos" %}</a>
+          {% endif %}
+        </dd>
+        {% endif %}
+        <dt>{% trans "Email" %}</dt>
+        <dd>{{ user.email|default:"–" }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  {% if is_student_portal %}
+  <div class="col-lg-7">
+    <div class="card-k h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="page-eyebrow">{% trans "Identitas Tempat Duduk Ujian" %}</div>
+        <h2 class="h5 mb-2">{% trans "Roll Number Pribadi Anda" %}</h2>
+        <p class="small text-muted mb-3">{% trans "Denah kursi ruang ujian hanya menampilkan Roll Number tanpa nama mahasiswa. Gunakan Roll Number di bawah untuk menemukan kursi Anda saat ujian." %}</p>
+      </div>
+      <div class="p-4 rounded border bg-light text-center">
+        <div class="small text-uppercase text-muted fw-bold mb-1">{% trans "Roll Number" %}</div>
+        <div class="mono fw-bold" style="font-size: 2.2rem; letter-spacing: 0.08em; color: var(--navy);">
+          {{ user.roll_number|default:"–" }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if is_asdos_portal %}
+  <div class="col-lg-7">
+    <div class="card-k h-100">
+      <div class="page-eyebrow">{% trans "Ringkasan Bimbingan" %}</div>
+      <h2 class="h5 mb-2">{% trans "Mahasiswa Bimbingan & Denah Ujian" %}</h2>
+      <p class="small text-muted mb-3">{% trans "Anda dapat melihat Roll Number seluruh mahasiswa bimbingan Anda di bawah ini dan membuat denah ruang ujian pada setiap halaman kuis." %}</p>
+      <div class="d-flex flex-wrap gap-3 align-items-center">
+        <div class="p-3 rounded border bg-light flex-grow-1">
+          <div class="small text-muted">{% trans "Kelas Diampu" %}</div>
+          <div class="h4 mb-0 fw-bold">{{ ta_student_groups|length }}</div>
+        </div>
+        <div class="p-3 rounded border bg-light flex-grow-1">
+          <div class="small text-muted">{% trans "Total Mahasiswa Bimbingan" %}</div>
+          <div class="h4 mb-0 fw-bold">{{ ta_total_students }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% if is_student_portal %}
+<div class="card mb-4">
+  <div class="card-head">
+    <h3><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>{% trans "Penempatan Ruang & Kursi Ujian Saya" %}</h3>
+  </div>
+  <div class="table-wrap">
+    <table class="table-k table-stack">
+      <thead>
+        <tr>
+          <th>{% trans "Kuis" %}</th>
+          <th>{% trans "Mata Kuliah" %}</th>
+          <th>{% trans "Ruang Ujian" %}</th>
+          <th>{% trans "Kursi" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sa in student_seatings %}
+        <tr>
+          <td data-label="{% trans 'Kuis' %}" class="fw-600">{{ sa.quiz.title }}</td>
+          <td data-label="{% trans 'Mata Kuliah' %}" class="small text-muted">{{ sa.quiz.section.course.code }} · {{ sa.quiz.section.course.name }} ({% trans "Kelas" %} {{ sa.quiz.section.name }})</td>
+          <td data-label="{% trans 'Ruang Ujian' %}" class="fw-600">{{ sa.room.name }}</td>
+          <td data-label="{% trans 'Kursi' %}" class="mono">#{{ sa.seat_number }}</td>
+          <td data-label="" class="actions">
+            <a href="{% url 'student_quiz_seating' sa.quiz.pk %}" class="btn btn-soft btn-sm">
+              <i class="bi bi-map"></i>{% trans "Lihat Denah" %}
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr class="empty-row"><td colspan="5">{% trans "Belum ada penempatan kursi ujian yang dibuat untuk Anda." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% if is_asdos_portal %}
+  {% for grp in ta_student_groups %}
+  <div class="card mb-3">
+    <div class="card-head">
+      <h3><i class="bi bi-people me-2 text-primary"></i>{{ grp.section.course.code }} · {{ grp.section.course.name }} ({% trans "Kelas" %} {{ grp.section.name }})</h3>
+      <span class="hint">{{ grp.students|length }} {% trans "mahasiswa bimbingan" %}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table-k table-stack">
+        <thead>
+          <tr>
+            <th>{% trans "Roll Number" %}</th>
+            <th>{% trans "Mahasiswa" %}</th>
+            <th>NPM</th>
+            <th>{% trans "Username" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for st in grp.students %}
+          <tr>
+            <td data-label="{% trans 'Roll Number' %}">
+              <span class="badge-status badge-navy mono">{{ st.roll_number|default:"–" }}</span>
+            </td>
+            <td data-label="{% trans 'Mahasiswa' %}"><strong>{{ st.display_name }}</strong></td>
+            <td data-label="NPM" class="mono small">{{ st.npm_nip|default:"–" }}</td>
+            <td data-label="{% trans 'Username' %}" class="small text-muted">@{{ st.username }}</td>
+          </tr>
+          {% empty %}
+          <tr class="empty-row"><td colspan="4">{% trans "Belum ada mahasiswa bimbingan di kelas ini." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Kode Asisten Dosen" %}{% endblock %}
+{% block page_name %}{% trans "Kode Asisten Dosen" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{% trans "Asisten Dosen" %}</div>
+    <h1>{% trans "Kode Asisten Dosen (Kode Asdos)" %}</h1>
+    <p class="subtitle">{% trans "Atur kode personal Asisten Dosen yang ditetapkan oleh universitas (mis. BIO, APP). Sistem akan menggunakan kode ini saat menanamkan QR pada kertas soal serta menamai file unggahan otomatis." %}</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-k">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <div class="small text-muted">{% trans "Nama Asisten Dosen" %}</div>
+          <div class="fw-600">{{ user.display_name }}</div>
+        </div>
+        {% if user.ta_code %}
+          <span class="badge-status badge-navy mono">{{ user.ta_code }}</span>
+        {% else %}
+          <span class="badge-status badge-muted">{% trans "Belum diisi" %}</span>
+        {% endif %}
+      </div>
+
+      <form method="post" data-loading>
+        {% csrf_token %}
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.ta_code.id_for_label }}">{{ form.ta_code.label }}</label>
+          {{ form.ta_code }}
+          {% if form.ta_code.help_text %}<div class="form-text">{{ form.ta_code.help_text }}</div>{% endif %}
+          {% for e in form.ta_code.errors %}<div class="invalid-msg">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" data-loading-text="{% trans 'Menyimpan…' %}">
+            <i class="bi bi-check2-circle"></i><span class="btn-label">{% trans "Simpan Kode Asdos" %}</span>
+          </button>
+          {% if next_url %}
+          <a href="{{ next_url }}" class="btn btn-light-k">{% trans "Kembali" %}</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-k">
+      <h2 class="h6 mb-2">{% trans "Contoh Format Penamaan File Otomatis" %}</h2>
+      <p class="small text-muted mb-3">{% trans "Ketika Anda mengunggah kertas soal ber-QR mahasiswa, file akan diganti namanya dan disortir ke folder tugas untuk masing-masing mahasiswa dengan format:" %}</p>
+      <div class="p-3 rounded bg-light border mono small mb-2">
+        StudentName_NPM_<strong>{{ user.ta_code|default:"BIO" }}</strong>.pdf
+      </div>
+      <div class="small text-muted">
+        {% trans "Contoh:" %} <code class="mono">AdrianPratamaWijaya_2606800001_{{ user.ta_code|default:"BIO" }}.pdf</code>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('form input[type=text]').forEach(i => i.classList.add('form-control', 'mono'));</script>
+{% endblock %}

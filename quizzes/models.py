@@ -1,17 +1,22 @@
 import os
-import uuid
 
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
 from academics.models import ClassSection
+from .naming import formatted_paper_filename, get_ta_code, sorted_document_relpath
 
 
 def document_path(instance, filename):
-    """Nama file diacak (UUID) agar tidak bisa ditebak dan tidak bentrok."""
-    ext = os.path.splitext(filename)[1].lower()
-    return f'quiz_docs/{instance.quiz_id}/{uuid.uuid4().hex}{ext}'
+    """Simpan lembar kuis ke folder tugas per mahasiswa dengan format:
+    StudentName_NPM_CodeOfTeachingAssistant.<ext>."""
+    return sorted_document_relpath(
+        instance.quiz,
+        instance.student,
+        uploader=instance.uploaded_by,
+        filename=filename,
+    )
 
 
 class Quiz(models.Model):
@@ -34,7 +39,7 @@ class QuizDocument(models.Model):
     """Lembar kuis satu mahasiswa. File asli tidak pernah ditimpa oleh koreksi."""
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='documents')
     student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='quiz_documents')
-    original_file = models.FileField('file lembar kuis', upload_to=document_path)
+    original_file = models.FileField('file lembar kuis', upload_to=document_path, max_length=255)
     uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name='+')
     uploaded_at = models.DateTimeField(auto_now_add=True)
     score = models.DecimalField('nilai', max_digits=6, decimal_places=2, null=True, blank=True)
@@ -73,6 +78,22 @@ class QuizDocument(models.Model):
     @property
     def is_image(self):
         return self.original_file.name.lower().endswith(('.jpg', '.jpeg', '.png'))
+
+    @property
+    def formatted_filename(self):
+        if self.original_file and self.original_file.name:
+            return os.path.basename(self.original_file.name)
+        return formatted_paper_filename(self.quiz, self.student, uploader=self.uploaded_by)
+
+    @property
+    def folder_path(self):
+        if self.original_file and self.original_file.name:
+            return os.path.dirname(self.original_file.name).replace('\\', '/')
+        return ''
+
+    @property
+    def ta_code(self):
+        return get_ta_code(self.quiz.section, self.student, uploader=self.uploaded_by, fallback_user=self.quiz.created_by)
 
     def publish(self):
         self.is_published = True
@@ -149,3 +170,44 @@ class Annotation(models.Model):
         unique_together = ('document', 'page')
         verbose_name = 'anotasi'
         verbose_name_plural = 'anotasi'
+
+
+class ExamRoom(models.Model):
+    """Ruang ujian untuk generator denah tempat duduk."""
+    code = models.CharField('kode ruang', max_length=20, unique=True)
+    name = models.CharField('nama ruang', max_length=80)
+    rows = models.PositiveSmallIntegerField('jumlah baris', default=6)
+    cols = models.PositiveSmallIntegerField('jumlah kolom', default=5)
+
+    class Meta:
+        ordering = ['code']
+        verbose_name = 'ruang ujian'
+        verbose_name_plural = 'ruang ujian'
+
+    @property
+    def capacity(self):
+        return self.rows * self.cols
+
+    def __str__(self):
+        return f'{self.name} (Kapasitas {self.capacity})'
+
+
+class SeatingAssignment(models.Model):
+    """Penempatan kursi mahasiswa per kuis & ruang ujian.
+    Kursi pada denah hanya menampilkan nomor urut (roll number) mahasiswa."""
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='seating_assignments')
+    room = models.ForeignKey(ExamRoom, on_delete=models.CASCADE, related_name='seating_assignments')
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='seating_assignments')
+    seat_number = models.PositiveSmallIntegerField('nomor kursi')
+    assigned_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = (('quiz', 'student'), ('quiz', 'room', 'seat_number'))
+        ordering = ['room__code', 'seat_number']
+        verbose_name = 'penempatan kursi'
+        verbose_name_plural = 'penempatan kursi'
+
+    def __str__(self):
+        rn = self.student.roll_number or self.student.username
+        return f'{self.quiz.title} · {self.room.code} #{self.seat_number} ({rn})'

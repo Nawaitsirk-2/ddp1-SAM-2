@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Denah Duduk Saya" %} · {{ quiz.title }}{% endblock %}
+{% block page_name %}{% trans "Denah Duduk Saya" %}{% endblock %}
+{% block breadcrumb %}
+  <a href="{% url 'user_profile' %}">{% trans "Profil Saya" %}</a><span class="sep">/</span>
+  <span class="current">{{ quiz.title }}</span>
+{% endblock %}
+{% block content %}
+<a href="{% url 'user_profile' %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke Profil Saya" %}</a>
+
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</div>
+    <h1>{% trans "Denah Tempat Duduk" %} · {{ quiz.title }}</h1>
+    <p class="subtitle">{% trans "Kursi yang ditandai adalah posisi duduk berdasarkan Roll Number Anda." %}</p>
+  </div>
+</div>
+
+{% if assignment and room_grid %}
+<div class="row g-4 align-items-start">
+  <div class="col-lg-5">
+    <div class="card-k">
+      <h2 class="h6 mb-3">{% trans "Informasi Tempat Duduk Anda" %}</h2>
+      <dl class="dl-k mb-0">
+        <dt>{% trans "Roll Number Anda" %}</dt>
+        <dd><span class="badge-status badge-accent mono">{{ user.roll_number|default:"–" }}</span></dd>
+        <dt>{% trans "Ruang Ujian" %}</dt>
+        <dd class="fw-600">{{ assignment.room.name }}</dd>
+        <dt>{% trans "Nomor Kursi" %}</dt>
+        <dd class="mono fw-600">#{{ assignment.seat_number }}</dd>
+        <dt>{% trans "Kapasitas Ruang" %}</dt>
+        <dd>{{ assignment.room.capacity }} {% trans "kursi" %}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    {% include 'quizzes/_room_floorplan.html' with rg=room_grid %}
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="empty-state">
+    <div class="icon"><i class="bi bi-grid-3x3-gap"></i></div>
+    <h3>{% trans "Denah tempat duduk belum tersedia" %}</h3>
+    <p>{% trans "Asisten dosen belum membuat penempatan kursi untuk kuis ini." %}</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

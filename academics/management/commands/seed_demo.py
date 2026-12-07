@@ -8,6 +8,7 @@ from django.db import transaction
 from academics.models import ClassSection, Course, Enrollment, TAAssignment
 from accounts.models import User
 from quizzes.models import Quiz
+from quizzes.seating import ensure_default_exam_rooms
 
 STUDENTS = [
     ('S01', 'Adrian Pratama Wijaya', 'mhs001', 'CXW9j8RGtjBX#K', '2606800001'),
@@ -40,6 +41,16 @@ TAS = [
     ('A07', 'Bintang Mahesa Pratama', 'KAL', 'asdos_kal01', '532n%zSGfHXqqq', 'TA-KAL-01'),
     ('A08', 'Rania Dwipayanti', 'KAL', 'asdos_kal02', 'iN6BVRPMa&3%xd', 'TA-KAL-02'),
 ]
+
+# Kode personal Asisten Dosen yang ditetapkan universitas (mis. BIO, APP).
+TA_CODES = {
+    'asdos_ddp01': 'APP',
+    'asdos_ddp02': 'SZP',
+    'asdos_md01': 'VPR',
+    'asdos_md02': 'ARK',
+    'asdos_kal01': 'BMP',
+    'asdos_kal02': 'RDW',
+}
 
 COURSES = [
     ('DDP', 'Dasar-Dasar Pemrograman'),
@@ -96,14 +107,16 @@ class Command(BaseCommand):
             u.save(update_fields=['npm_nip', 'is_active'])
 
         students_by_id = {}
-        for sid, full_name, username, pw, npm in STUDENTS:
+        for idx, (sid, full_name, username, pw, npm) in enumerate(STUDENTS, start=1):
             first, last = _split_name(full_name)
+            default_roll = f'R{idx:03d}'
             u, created = User.objects.get_or_create(
                 username=username,
                 defaults={
                     'first_name': first,
                     'last_name': last,
                     'npm_nip': npm,
+                    'roll_number': default_roll,
                     'role': User.Role.STUDENT,
                     'is_active': True,
                 },
@@ -115,6 +128,8 @@ class Command(BaseCommand):
                 u.first_name = first
                 u.last_name = last
                 u.npm_nip = npm
+                if not u.roll_number:
+                    u.roll_number = default_roll
                 u.role = User.Role.STUDENT
                 u.is_active = True
                 if reset_pw:
@@ -125,12 +140,14 @@ class Command(BaseCommand):
         tas_by_username = {}
         for tid, full_name, course_code, username, pw, nip in TAS:
             first, last = _split_name(full_name)
+            default_ta_code = TA_CODES.get(username)
             u, created = User.objects.get_or_create(
                 username=username,
                 defaults={
                     'first_name': first,
                     'last_name': last,
                     'npm_nip': nip,
+                    'ta_code': default_ta_code,
                     'role': User.Role.ASDOS,
                     'is_active': True,
                 },
@@ -142,6 +159,8 @@ class Command(BaseCommand):
                 u.first_name = first
                 u.last_name = last
                 u.npm_nip = nip
+                if not u.ta_code and default_ta_code:
+                    u.ta_code = default_ta_code
                 u.role = User.Role.ASDOS
                 u.is_active = True
                 if reset_pw:
@@ -174,7 +193,8 @@ class Command(BaseCommand):
                     defaults={'ta_assignment': ta_assign},
                 )
 
-        # Pastikan tiap mata kuliah demo memiliki minimal 1 kuis awal
+        # Pastikan tiap mata kuliah demo memiliki minimal 1 kuis awal & 3 ruang ujian dummy
+        ensure_default_exam_rooms()
         for code, sec in sections.items():
             if not sec.quizzes.exists():
                 first_ta = next(tas_by_username[u] for _, _, c, u, _, _ in TAS if c == code)

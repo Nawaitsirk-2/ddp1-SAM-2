@@ -30,10 +30,14 @@
       <div class="menu-pop" role="menu">
         <div class="menu-head">
           <div class="fw-bold">{{ user.display_name }}</div>
-          <div class="small text-muted">@{{ user.username }}{% if user.npm_nip %} · {{ user.npm_nip }}{% endif %}</div>
+          <div class="small text-muted">@{{ user.username }}{% if user.npm_nip %} · {{ user.npm_nip }}{% endif %}{% if nav_is_student and user.roll_number %} · <strong>{{ user.roll_number }}</strong>{% endif %}{% if nav_is_ta and user.ta_code %} · <strong>{{ user.ta_code }}</strong>{% endif %}</div>
           <div class="mt-1"><span class="role-chip">{{ nav_role_label }}</span></div>
         </div>
         <a class="menu-link" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2"></i>{% trans "Beranda" %}</a>
+        <a class="menu-link" href="{% url 'user_profile' %}"><i class="bi bi-person-badge"></i>{% trans "Profil Saya" %}{% if nav_is_student and user.roll_number %} ({{ user.roll_number }}){% endif %}</a>
+        {% if nav_is_ta %}
+        <a class="menu-link" href="{% url 'ta_code_settings' %}"><i class="bi bi-person-vcard"></i>{% trans "Kode Asdos" %}{% if user.ta_code %} ({{ user.ta_code }}){% endif %}</a>
+        {% endif %}
         <a class="menu-link" href="{% url 'appeal_list' %}"><i class="bi bi-chat-square-text"></i>{% trans "Daftar Banding" %}</a>
         {% if user.is_staff %}
         <a class="menu-link" href="{% url 'admin_settings' %}"><i class="bi bi-sliders"></i>{% trans "Pengaturan & Cadangan" %}</a>

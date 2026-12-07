@@ -9,6 +9,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.core.paginator import Paginator
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.db.models import Count, Q
 from django.http import FileResponse, Http404
@@ -17,11 +18,11 @@ from django.views.decorators.http import require_POST
 
 from academics.access import filter_appeals_for_ta, filter_docs_for_ta, student_sections, ta_sections, ta_students
 from appeals.models import Appeal
-from quizzes.models import Quiz, QuizDocument
+from quizzes.models import Quiz, QuizDocument, SeatingAssignment
 
-from .forms import AdminUserCreateForm
+from .forms import AdminUserCreateForm, TACodeForm
 from .models import ActivityLog, User, log_activity
-from .portal import SESSION_KEY, allow_asdos, allow_student, can_enter_asdos, can_enter_student
+from .portal import SESSION_KEY, allow_asdos, allow_student, can_enter_asdos, can_enter_student, require_portal
 
 
 def login_portal(request):
@@ -122,6 +123,63 @@ def dashboard(request):
     })
 
 
+@login_required
+def user_profile(request):
+    """Profil pengguna:
+    - Mahasiswa melihat nomor urut ujian (roll number) miliknya sendiri & penempatan ruang ujian.
+    - Asisten Dosen melihat profil + daftar seluruh roll number mahasiswa bimbingannya."""
+    user = request.user
+    is_student_portal = allow_student(request)
+    is_asdos_portal = allow_asdos(request)
+
+    student_seatings = []
+    if is_student_portal:
+        student_seatings = list(
+            SeatingAssignment.objects
+            .filter(student=user)
+            .select_related('quiz__section__course', 'room')
+            .order_by('-created_at', 'quiz__title')
+        )
+
+    ta_student_groups = []
+    ta_total_students = 0
+    if is_asdos_portal:
+        for sec in ta_sections(user).order_by('course__code', 'name'):
+            sts = list(ta_students(user, sec))
+            ta_total_students += len(sts)
+            ta_student_groups.append({'section': sec, 'students': sts})
+
+    return render(request, 'accounts/profile.html', {
+        'is_student_portal': is_student_portal,
+        'is_asdos_portal': is_asdos_portal,
+        'student_seatings': student_seatings,
+        'ta_student_groups': ta_student_groups,
+        'ta_total_students': ta_total_students,
+    })
+
+
+@login_required
+@require_portal('asdos')
+def ta_code_settings(request):
+    """Khusus Asisten Dosen: atur kode personal Asisten Dosen (mis. BIO) yang ditetapkan universitas."""
+    next_url = (request.POST.get('next') or request.GET.get('next') or '').strip()
+    if next_url and not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+        next_url = ''
+    form = TACodeForm(request.POST or None, user=request.user)
+    if request.method == 'POST' and form.is_valid():
+        old_code = request.user.ta_code or '-'
+        new_code = form.cleaned_data['ta_code']
+        request.user.ta_code = new_code
+        request.user.save(update_fields=['ta_code'])
+        log_activity(request.user, 'Ubah kode asdos', f'{request.user.username}: {old_code} -> {new_code}')
+        messages.success(request, _('Kode Asisten Dosen berhasil disimpan: %(code)s.') % {'code': new_code})
+        return redirect(next_url or 'ta_code_settings')
+    return render(request, 'accounts/ta_code_settings.html', {
+        'form': form,
+        'next_url': next_url,
+    })
+
+
 # ---------- Halaman Administrator ----------
 @staff_member_required
 def admin_users(request):
@@ -130,7 +188,8 @@ def admin_users(request):
     qs = User.objects.all().order_by('username')
     if q:
         qs = qs.filter(Q(username__icontains=q) | Q(first_name__icontains=q)
-                       | Q(last_name__icontains=q) | Q(npm_nip__icontains=q))
+                       | Q(last_name__icontains=q) | Q(npm_nip__icontains=q)
+                       | Q(ta_code__icontains=q) | Q(roll_number__icontains=q))
     if role in ('student', 'asdos'):
         qs = qs.filter(role=role)
 

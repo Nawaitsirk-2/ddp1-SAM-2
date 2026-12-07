@@ -1,0 +1,39 @@
+{% load i18n %}
+<div class="room-plan-outer">
+  <div class="room-plan-inner">
+    <div class="room-seat-grid" style="--room-cols: {{ rg.room.cols }};">
+      {% for row in rg.rows %}
+        {% for cell in row %}
+          <div class="seat-chair{% if cell.occupied %} occupied{% endif %}{% if cell.is_mine %} mine{% endif %}"
+               data-seat="{{ cell.seat_number }}">
+            {% if cell.occupied %}{{ cell.roll_number }}{% endif %}
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    <div class="room-front-bar">
+      <div class="room-door" aria-hidden="true">
+        <svg viewBox="0 0 84 44" width="76" height="40" fill="none">
+          <rect x="2" y="38" width="80" height="6" fill="#ffffff"/>
+          <line x1="4" y1="42" x2="4" y2="6" stroke="#111827" stroke-width="2.2"/>
+          <line x1="80" y1="42" x2="80" y2="6" stroke="#111827" stroke-width="2.2"/>
+          <path d="M 4 6 A 38 36 0 0 1 42 42" stroke="#111827" stroke-width="1.8"/>
+          <path d="M 80 6 A 38 36 0 0 0 42 42" stroke="#111827" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="room-lecturer-desk">
+        <span>AREA MEJA</span>
+        <span>DOSEN</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="room-plan-title-box">
+    <div class="room-title-name">{{ rg.room.name }}</div>
+    <div class="room-title-cap">{% trans "KAPASITAS" %} {{ rg.room.capacity }}</div>
+  </div>
+  <div class="room-plan-meta">
+    {{ rg.occupied_count }} / {{ rg.room.capacity }} {% trans "kursi terisi" %}
+  </div>
+</div>

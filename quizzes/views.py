@@ -18,9 +18,12 @@ from academics.access import (
 )
 from academics.models import ClassSection
 
-from . import scan
-from .forms import AnswerSheetForm, BatchScanForm, GradeForm, QuizForm, RubricItemForm, UploadForm
-from .models import GradeRevision, Quiz, QuizDocument, RubricItem, RubricScore
+from . import naming, scan, seating, seating_xlsx
+from .forms import (
+    AnswerSheetForm, BatchScanForm, GradeForm, QuestionPaperQRForm,
+    QuizForm, RubricItemForm, SeatingGeneratorForm, UploadForm,
+)
+from .models import ExamRoom, GradeRevision, Quiz, QuizDocument, RubricItem, RubricScore, SeatingAssignment
 
 
 def _pct(score, max_score):
@@ -256,7 +259,8 @@ def quiz_detail(request, quiz_id):
             quiz=quiz, student=student, defaults={'original_file': f, 'uploaded_by': request.user})
         if not created:  # ganti file lama; nilai & status tetap
             doc.original_file.delete(save=False)
-            doc.original_file, doc.uploaded_by = f, request.user
+            doc.uploaded_by = request.user
+            doc.original_file = f
             doc.save()
         log_activity(request.user, 'Unggah dokumen', f'{quiz.title} - {student.username}')
         messages.success(request, f'Lembar {student.display_name} berhasil diunggah.')
@@ -291,7 +295,10 @@ def quiz_detail(request, quiz_id):
         rows.append((s, d))
 
     return render(request, 'quizzes/quiz_detail.html', {
-        'quiz': quiz, 'rows': rows, 'form': form, 'counts': counts, 'q': q, 'status': status,
+        'quiz': quiz, 'rows': rows, 'form': form, 'batch_form': BatchScanForm(),
+        'counts': counts, 'q': q, 'status': status,
+        'assignment_folder': naming.assignment_folder_name(quiz),
+        'rubric_count': quiz.rubric_items.count(),
     })
 
 
@@ -344,13 +351,247 @@ def quiz_answer_sheets(request, quiz_id):
         if not students:
             messages.error(request, 'Belum ada mahasiswa terdaftar di kelas ini.')
             return redirect('quiz_detail', quiz.pk)
-        data = scan.answer_sheet_pdf(quiz, students, pages_per_student=pages)
+        data = scan.answer_sheet_pdf(quiz, students, pages_per_student=pages, ta_user=request.user)
         log_activity(request.user, 'Unduh lembar QR', f'{quiz.title} ({len(students)} mahasiswa)')
         resp = HttpResponse(data, content_type='application/pdf')
-        resp['Content-Disposition'] = f'attachment; filename="lembar-qr-kuis-{quiz.pk}.pdf"'
+        resp['Content-Disposition'] = f'attachment; filename="{naming.qr_sheets_name(quiz)}.pdf"'
         return resp
-    return render(request, 'quizzes/answer_sheets.html', {
-        'quiz': quiz, 'form': form, 'student_count': len(students),
+    return redirect('quiz_question_paper_qr', quiz.pk)
+
+
+@login_required
+@require_portal('asdos')
+def quiz_question_paper_qr(request, quiz_id):
+    """Khusus Asisten Dosen: tanamkan kode QR pengenal mahasiswa ke dalam file kertas soal."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    require_ta(request.user, quiz.section)
+    all_students = list(ta_students(request.user, quiz.section))
+    form = QuestionPaperQRForm(
+        request.POST or None,
+        request.FILES or None,
+        section=quiz.section,
+        ta_user=request.user,
+    )
+    assign_folder = naming.assignment_folder_name(quiz)
+    preview_rows = [
+        {
+            'student': st,
+            'ta_code': naming.get_ta_code(quiz.section, st, uploader=request.user, fallback_user=quiz.created_by),
+            'filename': naming.formatted_paper_filename(quiz, st, uploader=request.user, ext='.pdf'),
+            'folder': f'{assign_folder}/{naming.student_folder_name(st)}',
+        }
+        for st in all_students
+    ]
+
+    if request.method == 'POST' and form.is_valid():
+        selected = list(form.cleaned_data['students'])
+        target_students = selected if selected else all_students
+        if not target_students:
+            messages.error(request, 'Belum ada mahasiswa bimbingan terdaftar di kelas ini.')
+            return redirect('quiz_detail', quiz.pk)
+
+        paper_file = form.cleaned_data['question_paper']
+        source_bytes = paper_file.read()
+        position = form.cleaned_data['qr_position']
+        stamp_pages = form.cleaned_data['stamp_pages']
+        output_format = form.cleaned_data['output_format']
+
+        qr_base_name = naming.qr_sheets_name(quiz)
+        try:
+            if output_format == 'zip':
+                payload_bytes = scan.question_paper_qr_zip(
+                    quiz, source_bytes, paper_file.name, target_students,
+                    ta_user=request.user, position=position, stamp_pages=stamp_pages,
+                )
+                content_type = 'application/zip'
+                download_name = f'{qr_base_name}.zip'
+            else:
+                payload_bytes = scan.question_paper_qr_pdf(
+                    quiz, source_bytes, paper_file.name, target_students,
+                    ta_user=request.user, position=position, stamp_pages=stamp_pages,
+                )
+                content_type = 'application/pdf'
+                download_name = f'{qr_base_name}.pdf'
+        except Exception:
+            form.add_error('question_paper', 'File kertas soal tidak dapat dibaca. Pastikan file PDF/gambar valid dan tidak terenkripsi.')
+        else:
+            log_activity(
+                request.user,
+                'Generate QR kertas soal',
+                f'{quiz.title} ({len(target_students)} mahasiswa, posisi={position}, format={output_format})',
+            )
+            resp = HttpResponse(payload_bytes, content_type=content_type)
+            resp['Content-Disposition'] = f'attachment; filename="{download_name}"'
+            return resp
+
+    return render(request, 'quizzes/question_paper_qr.html', {
+        'quiz': quiz,
+        'form': form,
+        'blank_form': AnswerSheetForm(),
+        'student_count': len(all_students),
+        'preview_rows': preview_rows,
+        'assignment_folder': assign_folder,
+    })
+
+
+@login_required
+@require_portal('asdos')
+def quiz_export_sorted_zip(request, quiz_id):
+    """Unduh seluruh lembar jawaban tersortir (folder tugas -> folder mahasiswa -> Nama_NPM_KodeAsdos)."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    require_ta(request.user, quiz.section)
+    students_qs = ta_students(request.user, quiz.section)
+    docs = list(
+        quiz.documents
+        .filter(student__in=students_qs)
+        .select_related('student', 'uploaded_by', 'quiz__section__course')
+        .order_by('student__npm_nip', 'student__username')
+    )
+    if not docs:
+        messages.info(request, 'Belum ada dokumen mahasiswa yang diunggah untuk kuis ini.')
+        return redirect('quiz_detail', quiz.pk)
+    data = scan.export_sorted_papers_zip(quiz, docs)
+    assign_folder = naming.assignment_folder_name(quiz)
+    log_activity(request.user, 'Unduh folder tersortir', f'{quiz.title} ({len(docs)} dokumen)')
+    resp = HttpResponse(data, content_type='application/zip')
+    resp['Content-Disposition'] = f'attachment; filename="{assign_folder}.zip"'
+    return resp
+
+
+@login_required
+@require_portal('asdos')
+def quiz_seating(request, quiz_id):
+    """Khusus Asisten Dosen: halaman Persiapan Kuis (generator denah tempat duduk 3 ruang,
+    akses Kertas Kuis Ber-QR, dan Rubrik). Kursi pada denah hanya berisi roll number mahasiswa."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    require_ta(request.user, quiz.section)
+    rooms = seating.ensure_default_exam_rooms()
+    students = list(ta_students(request.user, quiz.section))
+    seating.ensure_student_roll_numbers(students)
+
+    rooms_qs = ExamRoom.objects.all().order_by('code')
+    form = SeatingGeneratorForm(request.POST or None, rooms_qs=rooms_qs)
+    if request.method == 'POST' and form.is_valid():
+        try:
+            created = seating.generate_seating(
+                quiz,
+                rooms=form.cleaned_data['rooms'],
+                students=students,
+                assigned_by=request.user,
+                order_mode=form.cleaned_data['order_mode'],
+                distribution=form.cleaned_data['distribution'],
+                spacing=form.cleaned_data['spacing'],
+            )
+        except ValueError as err:
+            form.add_error(None, str(err))
+        else:
+            messages.success(
+                request,
+                f'Denah tempat duduk berhasil dibuat untuk {len(created)} mahasiswa.',
+            )
+            return redirect(request.path)
+
+    student_ids = [s.pk for s in students]
+    assignments = list(
+        SeatingAssignment.objects
+        .filter(quiz=quiz, student_id__in=student_ids)
+        .select_related('room', 'student')
+        .order_by('room__code', 'seat_number')
+    )
+    by_student = {a.student_id: a for a in assignments}
+    roster_rows = [{'student': st, 'assignment': by_student.get(st.pk)} for st in students]
+    room_grids = seating.build_room_grids(quiz, rooms=rooms, only_student_ids=student_ids)
+
+    return render(request, 'quizzes/seating.html', {
+        'quiz': quiz,
+        'form': form,
+        'rooms': rooms,
+        'room_grids': room_grids,
+        'occupied_rooms': [rg for rg in room_grids if rg['occupied_count'] > 0],
+        'roster_rows': roster_rows,
+        'has_assignments': bool(assignments),
+        'assigned_count': len(assignments),
+        'student_count': len(students),
+        'rubric_count': quiz.rubric_items.count(),
+        'excel_filename': f'{naming.assignment_folder_name(quiz)}_DenahDuduk.xlsx',
+    })
+
+
+quiz_prepare = quiz_seating
+
+
+@login_required
+@require_portal('asdos')
+def quiz_seating_pdf(request, quiz_id):
+    """Unduh denah ruang ujian (PDF cetak). Kursi hanya memuat roll number mahasiswa."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    require_ta(request.user, quiz.section)
+    rooms = seating.ensure_default_exam_rooms()
+    student_ids = list(ta_students(request.user, quiz.section).values_list('pk', flat=True))
+    room_grids = [
+        rg for rg in seating.build_room_grids(quiz, rooms=rooms, only_student_ids=student_ids)
+        if rg['occupied_count'] > 0
+    ]
+    if not room_grids:
+        messages.info(request, 'Belum ada denah tempat duduk yang dibuat untuk kuis ini.')
+        return redirect('quiz_seating', quiz.pk)
+    data = seating.seating_floorplan_pdf(quiz, room_grids)
+    assign_folder = naming.assignment_folder_name(quiz)
+    log_activity(request.user, 'Unduh PDF denah duduk', f'{quiz.title} ({len(room_grids)} ruang)')
+    resp = HttpResponse(data, content_type='application/pdf')
+    resp['Content-Disposition'] = f'attachment; filename="{assign_folder}_DenahDuduk.pdf"'
+    return resp
+
+
+@login_required
+@require_portal('asdos')
+def quiz_seating_xlsx(request, quiz_id):
+    """Unduh denah ruang ujian dalam format Excel (.xlsx): 1 sheet visual per ruang (kursi hanya roll number)
+    + 1 sheet Daftar Asdos (referensi roll number mahasiswa bimbingan)."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    require_ta(request.user, quiz.section)
+    rooms = seating.ensure_default_exam_rooms()
+    student_ids = list(ta_students(request.user, quiz.section).values_list('pk', flat=True))
+    room_grids = [
+        rg for rg in seating.build_room_grids(quiz, rooms=rooms, only_student_ids=student_ids)
+        if rg['occupied_count'] > 0
+    ]
+    if not room_grids:
+        messages.info(request, 'Belum ada denah tempat duduk yang dibuat untuk kuis ini.')
+        return redirect('quiz_seating', quiz.pk)
+    assignments = list(
+        SeatingAssignment.objects
+        .filter(quiz=quiz, student_id__in=student_ids)
+        .select_related('room', 'student')
+        .order_by('room__code', 'seat_number')
+    )
+    data = seating_xlsx.seating_floorplan_xlsx(quiz, room_grids, assignments=assignments)
+    assign_folder = naming.assignment_folder_name(quiz)
+    log_activity(request.user, 'Unduh Excel denah duduk', f'{quiz.title} ({len(room_grids)} ruang)')
+    resp = HttpResponse(
+        data,
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    )
+    resp['Content-Disposition'] = f'attachment; filename="{assign_folder}_DenahDuduk.xlsx"'
+    return resp
+
+
+@login_required
+@require_portal('student')
+def student_quiz_seating(request, quiz_id):
+    """Mahasiswa hanya melihat ruang & kursi miliknya (denah hanya berisi roll number tanpa nama)."""
+    quiz = get_object_or_404(Quiz.objects.select_related('section__course'), pk=quiz_id)
+    if not is_student_of(request.user, quiz.section):
+        raise PermissionDenied
+    my_assignment = SeatingAssignment.objects.filter(quiz=quiz, student=request.user).select_related('room').first()
+    room_grid = None
+    if my_assignment:
+        grids = seating.build_room_grids(quiz, rooms=[my_assignment.room], highlight_student_id=request.user.pk)
+        room_grid = grids[0] if grids else None
+    return render(request, 'quizzes/student_seating.html', {
+        'quiz': quiz,
+        'assignment': my_assignment,
+        'room_grid': room_grid,
     })
 
 
@@ -384,6 +625,7 @@ def quiz_scan_import(request, quiz_id):
     return render(request, 'quizzes/scan_import.html', {
         'quiz': quiz, 'form': form, 'summary': summary,
         'unassigned': unassigned, 'by_filename': by_filename,
+        'assignment_folder': naming.assignment_folder_name(quiz),
     })
 
 
@@ -477,4 +719,10 @@ def document_file(request, doc_id):
     if not allowed:
         raise PermissionDenied
     ctype = mimetypes.guess_type(doc.original_file.name)[0] or 'application/octet-stream'
-    return FileResponse(doc.original_file.open('rb'), content_type=ctype)
+    as_attachment = request.GET.get('download') == '1'
+    return FileResponse(
+        doc.original_file.open('rb'),
+        content_type=ctype,
+        as_attachment=as_attachment,
+        filename=doc.formatted_filename,
+    )

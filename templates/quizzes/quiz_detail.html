@@ -10,15 +10,15 @@
 {% block content %}
 <a href="{% url 'section_detail' quiz.section.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
 
-<div class="page-header">
+<div class="page-header mb-3">
   <div>
     <div class="page-eyebrow">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }} · {% trans "Nilai Maks." %} {{ quiz.max_score|score }}</div>
     <h1>{{ quiz.title }}</h1>
   </div>
   <div class="page-actions">
-    <a class="btn btn-light-k" href="{% url 'quiz_rubric' quiz.pk %}"><i class="bi bi-list-check"></i>{% trans "Rubrik" %}</a>
-    <a class="btn btn-light-k" href="{% url 'quiz_answer_sheets' quiz.pk %}"><i class="bi bi-qr-code"></i>{% trans "Lembar QR" %}</a>
-    <a class="btn btn-soft" href="{% url 'quiz_scan_import' quiz.pk %}"><i class="bi bi-upc-scan"></i>{% trans "Impor Scan ADF" %}</a>
+    {% if counts.uploaded %}
+    <a class="btn btn-light-k" href="{% url 'quiz_export_sorted_zip' quiz.pk %}"><i class="bi bi-folder-symlink"></i>{% trans "Unduh Folder ZIP" %}</a>
+    {% endif %}
     <a class="btn btn-soft" href="{% url 'quiz_stats' quiz.pk %}"><i class="bi bi-bar-chart"></i>{% trans "Statistik & CSV" %}</a>
     <form method="post" action="{% url 'publish_all' quiz.pk %}" class="d-inline" data-loading>{% csrf_token %}
       <button class="btn btn-success" data-loading-text="{% trans 'Mempublikasikan…' %}"><i class="bi bi-broadcast"></i><span class="btn-label">{% trans "Publikasikan Semua" %}</span></button>
@@ -26,18 +26,36 @@
   </div>
 </div>
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon navy"><i class="bi bi-people"></i></div><div><div class="stat-label">{% trans "Mahasiswa" %}</div><div class="stat-value">{{ counts.total }}</div></div></div></div>
-  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon blue"><i class="bi bi-cloud-check"></i></div><div><div class="stat-label">{% trans "Diunggah" %}</div><div class="stat-value">{{ counts.uploaded }}</div></div></div></div>
-  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon amber"><i class="bi bi-check2-circle"></i></div><div><div class="stat-label">{% trans "Sudah Dinilai" %}</div><div class="stat-value">{{ counts.graded }}</div></div></div></div>
-  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-icon green"><i class="bi bi-broadcast"></i></div><div><div class="stat-label">{% trans "Dipublikasikan" %}</div><div class="stat-value">{{ counts.published }}</div></div></div></div>
+{% include 'quizzes/_quiz_tabs.html' with active_tab='grading' %}
+
+<div class="compact-stats" aria-label="{% trans 'Ringkasan progres kuis' %}">
+  <div class="compact-stat">
+    <span class="cs-dot navy"><i class="bi bi-people"></i></span>
+    <span class="cs-lbl">{% trans "Mahasiswa" %}</span>
+    <span class="cs-val">{{ counts.total }}</span>
+  </div>
+  <div class="compact-stat">
+    <span class="cs-dot blue"><i class="bi bi-cloud-check"></i></span>
+    <span class="cs-lbl">{% trans "Diunggah" %}</span>
+    <span class="cs-val">{{ counts.uploaded }}</span>
+  </div>
+  <div class="compact-stat">
+    <span class="cs-dot amber"><i class="bi bi-check2-circle"></i></span>
+    <span class="cs-lbl">{% trans "Sudah Dinilai" %}</span>
+    <span class="cs-val">{{ counts.graded }}</span>
+  </div>
+  <div class="compact-stat">
+    <span class="cs-dot green"><i class="bi bi-broadcast"></i></span>
+    <span class="cs-lbl">{% trans "Dipublikasikan" %}</span>
+    <span class="cs-val">{{ counts.published }}</span>
+  </div>
 </div>
 
-<div class="card-k mb-4">
+<div class="card-k mb-3">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-      <h2 class="h6 mb-0"><i class="bi bi-upload me-2 text-primary"></i>{% trans "Unggah Foto / PDF Lembar Kuis (Satuan)" %}</h2>
-      <div class="small text-muted">{% trans "Untuk banyak halaman hasil pindai sekaligus, gunakan menu" %} <a href="{% url 'quiz_scan_import' quiz.pk %}">{% trans "Impor Scan ADF" %}</a>.</div>
+      <h2 class="h6 mb-0"><i class="bi bi-upload me-2 text-primary"></i>{% trans "Impor Pindai Lembar Kuis Satuan" %}</h2>
+      <div class="small text-muted">{% trans "Unggah satu file PDF atau foto lembar kuis untuk satu mahasiswa tertentu." %}</div>
     </div>
   </div>
   <form method="post" enctype="multipart/form-data" class="row g-3 align-items-end" data-loading>{% csrf_token %}
@@ -53,6 +71,38 @@
     </div>
     <div class="col-md-2">
       <button class="btn btn-primary w-100" data-loading-text="{% trans 'Mengunggah…' %}"><i class="bi bi-cloud-arrow-up"></i><span class="btn-label">{% trans "Unggah" %}</span></button>
+    </div>
+  </form>
+</div>
+
+<div class="card-k mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h6 mb-0"><i class="bi bi-folder-plus me-2 text-primary"></i>{% trans "Impor Folder Pindai Massal" %}</h2>
+      <div class="small text-muted">{% trans "Unggah banyak PDF/foto hasil pindai ber-QR sekaligus. File otomatis diganti namanya menjadi" %} <code class="mono">StudentName_NPM_CodeOfTeachingAssistant.pdf</code> {% trans "dan disortir ke folder tugas masing-masing mahasiswa." %}</div>
+    </div>
+    <a href="{% url 'quiz_scan_import' quiz.pk %}" class="btn btn-light-k btn-sm"><i class="bi bi-box-arrow-up-right"></i>{% trans "Halaman Penuh" %}</a>
+  </div>
+  <form method="post" action="{% url 'quiz_scan_import' quiz.pk %}" enctype="multipart/form-data" data-loading>{% csrf_token %}
+    <div class="row g-3 align-items-center">
+      <div class="col-md-7">
+        <div class="drop-zone py-3">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <div class="fw-600 mt-1">{% trans "Pilih atau seret banyak file PDF / foto ke sini" %}</div>
+          <div class="small text-muted">{% trans "Mendukung banyak file sekaligus (PDF, JPG, PNG)" %}</div>
+          <div class="file-names"></div>
+          {{ batch_form.files }}
+        </div>
+      </div>
+      <div class="col-md-5 d-flex flex-column gap-3">
+        <div class="form-check">
+          {{ batch_form.replace_existing }}
+          <label class="form-check-label small" for="{{ batch_form.replace_existing.id_for_label }}">{{ batch_form.replace_existing.label }}</label>
+        </div>
+        <button class="btn btn-primary w-100" data-loading-text="{% trans 'Memproses & memindai QR…' %}">
+          <i class="bi bi-upc-scan"></i><span class="btn-label">{% trans "Impor Folder Pindai Massal" %}</span>
+        </button>
+      </div>
     </div>
   </form>
 </div>
@@ -76,7 +126,7 @@
 
   <div class="table-wrap">
     <table class="table-k table-stack">
-      <thead><tr><th>{% trans "Mahasiswa" %}</th><th>NPM</th><th>{% trans "Dokumen" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+      <thead><tr><th>{% trans "Mahasiswa" %}</th><th>{% trans "Roll No." %}</th><th>NPM</th><th>{% trans "Dokumen" %}</th><th>{% trans "Nilai" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
       <tbody>
         {% for s, d in rows %}
         <tr>
@@ -86,10 +136,17 @@
               <div><strong>{{ s.display_name }}</strong><span>@{{ s.username }}</span></div>
             </div>
           </td>
+          <td data-label="{% trans 'Roll No.' %}" class="mono small">
+            {% if s.roll_number %}<span class="badge-status badge-navy">{{ s.roll_number }}</span>{% else %}–{% endif %}
+          </td>
           <td data-label="NPM" class="mono small">{{ s.npm_nip|default:"–" }}</td>
           <td data-label="{% trans 'Dokumen' %}">
             {% if d %}
-              <a href="{% url 'document_file' d.pk %}" target="_blank" class="btn btn-light-k btn-sm"><i class="bi bi-file-earmark"></i>{% trans "Lihat Asli" %}</a>
+              <div class="d-flex flex-wrap align-items-center gap-1">
+                <a href="{% url 'document_file' d.pk %}" target="_blank" class="btn btn-light-k btn-sm"><i class="bi bi-file-earmark"></i>{% trans "Lihat Asli" %}</a>
+                <a href="{% url 'document_file' d.pk %}?download=1" class="btn btn-light-k btn-sm" title="{% trans 'Unduh' %} {{ d.formatted_filename }}"><i class="bi bi-download"></i></a>
+              </div>
+              <div class="mono text-muted mt-1" style="font-size: 0.72rem;" title="{{ d.folder_path }}">{{ d.formatted_filename }}</div>
             {% else %}
               <span class="text-muted small">–</span>
             {% endif %}
@@ -115,12 +172,13 @@
           </td>
         </tr>
         {% empty %}
-        <tr class="empty-row"><td colspan="6">{% trans "Tidak ada mahasiswa yang sesuai dengan filter." %}</td></tr>
+        <tr class="empty-row"><td colspan="7">{% trans "Tidak ada mahasiswa yang sesuai dengan filter." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 </div>
 <script>document.querySelectorAll('form select').forEach(i=>i.classList.add('form-select'));
-document.querySelectorAll('form input[type=file]').forEach(i=>i.classList.add('form-control'));</script>
+document.querySelectorAll('form input[type=file]').forEach(i=>i.classList.add('form-control'));
+document.querySelectorAll('form input[type=checkbox]').forEach(i=>i.classList.add('form-check-input'));</script>
 {% endblock %}

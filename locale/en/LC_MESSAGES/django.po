@@ -1454,3 +1454,554 @@ msgstr "Your account is not registered as a Teaching Assistant. Please sign in o
 
 msgid "Akun Anda tidak terdaftar sebagai Mahasiswa. Silakan masuk melalui halaman Login Asisten Dosen."
 msgstr "Your account is not registered as a Student. Please sign in on the Teaching Assistant Login page."
+
+
+msgid "Kertas Soal Ber-QR"
+msgstr "QR Question Paper"
+
+msgid "Khusus Asisten Dosen"
+msgstr "Teaching Assistant Only"
+
+msgid "Generate Kode QR pada Kertas Soal"
+msgstr "Generate QR Codes on Question Paper"
+
+msgid "Unggah file kertas soal (PDF/gambar). Sistem menanamkan kode QR pengenal unik untuk setiap mahasiswa ke dalam kertas soal agar hasil pindai otomatis diganti namanya dan disortir ke folder masing-masing mahasiswa."
+msgstr "Upload a question paper (PDF/image). The system embeds a unique student-identifier QR code into each student's copy so uploaded scans are automatically renamed and sorted into each student's assignment folder."
+
+msgid "Lembar Jawaban Kosong Ber-QR"
+msgstr "Blank QR Answer Sheets"
+
+msgid "Unggah & Sortir Hasil Pindai"
+msgstr "Upload & Sort Scanned Papers"
+
+msgid "Unggah Kertas Soal & Pengaturan QR"
+msgstr "Upload Question Paper & QR Settings"
+
+msgid "Pilih atau seret file kertas soal ke sini"
+msgstr "Select or drag the question paper file here"
+
+msgid "Mendukung PDF (1 atau banyak halaman), JPG, atau PNG"
+msgstr "Supports PDF (single or multi-page), JPG, or PNG"
+
+msgid "Pilih mahasiswa tertentu (opsional — default seluruh %(c)s mahasiswa bimbingan)"
+msgstr "Select specific students (optional — defaults to all %(c)s assigned students)"
+
+msgid "Generate & Unduh Kertas Soal Ber-QR (%(c)s Mahasiswa)"
+msgstr "Generate & Download QR Question Papers (%(c)s Students)"
+
+msgid "Alur Kerja QR Kertas Soal & Pengurutan Otomatis"
+msgstr "QR Question Paper & Auto-Sorting Workflow"
+
+msgid "Unggah file kertas soal di samping, lalu pilih posisi kode QR (pojok halaman atau pita header baru agar tidak menimpa teks soal)."
+msgstr "Upload the question paper file on the left, then pick the QR placement (page corner or a new top header band so no question text is covered)."
+
+msgid "Unduh PDF gabungan untuk dicetak atau arsip ZIP per mahasiswa, lalu bagikan kertas soal sesuai nama & NPM pada lencana QR."
+msgstr "Download a combined print-ready PDF or a per-student ZIP archive, then distribute each paper according to the name & NPM on the QR badge."
+
+msgid "Setelah mahasiswa mengerjakan, pindai seluruh kertas lalu unggah di halaman Unggah & Sortir Hasil Pindai."
+msgstr "After students finish, scan the papers and upload them on the Upload & Sort Scanned Papers page."
+
+msgid "Sistem membaca QR pengenal mahasiswa, mengganti nama file menjadi"
+msgstr "The system reads each student's QR identifier, renames the file to"
+
+msgid "dan menyortirnya ke folder tugas"
+msgstr "and sorts it into the assignment folder"
+
+msgid "untuk masing-masing mahasiswa."
+msgstr "for each respective student."
+
+msgid "Pratinjau Penamaan File & Folder Tujuan"
+msgstr "Filename & Target Folder Preview"
+
+msgid "Folder tugas:"
+msgstr "Assignment folder:"
+
+msgid "Nama File Hasil"
+msgstr "Renamed File"
+
+msgid "Folder Mahasiswa"
+msgstr "Student Folder"
+
+msgid "Belum ada mahasiswa bimbingan terdaftar di kelas ini."
+msgstr "No assigned students are enrolled in this class yet."
+
+msgid "Pojok kanan atas"
+msgstr "Top-right corner"
+
+msgid "Pojok kiri atas"
+msgstr "Top-left corner"
+
+msgid "Pojok kanan bawah"
+msgstr "Bottom-right corner"
+
+msgid "Pojok kiri bawah"
+msgstr "Bottom-left corner"
+
+msgid "Pita header baru di atas halaman (tanpa menimpa soal)"
+msgstr "New top header band (no overlap with questions)"
+
+msgid "Semua halaman kertas soal"
+msgstr "All pages of the question paper"
+
+msgid "Halaman pertama saja"
+msgstr "First page only"
+
+msgid "Satu PDF gabungan siap cetak (semua mahasiswa)"
+msgstr "Single print-ready combined PDF (all students)"
+
+msgid "Arsip ZIP per mahasiswa (Nama_NPM_KodeAsdos.pdf)"
+msgstr "ZIP archive per student (StudentName_NPM_TACode.pdf)"
+
+msgid "File kertas soal (PDF, JPG, atau PNG)"
+msgstr "Question paper file (PDF, JPG, or PNG)"
+
+msgid "Sistem akan menyisipkan kode QR pengenal mahasiswa ke dalam kertas soal ini."
+msgstr "The system will embed each student's identifier QR code into this question paper."
+
+msgid "Posisi kode QR pada kertas soal"
+msgstr "QR code position on question paper"
+
+msgid "Halaman yang diberi QR"
+msgstr "Pages to stamp with QR"
+
+msgid "Format unduhan"
+msgstr "Download format"
+
+msgid "Mahasiswa (kosongkan untuk semua mahasiswa bimbingan)"
+msgstr "Students (leave empty for all assigned students)"
+
+msgid "Unduh Folder ZIP"
+msgstr "Download Sorted ZIP"
+
+msgid "Unduh Folder Tersortir (ZIP)"
+msgstr "Download Sorted Folder (ZIP)"
+
+msgid "File yang Diganti Nama & Disortir ke Folder Tugas:"
+msgstr "Renamed & Sorted Files in Assignment Folders:"
+
+msgid "Nama File & Folder"
+msgstr "Filename & Folder"
+
+msgid "hlm"
+msgstr "pg"
+
+msgid "Baru"
+msgstr "Created"
+
+msgid "Diperbarui"
+msgstr "Replaced"
+
+msgid "Dilewati"
+msgstr "Skipped"
+
+msgid "Sudah memiliki file PDF/gambar kertas soal sendiri?"
+msgstr "Already have your own PDF/image question paper?"
+
+msgid "Sisipkan QR ke Dalam Kertas Soal"
+msgstr "Embed QR Codes into Question Paper"
+
+msgid "Unggah satu atau beberapa file PDF/gambar hasil pemindai. Sistem membaca kode QR pada tiap halaman, mengganti nama file menjadi format NamaMahasiswa_NPM_KodeAsdos.pdf, dan menyortirnya ke folder tugas untuk masing-masing mahasiswa."
+msgstr "Upload one or more scanned PDF/image files. The system reads each page's QR code, renames files to StudentName_NPM_CodeOfTeachingAssistant.pdf, and sorts them into each student's assignment folder."
+
+msgid "Generate kode QR pada Kertas Soal (atau cetak Lembar Jawaban Ber-QR) untuk kuis ini dan bagikan ke mahasiswa."
+msgstr "Generate QR codes on the Question Paper (or print Blank QR Answer Sheets) for this quiz and hand them out to students."
+
+msgid "Unggah file PDF hasil pindai di samping. Setiap halaman ber-QR otomatis dikenali, diganti namanya menjadi"
+msgstr "Upload the scanned PDF files on the left. Each QR page is automatically recognized, renamed to"
+
+msgid "dan disortir ke folder"
+msgstr "and sorted into folder"
+
+
+msgid "Kode Asdos"
+msgstr "TA Code"
+
+msgid "Kode Asisten Dosen"
+msgstr "Teaching Assistant Code"
+
+msgid "Kode Asisten Dosen (Kode Asdos)"
+msgstr "Teaching Assistant Code (TA Code)"
+
+msgid "Kode Asdos (opsional, mis. BIO)"
+msgstr "TA Code (optional, e.g. BIO)"
+
+msgid "Atur kode personal Asisten Dosen yang ditetapkan oleh universitas (mis. BIO, APP). Sistem akan menggunakan kode ini saat menanamkan QR pada kertas soal serta menamai file unggahan otomatis."
+msgstr "Set your personal Teaching Assistant code assigned by the university (e.g. BIO, APP). The system uses this code when embedding QR badges on question papers and renaming uploaded papers automatically."
+
+msgid "Nama Asisten Dosen"
+msgstr "Teaching Assistant Name"
+
+msgid "Belum diisi"
+msgstr "Not set"
+
+msgid "Simpan Kode Asdos"
+msgstr "Save TA Code"
+
+msgid "Atur Kode Asdos"
+msgstr "Set TA Code"
+
+msgid "Contoh Format Penamaan File Otomatis"
+msgstr "Automatic File Naming Preview"
+
+msgid "Ketika Anda mengunggah kertas soal ber-QR mahasiswa, file akan diganti namanya dan disortir ke folder tugas untuk masing-masing mahasiswa dengan format:"
+msgstr "When you upload students' QR question papers, files are renamed and sorted into each student's assignment folder using the format:"
+
+msgid "Contoh:"
+msgstr "Example:"
+
+msgid "Kode Asisten Dosen belum diisi."
+msgstr "Teaching Assistant code is not set yet."
+
+msgid "Masukkan kode personal Asisten Dosen Anda (mis. BIO) agar penamaan file mengikuti kode resmi dari universitas."
+msgstr "Enter your university-assigned TA code (e.g. BIO) so file naming uses your official TA code."
+
+msgid "Masukkan kode personal Asisten Dosen Anda (mis. BIO) agar file hasil unggahan dinamai sesuai kode resmi dari universitas."
+msgstr "Enter your university-assigned TA code (e.g. BIO) so uploaded files are named with your official TA code."
+
+msgid "Masukkan kode Asisten Dosen Anda (mis. BIO)."
+msgstr "Enter your Teaching Assistant code (e.g. BIO)."
+
+msgid "Kode asdos hanya boleh berisi huruf, angka, dan tanda hubung (maks. 20 karakter)."
+msgstr "TA code may only contain letters, digits, and hyphens (max 20 characters)."
+
+msgid "Kode asdos ini sudah digunakan oleh asisten dosen lain."
+msgstr "This TA code is already used by another teaching assistant."
+
+msgid "Masukkan kode personal Asisten Dosen dari universitas (mis. BIO, APP). Kode ini digunakan pada format nama file NamaMahasiswa_NPM_KodeAsdos.pdf."
+msgstr "Enter your personal university-assigned TA code (e.g. BIO, APP). This code is used in the filename format StudentName_NPM_CodeOfTeachingAssistant.pdf."
+
+msgid "Kode Asisten Dosen berhasil disimpan: %(code)s."
+msgstr "Teaching Assistant code saved: %(code)s."
+
+msgid "Cari username, nama, NPM/NIP, atau kode asdos…"
+msgstr "Search username, name, NPM/NIP, or TA code…"
+
+
+msgid "Profil Saya"
+msgstr "My Profile"
+
+msgid "Denah Duduk"
+msgstr "Seating Plan"
+
+msgid "Denah Tempat Duduk"
+msgstr "Seating Arrangement"
+
+msgid "Generator Denah Tempat Duduk Ujian"
+msgstr "Exam Seating Arrangement Generator"
+
+msgid "Tempatkan mahasiswa bimbingan ke 3 ruang ujian. Setiap kursi pada denah hanya menampilkan nomor urut (roll number) mahasiswa."
+msgstr "Assign your students across 3 exam rooms. Each chair on the floorplan displays only the student's roll number."
+
+msgid "Unduh PDF Denah Cetak"
+msgstr "Download Printable PDF"
+
+msgid "Daftar Roll Number"
+msgstr "Roll Number List"
+
+msgid "Pengaturan Generator Denah"
+msgstr "Seating Generator Settings"
+
+msgid "mahasiswa bimbingan"
+msgstr "assigned students"
+
+msgid "Acak / Buat Ulang Denah"
+msgstr "Shuffle / Regenerate Seating"
+
+msgid "Generate Denah Tempat Duduk"
+msgstr "Generate Seating Arrangement"
+
+msgid "Membuat denah…"
+msgstr "Generating seating…"
+
+msgid "Kursi pada denah di bawah hanya menampilkan Roll Number mahasiswa agar aman ditempel di pintu ruang ujian."
+msgstr "Chairs below show only student roll numbers so the floorplan can be safely posted on the exam room door."
+
+msgid "Denah Ruang Ujian"
+msgstr "Exam Room Floorplans"
+
+msgid "mahasiswa ditempatkan"
+msgstr "students assigned"
+
+msgid "Daftar Referensi Roll Number Mahasiswa Bimbingan (Khusus Asisten Dosen)"
+msgstr "Assigned Students Roll Number Reference (Teaching Assistant Only)"
+
+msgid "Roll Number"
+msgstr "Roll Number"
+
+msgid "Roll No."
+msgstr "Roll No."
+
+msgid "Roll No. / Kode Asdos"
+msgstr "Roll No. / TA Code"
+
+msgid "Ruang Ujian"
+msgstr "Exam Room"
+
+msgid "Nomor Kursi"
+msgstr "Seat Number"
+
+msgid "Belum ditempatkan"
+msgstr "Not assigned yet"
+
+msgid "KAPASITAS"
+msgstr "CAPACITY"
+
+msgid "kursi terisi"
+msgstr "seats occupied"
+
+msgid "Denah Duduk Saya"
+msgstr "My Exam Seat"
+
+msgid "Kembali ke Profil Saya"
+msgstr "Back to My Profile"
+
+msgid "Kursi yang ditandai adalah posisi duduk berdasarkan Roll Number Anda."
+msgstr "The highlighted chair shows your seat based on your Roll Number."
+
+msgid "Informasi Tempat Duduk Anda"
+msgstr "Your Seating Information"
+
+msgid "Roll Number Anda"
+msgstr "Your Roll Number"
+
+msgid "Kapasitas Ruang"
+msgstr "Room Capacity"
+
+msgid "kursi"
+msgstr "seats"
+
+msgid "Denah tempat duduk belum tersedia"
+msgstr "Seating arrangement not available yet"
+
+msgid "Asisten dosen belum membuat penempatan kursi untuk kuis ini."
+msgstr "Your teaching assistant has not generated the seating plan for this quiz yet."
+
+msgid "Informasi akun Asisten Dosen, kode asdos personal, dan daftar nomor urut ujian (roll number) seluruh mahasiswa bimbingan Anda."
+msgstr "Your Teaching Assistant account details, personal TA code, and the roll numbers of all your assigned students."
+
+msgid "Informasi akun mahasiswa, nomor urut ujian (roll number) pribadi, dan penempatan ruang ujian Anda."
+msgstr "Your student account details, personal exam roll number, and assigned exam room seating."
+
+msgid "Ubah Kode Asdos"
+msgstr "Edit TA Code"
+
+msgid "Roll Number Ujian"
+msgstr "Exam Roll Number"
+
+msgid "Identitas Tempat Duduk Ujian"
+msgstr "Exam Seating Identifier"
+
+msgid "Roll Number Pribadi Anda"
+msgstr "Your Personal Roll Number"
+
+msgid "Denah kursi ruang ujian hanya menampilkan Roll Number tanpa nama mahasiswa. Gunakan Roll Number di bawah untuk menemukan kursi Anda saat ujian."
+msgstr "Exam room floorplans display only Roll Numbers without student names. Use the Roll Number below to locate your seat."
+
+msgid "Ringkasan Bimbingan"
+msgstr "Mentoring Summary"
+
+msgid "Mahasiswa Bimbingan & Denah Ujian"
+msgstr "Assigned Students & Exam Seating"
+
+msgid "Anda dapat melihat Roll Number seluruh mahasiswa bimbingan Anda di bawah ini dan membuat denah ruang ujian pada setiap halaman kuis."
+msgstr "You can view the Roll Numbers of all your assigned students below and generate exam seating arrangements from each quiz page."
+
+msgid "Total Mahasiswa Bimbingan"
+msgstr "Total Assigned Students"
+
+msgid "Penempatan Ruang & Kursi Ujian Saya"
+msgstr "My Exam Room & Seat Assignments"
+
+msgid "Kursi"
+msgstr "Seat"
+
+msgid "Lihat Denah"
+msgstr "View Floorplan"
+
+msgid "Belum ada penempatan kursi ujian yang dibuat untuk Anda."
+msgstr "No exam seat assignments have been created for you yet."
+
+msgid "Belum ada mahasiswa bimbingan di kelas ini."
+msgstr "No assigned students in this class."
+
+msgid "Acak (disarankan untuk mencegah kecurangan)"
+msgstr "Random (recommended to prevent cheating)"
+
+msgid "Berurutan berdasarkan Roll Number"
+msgstr "Sequential by Roll Number"
+
+msgid "Bagi merata ke semua ruang terpilih"
+msgstr "Distribute evenly across selected rooms"
+
+msgid "Isi ruang satu per satu secara berurutan"
+msgstr "Fill rooms sequentially one by one"
+
+msgid "Kursi bersebelahan (isi penuh)"
+msgstr "Adjacent seats (fill sequentially)"
+
+msgid "Selang-seling / berjarak (jika kapasitas mencukupi)"
+msgstr "Alternating / spaced seats (when capacity allows)"
+
+msgid "Pilih ruang ujian"
+msgstr "Select exam rooms"
+
+msgid "Pilih minimal satu ruang ujian."
+msgstr "Select at least one exam room."
+
+msgid "Urutan penempatan mahasiswa"
+msgstr "Student ordering"
+
+msgid "Distribusi antar ruang"
+msgstr "Room distribution"
+
+msgid "Pola jarak kursi"
+msgstr "Seat spacing"
+
+msgid "Nomor Urut / Roll Number (mahasiswa, mis. R001)"
+msgstr "Roll Number (student, e.g. R001)"
+
+msgid "Nomor urut ujian ini sudah digunakan oleh mahasiswa lain."
+msgstr "This roll number is already used by another student."
+
+
+msgid "Unduh Excel Denah (.xlsx)"
+msgstr "Download Seating Plan Excel (.xlsx)"
+
+
+msgid "Tempatkan mahasiswa bimbingan ke 3 ruang ujian dalam file Excel (.xlsx). Setiap kursi pada denah ruang hanya menampilkan nomor urut (roll number) mahasiswa."
+msgstr "Assign your students across 3 exam rooms in an Excel (.xlsx) file. Each chair on the room floorplan displays only the student's roll number."
+
+msgid "Kursi pada denah Excel hanya menampilkan Roll Number mahasiswa agar aman ditempel di pintu ruang ujian."
+msgstr "Chairs in the Excel floorplan show only student Roll Numbers so it can be safely posted on the exam room door."
+
+msgid "File Excel Denah Tempat Duduk (.xlsx)"
+msgstr "Seating Plan Excel File (.xlsx)"
+
+msgid "Denah Tempat Duduk Excel Siap Diunduh"
+msgstr "Seating Plan Excel Ready to Download"
+
+msgid "Belum Ada File Excel Denah"
+msgstr "No Seating Plan Excel File Yet"
+
+msgid "Berisi %(r)s lembar denah ruang ujian bergaya arsitektural (hanya Roll Number di tiap kursi, lengkap dengan PINTU & AREA MEJA DOSEN) serta 1 lembar Daftar Asdos untuk %(a)s dari %(s)s mahasiswa."
+msgstr "Contains %(r)s architectural exam room floorplan sheet(s) (Roll Numbers only inside each chair, complete with DOOR & LECTURER DESK) plus 1 TA Reference sheet for %(a)s of %(s)s students."
+
+msgid "Klik tombol Generate Denah Tempat Duduk di atas untuk membuat file Excel (.xlsx) denah kursi ruang ujian."
+msgstr "Click Generate Seating Arrangement above to create the downloadable Excel (.xlsx) exam seating plan."
+
+
+msgid "Buat Kertas Kuis Ber-QR"
+msgstr "Generate Quiz Paper with QR"
+
+msgid "Impor Pindai Lembar Kuis Satuan"
+msgstr "Import Single Quiz Sheet Scan"
+
+msgid "Unggah satu file PDF atau foto lembar kuis untuk satu mahasiswa tertentu."
+msgstr "Upload a single PDF or photo quiz sheet for one specific student."
+
+msgid "Impor Folder Pindai Massal"
+msgstr "Import Batch Scans Folder"
+
+msgid "Unggah banyak PDF/foto hasil pindai ber-QR sekaligus. File otomatis diganti namanya menjadi"
+msgstr "Upload multiple QR-coded scanned PDFs/photos at once. Files are automatically renamed to"
+
+msgid "dan disortir ke folder tugas masing-masing mahasiswa."
+msgstr "and sorted into each student's assignment folder."
+
+msgid "Halaman Penuh"
+msgstr "Full Page"
+
+msgid "Pilih atau seret banyak file PDF / foto ke sini"
+msgstr "Select or drag multiple PDF / photo files here"
+
+msgid "Sisipkan kode QR pengenal unik setiap mahasiswa ke dalam file kertas soal Anda, atau buat lembar jawaban kosong ber-QR siap cetak."
+msgstr "Embed each student's unique identifier QR code into your question paper, or generate printable blank QR answer sheets."
+
+msgid "Opsi 1: Sisipkan QR ke Dalam Kertas Soal"
+msgstr "Option 1: Embed QR into Question Paper"
+
+msgid "Unggah file kertas soal (PDF/gambar). Sistem menanamkan kode QR unik untuk setiap mahasiswa ke dalam salinan kertas soal tersebut."
+msgstr "Upload a question paper (PDF/image). The system embeds a unique student-identifier QR code into each student's copy."
+
+msgid "Buat & Unduh Kertas Kuis Ber-QR (%(c)s Mahasiswa)"
+msgstr "Generate & Download Quiz Paper with QR (%(c)s Students)"
+
+msgid "Opsi 2: Cetak Lembar Jawaban Kosong Ber-QR"
+msgstr "Option 2: Generate Blank QR Answer Sheets"
+
+msgid "Belum memakai file soal PDF? Buat satu PDF berisi lembar jawaban bergaris kosong dengan kode QR unik untuk %(c)s mahasiswa bimbingan."
+msgstr "Don't have a question paper PDF yet? Generate a single PDF of lined blank answer sheets with unique QR codes for %(c)s assigned students."
+
+msgid "Unduh PDF Lembar Jawaban Kosong Ber-QR (%(c)s Mahasiswa)"
+msgstr "Download Blank QR Answer Sheets PDF (%(c)s Students)"
+
+msgid "Unggah file kertas soal di samping (atau cetak lembar jawaban kosong ber-QR) lalu bagikan sesuai nama & NPM pada lencana QR."
+msgstr "Upload your question paper on the left (or print blank QR answer sheets) and distribute copies by the name & NPM on the QR badge."
+
+msgid "Setelah mahasiswa mengerjakan, pindai seluruh kertas lalu unggah melalui fitur Impor Folder Pindai Massal."
+msgstr "After students finish, scan the papers and upload them via Import Batch Scans Folder."
+
+msgid "Unggah satu atau beberapa file PDF/gambar hasil pemindai. Sistem membaca kode QR pada tiap halaman, mengganti nama file menjadi format StudentName_NPM_CodeOfTeachingAssistant.pdf, dan menyortirnya ke folder tugas untuk masing-masing mahasiswa."
+msgstr "Upload one or more scanned PDF/image files. The system reads each page's QR code, renames files to StudentName_NPM_CodeOfTeachingAssistant.pdf, and sorts them into each student's assignment folder."
+
+msgid "Buat Kertas Kuis Ber-QR (sisipkan QR pada kertas soal atau cetak lembar jawaban kosong ber-QR) untuk kuis ini dan bagikan ke mahasiswa."
+msgstr "Use Generate Quiz Paper with QR (embed QR in a question paper or print blank QR answer sheets) for this quiz and hand them out to students."
+
+
+msgid "Tahap pengelolaan kuis"
+msgstr "Quiz workflow phase"
+
+msgid "Persiapan Kuis"
+msgstr "Prepare Quiz"
+
+msgid "Persiapan"
+msgstr "Prepare"
+
+msgid "Persiapan Kuis (Denah & QR)"
+msgstr "Prepare Quiz (Seating & QR)"
+
+msgid "Denah, QR & Rubrik"
+msgstr "Seating, QR & Rubric"
+
+msgid "Koreksi & Penilaian"
+msgstr "Grading & Sheets"
+
+msgid "Impor, Nilai & Publikasi"
+msgstr "Import, Grade & Publish"
+
+msgid "Ringkasan progres kuis"
+msgstr "Quiz progress summary"
+
+msgid "Atur denah tempat duduk ujian (Excel .xlsx), siapkan kertas kuis ber-QR, dan atur rubrik sebelum kuis dimulai."
+msgstr "Arrange exam seating plans (Excel .xlsx), generate QR quiz papers, and configure the rubric before the quiz begins."
+
+msgid "Kembali ke Persiapan"
+msgstr "Back to Prepare"
+
+
+msgid "Generator Kertas Kuis Ber-QR"
+msgstr "Quiz Paper with QR Generator"
+
+msgid "Buka Generator Kertas Kuis Ber-QR"
+msgstr "Open Quiz Paper with QR Generator"
+
+msgid "Kertas Kuis & Identifikasi Otomatis"
+msgstr "Quiz Paper & Auto-Identification"
+
+msgid "Sisipkan kode QR pengenal unik setiap mahasiswa ke dalam file kertas soal (PDF/gambar) atau buat lembar jawaban kosong ber-QR siap cetak agar hasil pindai otomatis diganti namanya dan disortir ke folder tugas tiap mahasiswa."
+msgstr "Embed each student's unique QR identifier into your question paper (PDF/image) or generate printable blank QR answer sheets so uploaded scans are automatically renamed and sorted into each student's assignment folder."
+
+msgid "Kriteria Penilaian"
+msgstr "Grading Criteria"
+
+msgid "Atur komponen soal dan bobot poin untuk penjumlahan nilai otomatis saat koreksi."
+msgstr "Configure question components and point weights for automatic score totals while grading."
+
+msgid "komponen"
+msgstr "components"
+
+msgid "Kelola Rubrik"
+msgstr "Manage Rubric"
+
+msgid "Siapkan kertas kuis ber-QR, atur rubrik penilaian, dan buat denah tempat duduk ujian sebelum kuis dimulai."
+msgstr "Generate QR quiz papers, configure the grading rubric, and arrange exam seating plans before the quiz begins."

@@ -20,7 +20,7 @@
       <form method="get" class="filter-bar">
         <div class="search input-icon">
           <i class="bi bi-search"></i>
-          <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari username, nama, atau NPM/NIP…' %}">
+          <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Cari username, nama, NPM/NIP, atau kode asdos…' %}">
         </div>
         <select name="role" class="form-select w-auto" aria-label="{% trans 'Filter peran' %}">
           <option value="">{% trans "Semua peran" %}</option>
@@ -32,7 +32,7 @@
       </form>
       <div class="table-wrap">
         <table class="table-k table-stack">
-          <thead><tr><th>{% trans "Pengguna" %}</th><th>NPM / NIP</th><th>{% trans "Peran" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+          <thead><tr><th>{% trans "Pengguna" %}</th><th>NPM / NIP</th><th>{% trans "Roll No. / Kode Asdos" %}</th><th>{% trans "Peran" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
           <tbody>
             {% for u in page_obj %}
             <tr>
@@ -43,6 +43,7 @@
                 </div>
               </td>
               <td data-label="NPM / NIP" class="mono small">{{ u.npm_nip|default:"–" }}</td>
+              <td data-label="{% trans 'Roll No. / Kode Asdos' %}" class="mono small">{% if u.ta_code %}<span class="badge-status badge-navy">{{ u.ta_code }}</span>{% elif u.roll_number %}<span class="badge-status badge-info">{{ u.roll_number }}</span>{% else %}–{% endif %}</td>
               <td data-label="{% trans 'Peran' %}">
                 <span class="badge-status {% if u.is_staff %}badge-accent{% elif u.role == 'asdos' %}badge-navy{% else %}badge-info{% endif %}">
                   {% if u.is_staff %}Admin · {% endif %}{{ u.get_role_display }}
@@ -63,7 +64,7 @@
               </td>
             </tr>
             {% empty %}
-            <tr class="empty-row"><td colspan="5">{% trans "Tidak ada pengguna yang cocok." %}</td></tr>
+            <tr class="empty-row"><td colspan="6">{% trans "Tidak ada pengguna yang cocok." %}</td></tr>
             {% endfor %}
           </tbody>
         </table>

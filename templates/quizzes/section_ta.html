@@ -41,8 +41,9 @@
               </td>
               <td data-label="{% trans 'Dibuat' %}" class="small text-muted">{{ q.created_at|date:"j M Y" }}</td>
               <td data-label="" class="actions">
+                <a href="{% url 'quiz_prepare' q.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Persiapan Kuis (Denah & QR)' %}"><i class="bi bi-grid-3x3-gap"></i>{% trans "Persiapan" %}</a>
                 <a href="{% url 'quiz_stats' q.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Statistik' %}"><i class="bi bi-bar-chart"></i></a>
-                <a href="{% url 'quiz_detail' q.pk %}" class="btn btn-primary btn-sm">{% trans "Kelola" %}</a>
+                <a href="{% url 'quiz_detail' q.pk %}" class="btn btn-primary btn-sm">{% trans "Koreksi" %}</a>
               </td>
             </tr>
             {% empty %}
@@ -81,7 +82,7 @@
           <span class="avatar sm blue">{{ st.display_name|slice:":1"|upper }}</span>
           <div class="grow">
             <div class="title">{{ st.display_name }}</div>
-            <div class="sub mono">{{ st.npm_nip|default:st.username }}</div>
+            <div class="sub mono">{{ st.npm_nip|default:st.username }}{% if st.roll_number %} · <strong>{{ st.roll_number }}</strong>{% endif %}</div>
           </div>
         </li>
         {% empty %}
