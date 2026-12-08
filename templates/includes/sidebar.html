@@ -46,16 +46,16 @@
     {% if nav_is_ta %}
     <div class="nav-group">
       <div class="nav-label">{% trans "Asisten Dosen" %}</div>
-      <a class="nav-item-k {% active 'ta_classes' %}" href="{% url 'ta_classes' %}">
+      <a id="navTaClasses" class="nav-item-k {% active 'ta_classes' 'tutorial_demo_section' 'tutorial_demo_quiz_create' %}" href="{% url 'ta_classes' %}">
         <i class="bi bi-easel2-fill"></i><span>{% trans "Kelas yang Diampu" %}</span>
       </a>
-      <a class="nav-item-k {% active 'ta_quizzes' 'quiz_create' 'quiz_detail' 'quiz_prepare' 'quiz_rubric' 'quiz_answer_sheets' 'quiz_question_paper_qr' 'quiz_seating' 'quiz_scan_import' 'grade_document' 'workspace_edit' %}" href="{% url 'ta_quizzes' %}">
+      <a id="navTaQuizzes" class="nav-item-k {% active 'ta_quizzes' 'quiz_create' 'quiz_detail' 'quiz_prepare' 'quiz_rubric' 'quiz_answer_sheets' 'quiz_question_paper_qr' 'quiz_seating' 'quiz_scan_import' 'grade_document' 'workspace_edit' 'tutorial_demo_quiz_prepare' 'tutorial_demo_quiz_qr' 'tutorial_demo_quiz_detail' %}" href="{% url 'ta_quizzes' %}">
         <i class="bi bi-clipboard2-check-fill"></i><span>{% trans "Kelola Kuis" %}</span>
       </a>
       <a class="nav-item-k {% active 'ta_archive' %}" href="{% url 'ta_archive' %}">
         <i class="bi bi-archive-fill"></i><span>{% trans "Arsip Kuis" %}</span>
       </a>
-      <a class="nav-item-k {% active 'appeal_list' 'review_appeal' %}" href="{% url 'appeal_list' %}">
+      <a id="navTaAppeals" class="nav-item-k {% active 'appeal_list' 'review_appeal' 'tutorial_demo_appeal_review' %}" href="{% url 'appeal_list' %}">
         <i class="bi bi-inboxes-fill"></i><span>{% trans "Banding" %}</span>
         {% if nav_pending_review %}<span class="nav-count">{{ nav_pending_review }}</span>{% endif %}
       </a>

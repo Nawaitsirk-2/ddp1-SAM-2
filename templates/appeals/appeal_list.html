@@ -29,7 +29,7 @@
 </div>
 
 {% if has_ta %}
-<div class="card mb-4">
+<div class="card mb-4" data-tour="ta-appeals-card">
   <div class="card-head">
     <h3><i class="bi bi-inboxes me-2 text-danger"></i>{% trans "Banding Mahasiswa (Asisten Dosen)" %}</h3>
     <span class="hint">{% trans "Kelas yang Anda ampu" %}</span>
@@ -55,7 +55,7 @@
           <td data-label="{% trans 'Status' %}">{{ a|appeal_badge }}</td>
           <td data-label="" class="actions">
             {% if a.status == 'pending' %}
-              <a class="btn btn-accent btn-sm" href="{% url 'review_appeal' a.pk %}">{% trans "Tinjau" %}</a>
+              <a class="btn btn-accent btn-sm" {% if forloop.first %}data-tour="appeal-review-btn"{% endif %} href="{% if a.tutorial_review_url %}{{ a.tutorial_review_url }}{% else %}{% url 'review_appeal' a.pk %}{% endif %}">{% trans "Tinjau" %}</a>
             {% else %}
               <a class="btn btn-light-k btn-sm" href="{% url 'grade_document' a.document_id %}">{% trans "Detail Nilai" %}</a>
             {% endif %}

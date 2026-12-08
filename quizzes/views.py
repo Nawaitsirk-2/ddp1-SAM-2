@@ -143,7 +143,15 @@ def ta_classes(request):
             'published': published,
             'tas': tas,
         })
-    return render(request, 'quizzes/ta_classes.html', {'rows': rows})
+    is_tutorial_demo = False
+    if not rows and request.GET.get('tutorial') == '1':
+        from .tutorial import dummy_ta_class_row
+        rows = [dummy_ta_class_row(request.user)]
+        is_tutorial_demo = True
+    return render(request, 'quizzes/ta_classes.html', {
+        'rows': rows,
+        'is_tutorial_demo': is_tutorial_demo,
+    })
 
 
 @login_required

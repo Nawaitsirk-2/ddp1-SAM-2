@@ -58,6 +58,12 @@ def appeal_list(request):
         mine = mine.filter(status=status)
         to_review = to_review.filter(status=status)
 
+    is_tutorial_demo = False
+    if has_ta and request.GET.get('tutorial') == '1' and not to_review.exists():
+        from quizzes.tutorial import dummy_appeal_row
+        to_review = [dummy_appeal_row(request.user)]
+        is_tutorial_demo = True
+
     return render(request, 'appeals/appeal_list.html', {
         'mine': mine,
         'to_review': to_review,
@@ -65,6 +71,7 @@ def appeal_list(request):
         'has_student': has_student,
         'q': q,
         'status': status,
+        'is_tutorial_demo': is_tutorial_demo,
     })
 
 

@@ -3,11 +3,11 @@
 {% block title %}{% trans "Generator Kertas Kuis Ber-QR" %} · {{ quiz.title }}{% endblock %}
 {% block page_name %}{% trans "Generator Kertas Kuis Ber-QR" %}{% endblock %}
 {% block breadcrumb %}
-  <a href="{% url 'quiz_prepare' quiz.pk %}">{{ quiz.title }}</a><span class="sep">/</span>
+  <a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'quiz_prepare' quiz.pk %}{% endif %}">{{ quiz.title }}</a><span class="sep">/</span>
   <span class="current">{% trans "Generator Kertas Kuis Ber-QR" %}</span>
 {% endblock %}
 {% block content %}
-<a href="{% url 'quiz_prepare' quiz.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke Persiapan" %} {{ quiz.title }}</a>
+<a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'quiz_prepare' quiz.pk %}{% endif %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke Persiapan" %} {{ quiz.title }}</a>
 
 <div class="page-header">
   <div>
@@ -36,7 +36,7 @@
 {% endif %}
 
 <div class="row g-3">
-  <div class="col-lg-6 d-flex flex-column gap-3">
+  <div class="col-lg-6 d-flex flex-column gap-3" data-tour="qr-options-panel">
     <div class="card-k">
       <h2 class="h6 mb-1"><i class="bi bi-qr-code-scan me-2 text-primary"></i>{% trans "Opsi 1: Sisipkan QR ke Dalam Kertas Soal" %}</h2>
       <p class="small text-muted mb-3">{% trans "Unggah file kertas soal (PDF/gambar). Sistem menanamkan kode QR unik untuk setiap mahasiswa ke dalam salinan kertas soal tersebut." %}</p>
@@ -97,7 +97,7 @@
     <div class="card-k">
       <h2 class="h6 mb-1"><i class="bi bi-file-earmark-ruled me-2 text-primary"></i>{% trans "Opsi 2: Cetak Lembar Jawaban Kosong Ber-QR" %}</h2>
       <p class="small text-muted mb-3">{% blocktrans with c=student_count %}Belum memakai file soal PDF? Buat satu PDF berisi lembar jawaban bergaris kosong dengan kode QR unik untuk {{ c }} mahasiswa bimbingan.{% endblocktrans %}</p>
-      <form method="get" action="{% url 'quiz_answer_sheets' quiz.pk %}">
+      <form method="get" action="{% if is_tutorial_demo %}{{ request.path }}{% else %}{% url 'quiz_answer_sheets' quiz.pk %}{% endif %}">
         <div class="mb-3">
           <label class="form-label" for="{{ blank_form.pages_per_student.id_for_label }}">{{ blank_form.pages_per_student.label }}</label>
           {{ blank_form.pages_per_student }}
@@ -112,7 +112,7 @@
     </div>
   </div>
 
-  <div class="col-lg-6 d-flex flex-column gap-3">
+  <div class="col-lg-6 d-flex flex-column gap-3" data-tour="qr-workflow-panel">
     <div class="card-k">
       <h2 class="h6 mb-2">{% trans "Alur Kerja QR Kertas Soal & Pengurutan Otomatis" %}</h2>
       <ol class="small text-muted ps-3 mb-0 d-flex flex-column gap-2">

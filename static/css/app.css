@@ -305,8 +305,17 @@ a.list-row:hover { background: var(--blue-softer); }
 
 /* ---------------------------------------------------------------- Forms */
 .form-label { font-weight: 600; font-size: .82rem; color: var(--text); margin-bottom: .35rem; }
-.form-control, .form-select {
+.form-control {
   border-radius: 10px; border-color: var(--border); padding: .6rem .85rem; font-size: .9rem; color: var(--text);
+}
+.form-select {
+  border-radius: 10px; border-color: var(--border);
+  padding: .6rem 2.5rem .6rem .85rem;
+  font-size: .9rem; color: var(--text);
+  background-position: right .85rem center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .form-control:focus, .form-select:focus { border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(37, 99, 235, .12); }
 .form-control.is-invalid, .form-select.is-invalid { border-color: var(--red); }
@@ -330,7 +339,13 @@ a.list-row:hover { background: var(--blue-softer); }
 .choice-card input:checked + label.reject { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
 .choice-card input:focus-visible + label { outline: 3px solid rgba(37, 99, 235, .35); }
 .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: 1rem 1.35rem; border-bottom: 1px solid var(--border); }
-.filter-bar .form-control, .filter-bar .form-select { padding-top: .45rem; padding-bottom: .45rem; font-size: .85rem; }
+.filter-bar .form-control { padding-top: .45rem; padding-bottom: .45rem; font-size: .85rem; }
+.filter-bar .form-select {
+  padding: .45rem 2.4rem .45rem .85rem;
+  font-size: .85rem;
+  background-position: right .75rem center;
+  max-width: 100%;
+}
 .filter-bar .search { flex: 1 1 240px; }
 .drop-zone {
   border: 2px dashed #BFD3FB; border-radius: var(--radius); background: var(--blue-softer); padding: 1.5rem;
@@ -750,4 +765,177 @@ a.list-row:hover { background: var(--blue-softer); }
 .compact-stat .cs-lbl {
   font-weight: 600;
   color: var(--muted);
+}
+
+/* ==========================================================================
+   Tutorial Asisten Dosen (Spotlight Overlay + Callout Berpanah)
+   ========================================================================== */
+.tutorial-shade {
+  position: fixed;
+  background: rgba(15, 23, 42, 0.74);
+  z-index: 2040;
+  transition: top .2s ease, left .2s ease, width .2s ease, height .2s ease;
+}
+.tutorial-ring {
+  position: fixed;
+  z-index: 2041;
+  pointer-events: none;
+  border: 2.5px solid #60A5FA;
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.30), 0 0 28px rgba(37, 99, 235, 0.35);
+  transition: top .2s ease, left .2s ease, width .2s ease, height .2s ease;
+}
+.tutorial-popover {
+  position: fixed;
+  z-index: 2050;
+  width: min(420px, calc(100vw - 24px));
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 20px 52px rgba(15, 23, 42, 0.38);
+  padding: 1rem 1.1rem;
+}
+.tutorial-arrow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border: 1px solid #CBD5E1;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.tutorial-popover[data-arrow="top"] .tutorial-arrow {
+  top: -8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.tutorial-popover[data-arrow="bottom"] .tutorial-arrow {
+  bottom: -8px;
+  border-left: 0;
+  border-top: 0;
+}
+.tutorial-popover[data-arrow="left"] .tutorial-arrow {
+  left: -8px;
+  border-right: 0;
+  border-top: 0;
+}
+.tutorial-popover[data-arrow="right"] .tutorial-arrow {
+  right: -8px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.tutorial-popover[data-arrow="none"] .tutorial-arrow {
+  display: none;
+}
+.tutorial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .55rem;
+}
+.tutorial-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--blue-soft);
+  color: var(--blue);
+  padding: .22rem .6rem;
+  border-radius: 999px;
+}
+.tutorial-close {
+  border: 0;
+  background: #F1F5F9;
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.tutorial-close:hover {
+  background: var(--red-soft);
+  color: var(--red-dark);
+}
+.tutorial-stepper {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  margin-bottom: .7rem;
+  flex-wrap: wrap;
+}
+.tutorial-step-pill {
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--muted);
+  min-width: 28px;
+  height: 26px;
+  padding: 0 .45rem;
+  border-radius: 7px;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.tutorial-step-pill:hover {
+  border-color: var(--blue-2);
+  color: var(--blue);
+}
+.tutorial-step-pill.done {
+  background: var(--blue-softer);
+  border-color: #BFD3FB;
+  color: var(--blue);
+}
+.tutorial-step-pill.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+.tutorial-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 .35rem;
+}
+.tutorial-body {
+  font-size: .84rem;
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: .85rem;
+}
+.tutorial-body ul {
+  margin: .35rem 0 0;
+  padding-left: 1.15rem;
+}
+.tutorial-body li + li {
+  margin-top: .2rem;
+}
+.tutorial-hint {
+  margin-top: .5rem;
+  padding: .45rem .65rem;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border-left: 3px solid var(--red);
+  font-size: .78rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+.tutorial-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--border);
+}
+.tutorial-foot-right {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
 }

@@ -4,11 +4,11 @@
 {% block page_name %}{{ quiz.title }}{% endblock %}
 {% block breadcrumb %}
   <a href="{% url 'ta_classes' %}">{% trans "Kelas yang Diampu" %}</a><span class="sep">/</span>
-  <a href="{% url 'section_detail' quiz.section.pk %}">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</a><span class="sep">/</span>
+  <a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'section_detail' quiz.section.pk %}{% endif %}">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</a><span class="sep">/</span>
   <span class="current">{{ quiz.title }}</span>
 {% endblock %}
 {% block content %}
-<a href="{% url 'section_detail' quiz.section.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
+<a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'section_detail' quiz.section.pk %}{% endif %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
 
 <div class="page-header mb-3">
   <div>
@@ -16,13 +16,19 @@
     <h1>{{ quiz.title }}</h1>
   </div>
   <div class="page-actions">
-    {% if counts.uploaded %}
-    <a class="btn btn-light-k" href="{% url 'quiz_export_sorted_zip' quiz.pk %}"><i class="bi bi-folder-symlink"></i>{% trans "Unduh Folder ZIP" %}</a>
+    {% if not is_tutorial_demo %}
+      {% if counts.uploaded %}
+      <a class="btn btn-light-k" href="{% url 'quiz_export_sorted_zip' quiz.pk %}"><i class="bi bi-folder-symlink"></i>{% trans "Unduh Folder ZIP" %}</a>
+      {% endif %}
+      <a class="btn btn-soft" href="{% url 'quiz_stats' quiz.pk %}"><i class="bi bi-bar-chart"></i>{% trans "Statistik & CSV" %}</a>
+      <form method="post" action="{% url 'publish_all' quiz.pk %}" class="d-inline" data-loading>{% csrf_token %}
+        <button class="btn btn-success" data-loading-text="{% trans 'Mempublikasikan…' %}"><i class="bi bi-broadcast"></i><span class="btn-label">{% trans "Publikasikan Semua" %}</span></button>
+      </form>
+    {% else %}
+      <span class="btn btn-light-k disabled"><i class="bi bi-folder-symlink"></i>{% trans "Unduh Folder ZIP" %}</span>
+      <span class="btn btn-soft disabled"><i class="bi bi-bar-chart"></i>{% trans "Statistik & CSV" %}</span>
+      <span class="btn btn-success disabled"><i class="bi bi-broadcast"></i>{% trans "Publikasikan Semua" %}</span>
     {% endif %}
-    <a class="btn btn-soft" href="{% url 'quiz_stats' quiz.pk %}"><i class="bi bi-bar-chart"></i>{% trans "Statistik & CSV" %}</a>
-    <form method="post" action="{% url 'publish_all' quiz.pk %}" class="d-inline" data-loading>{% csrf_token %}
-      <button class="btn btn-success" data-loading-text="{% trans 'Mempublikasikan…' %}"><i class="bi bi-broadcast"></i><span class="btn-label">{% trans "Publikasikan Semua" %}</span></button>
-    </form>
   </div>
 </div>
 
@@ -51,7 +57,7 @@
   </div>
 </div>
 
-<div class="card-k mb-3">
+<div class="card-k mb-3" data-tour="single-upload-card">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
       <h2 class="h6 mb-0"><i class="bi bi-upload me-2 text-primary"></i>{% trans "Impor Pindai Lembar Kuis Satuan" %}</h2>
@@ -75,15 +81,17 @@
   </form>
 </div>
 
-<div class="card-k mb-4">
+<div class="card-k mb-4" data-tour="batch-upload-card">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
       <h2 class="h6 mb-0"><i class="bi bi-folder-plus me-2 text-primary"></i>{% trans "Impor Folder Pindai Massal" %}</h2>
       <div class="small text-muted">{% trans "Unggah banyak PDF/foto hasil pindai ber-QR sekaligus. File otomatis diganti namanya menjadi" %} <code class="mono">StudentName_NPM_CodeOfTeachingAssistant.pdf</code> {% trans "dan disortir ke folder tugas masing-masing mahasiswa." %}</div>
     </div>
+    {% if not is_tutorial_demo %}
     <a href="{% url 'quiz_scan_import' quiz.pk %}" class="btn btn-light-k btn-sm"><i class="bi bi-box-arrow-up-right"></i>{% trans "Halaman Penuh" %}</a>
+    {% endif %}
   </div>
-  <form method="post" action="{% url 'quiz_scan_import' quiz.pk %}" enctype="multipart/form-data" data-loading>{% csrf_token %}
+  <form method="post" action="{% if is_tutorial_demo %}{{ request.path }}{% else %}{% url 'quiz_scan_import' quiz.pk %}{% endif %}" enctype="multipart/form-data" data-loading>{% csrf_token %}
     <div class="row g-3 align-items-center">
       <div class="col-md-7">
         <div class="drop-zone py-3">
@@ -107,7 +115,7 @@
   </form>
 </div>
 
-<div class="card">
+<div class="card" data-tour="quiz-student-table">
   <form method="get" class="filter-bar">
     <div class="search input-icon">
       <i class="bi bi-search"></i>
@@ -142,10 +150,12 @@
           <td data-label="NPM" class="mono small">{{ s.npm_nip|default:"–" }}</td>
           <td data-label="{% trans 'Dokumen' %}">
             {% if d %}
+              {% if not is_tutorial_demo %}
               <div class="d-flex flex-wrap align-items-center gap-1">
                 <a href="{% url 'document_file' d.pk %}" target="_blank" class="btn btn-light-k btn-sm"><i class="bi bi-file-earmark"></i>{% trans "Lihat Asli" %}</a>
                 <a href="{% url 'document_file' d.pk %}?download=1" class="btn btn-light-k btn-sm" title="{% trans 'Unduh' %} {{ d.formatted_filename }}"><i class="bi bi-download"></i></a>
               </div>
+              {% endif %}
               <div class="mono text-muted mt-1" style="font-size: 0.72rem;" title="{{ d.folder_path }}">{{ d.formatted_filename }}</div>
             {% else %}
               <span class="text-muted small">–</span>
@@ -161,12 +171,17 @@
           <td data-label="{% trans 'Status' %}">{{ d|doc_badge }}</td>
           <td data-label="" class="actions">
             {% if d %}
+              {% if not is_tutorial_demo %}
               <a class="btn btn-primary btn-sm" href="{% url 'workspace_edit' d.pk %}"><i class="bi bi-pen"></i>{% trans "Koreksi" %}</a>
               <a class="btn btn-soft btn-sm" href="{% url 'grade_document' d.pk %}"><i class="bi bi-pencil-square"></i>{% trans "Nilai" %}</a>
               {% if not d.is_published and d.score is not None %}
                 <form method="post" action="{% url 'publish_document' d.pk %}" class="d-inline">{% csrf_token %}
                   <button class="btn btn-success btn-sm">{% trans "Publikasikan" %}</button>
                 </form>
+              {% endif %}
+              {% else %}
+              <span class="btn btn-primary btn-sm disabled"><i class="bi bi-pen"></i>{% trans "Koreksi" %}</span>
+              <span class="btn btn-soft btn-sm disabled"><i class="bi bi-pencil-square"></i>{% trans "Nilai" %}</span>
               {% endif %}
             {% endif %}
           </td>

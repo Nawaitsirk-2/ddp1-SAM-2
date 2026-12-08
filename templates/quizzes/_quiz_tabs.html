@@ -1,11 +1,11 @@
 {% load i18n %}
 <nav class="quiz-phase-tabs" aria-label="{% trans 'Tahap pengelolaan kuis' %}">
-  <a href="{% url 'quiz_prepare' quiz.pk %}" class="quiz-phase-tab{% if active_tab == 'prepare' %} active{% endif %}">
+  <a href="{% if is_tutorial_demo %}{% url 'tutorial_demo_quiz_prepare' %}{% else %}{% url 'quiz_prepare' quiz.pk %}{% endif %}" class="quiz-phase-tab{% if active_tab == 'prepare' %} active{% endif %}">
     <i class="bi bi-grid-3x3-gap"></i>
     <span>{% trans "Persiapan Kuis" %}</span>
     <span class="tab-sub">· {% trans "Denah, QR & Rubrik" %}</span>
   </a>
-  <a href="{% url 'quiz_detail' quiz.pk %}" class="quiz-phase-tab{% if active_tab == 'grading' %} active{% endif %}">
+  <a href="{% if is_tutorial_demo %}{% url 'tutorial_demo_quiz_detail' %}{% else %}{% url 'quiz_detail' quiz.pk %}{% endif %}" class="quiz-phase-tab{% if active_tab == 'grading' %} active{% endif %}">
     <i class="bi bi-clipboard2-check"></i>
     <span>{% trans "Koreksi & Penilaian" %}</span>
     <span class="tab-sub">· {% trans "Impor, Nilai & Publikasi" %}</span>

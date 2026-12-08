@@ -30,8 +30,8 @@
         </dl>
       </div>
       <div class="course-foot">
-        <a href="{% url 'section_detail' r.section.pk %}" class="btn btn-primary btn-sm flex-grow-1">{% trans "Kelola Kelas" %}</a>
-        <a href="{% url 'quiz_create' r.section.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-plus-lg"></i>{% trans "Kuis" %}</a>
+        <a href="{% if r.tutorial_section_url %}{{ r.tutorial_section_url }}{% else %}{% url 'section_detail' r.section.pk %}{% endif %}" class="btn btn-primary btn-sm flex-grow-1" {% if forloop.first %}data-tour="manage-class-btn"{% endif %}>{% trans "Kelola Kelas" %}</a>
+        <a href="{% if r.tutorial_create_url %}{{ r.tutorial_create_url }}{% else %}{% url 'quiz_create' r.section.pk %}{% endif %}" class="btn btn-soft btn-sm"><i class="bi bi-plus-lg"></i>{% trans "Kuis" %}</a>
       </div>
     </div>
   </div>

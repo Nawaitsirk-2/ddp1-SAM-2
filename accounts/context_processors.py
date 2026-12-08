@@ -11,10 +11,13 @@ def navigation(request):
     is_ta = allow_asdos(request)
     is_student = allow_student(request)
     pending = 0
+    tutorial_urls = None
     if is_ta:
         from academics.access import filter_appeals_for_ta
         from appeals.models import Appeal
+        from quizzes.tutorial import build_tutorial_urls
         pending = filter_appeals_for_ta(user, Appeal.objects.filter(status=Appeal.Status.PENDING)).count()
+        tutorial_urls = build_tutorial_urls(user)
     roles = [label for flag, label in ((is_ta, _('Asisten Dosen')), (is_student, _('Mahasiswa'))) if flag]
     if user.is_staff:
         roles.insert(0, _('Administrator'))
@@ -26,4 +29,5 @@ def navigation(request):
         'nav_role_label': ' · '.join(roles) or _('Pengguna'),
         'nav_active': match.url_name if match else '',
         'nav_initials': ''.join(w[0] for w in user.display_name.split()[:2]).upper() or '?',
+        'tutorial_urls': tutorial_urls,
     }

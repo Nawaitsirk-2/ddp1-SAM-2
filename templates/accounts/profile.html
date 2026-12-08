@@ -17,6 +17,9 @@
   </div>
   {% if is_asdos_portal %}
   <div class="page-actions">
+    <button type="button" id="btnStartTaTutorial" class="btn btn-primary">
+      <i class="bi bi-compass"></i>{% trans "Tutorial Asisten Dosen" %}
+    </button>
     <a href="{% url 'ta_code_settings' %}?next={{ request.path|urlencode }}" class="btn btn-soft">
       <i class="bi bi-person-vcard"></i>{% trans "Ubah Kode Asdos" %}
     </a>

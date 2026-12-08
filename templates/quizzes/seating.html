@@ -4,11 +4,11 @@
 {% block page_name %}{% trans "Persiapan Kuis" %}{% endblock %}
 {% block breadcrumb %}
   <a href="{% url 'ta_classes' %}">{% trans "Kelas yang Diampu" %}</a><span class="sep">/</span>
-  <a href="{% url 'section_detail' quiz.section.pk %}">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</a><span class="sep">/</span>
+  <a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'section_detail' quiz.section.pk %}{% endif %}">{{ quiz.section.course.code }} · {% trans "Kelas" %} {{ quiz.section.name }}</a><span class="sep">/</span>
   <span class="current">{{ quiz.title }} · {% trans "Persiapan Kuis" %}</span>
 {% endblock %}
 {% block content %}
-<a href="{% url 'section_detail' quiz.section.pk %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
+<a href="{% if is_tutorial_demo %}{{ tutorial_back_url }}{% else %}{% url 'section_detail' quiz.section.pk %}{% endif %}" class="back-link"><i class="bi bi-arrow-left"></i>{% trans "Kembali ke daftar kuis" %}</a>
 
 <div class="page-header mb-4">
   <div>
@@ -20,7 +20,7 @@
 
 <div class="row g-3">
   <div class="col-lg-6">
-    <div class="card-k h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #bfdbfe; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);">
+    <div class="card-k h-100 d-flex flex-column justify-content-between" data-tour="qr-generator-card" style="border: 1.5px solid #bfdbfe; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);">
       <div class="d-flex align-items-start gap-3 mb-3">
         <div class="stat-icon blue" style="width:52px;height:52px;font-size:1.5rem;flex-shrink:0;">
           <i class="bi bi-qr-code-scan"></i>
@@ -33,7 +33,7 @@
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
         <span class="tag"><i class="bi bi-people me-1"></i>{{ student_count }} {% trans "mahasiswa bimbingan" %}</span>
-        <a href="{% url 'quiz_question_paper_qr' quiz.pk %}" class="btn btn-primary">
+        <a href="{% if is_tutorial_demo %}{{ tutorial_qr_url }}{% else %}{% url 'quiz_question_paper_qr' quiz.pk %}{% endif %}" class="btn btn-primary">
           <i class="bi bi-qr-code-scan"></i>{% trans "Buka Generator Kertas Kuis Ber-QR" %}
         </a>
       </div>
@@ -54,7 +54,7 @@
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
         <span class="tag">{{ rubric_count }} {% trans "komponen" %}</span>
-        <a href="{% url 'quiz_rubric' quiz.pk %}" class="btn btn-soft">
+        <a href="{% if is_tutorial_demo %}#{% else %}{% url 'quiz_rubric' quiz.pk %}{% endif %}" class="btn btn-soft">
           <i class="bi bi-list-check"></i>{% trans "Kelola Rubrik" %}
         </a>
       </div>
@@ -64,7 +64,7 @@
 
 <hr class="my-4" style="border-top: 2px solid #cbd5e1; opacity: 1;">
 
-<div class="card-k mb-4">
+<div class="card-k mb-4" data-tour="seating-settings">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h2 class="h6 mb-0"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>{% trans "Pengaturan Generator Denah" %} ({{ student_count }} {% trans "mahasiswa bimbingan" %})</h2>
     <a href="{% url 'user_profile' %}" class="btn btn-light-k btn-sm">
@@ -115,7 +115,7 @@
   </form>
 </div>
 
-<div class="card-k mb-4" style="padding: 0.85rem 1.15rem; border: 2px solid #16a34a; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%);">
+<div class="card-k mb-4" data-tour="seating-output" style="padding: 0.85rem 1.15rem; border: 2px solid #16a34a; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%);">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div class="d-flex align-items-center gap-3">
       <div class="stat-icon green" style="width:38px;height:38px;font-size:1.15rem;flex-shrink:0;">
@@ -147,7 +147,7 @@
         {% endif %}
       </div>
     </div>
-    {% if has_assignments %}
+    {% if has_assignments and not is_tutorial_demo %}
     <div class="d-flex flex-wrap gap-2 flex-shrink-0">
       <a href="{% url 'quiz_seating_xlsx' quiz.pk %}" class="btn btn-success btn-sm">
         <i class="bi bi-file-earmark-excel me-1"></i>{% trans "Unduh Excel Denah (.xlsx)" %}
@@ -155,6 +155,11 @@
       <a href="{% url 'quiz_seating_pdf' quiz.pk %}" class="btn btn-light-k btn-sm">
         <i class="bi bi-file-earmark-pdf me-1"></i>{% trans "PDF" %}
       </a>
+    </div>
+    {% elif has_assignments %}
+    <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+      <span class="btn btn-success btn-sm disabled"><i class="bi bi-file-earmark-excel me-1"></i>{% trans "Unduh Excel Denah (.xlsx)" %}</span>
+      <span class="btn btn-light-k btn-sm disabled"><i class="bi bi-file-earmark-pdf me-1"></i>{% trans "PDF" %}</span>
     </div>
     {% endif %}
   </div>

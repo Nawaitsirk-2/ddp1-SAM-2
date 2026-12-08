@@ -2005,3 +2005,21 @@ msgstr "Manage Rubric"
 
 msgid "Siapkan kertas kuis ber-QR, atur rubrik penilaian, dan buat denah tempat duduk ujian sebelum kuis dimulai."
 msgstr "Generate QR quiz papers, configure the grading rubric, and arrange exam seating plans before the quiz begins."
+
+msgid "Tutorial Asisten Dosen"
+msgstr "Teaching Assistant Tutorial"
+
+msgid "Mode tutorial: formulir ini menggunakan data contoh sehingga tidak membuat kuis sungguhan."
+msgstr "Tutorial mode: this form uses sample data so it does not create a real quiz."
+
+msgid "Mode tutorial: tombol Generate hanya simulasi pada data contoh."
+msgstr "Tutorial mode: the Generate button only simulates on sample data."
+
+msgid "Mode tutorial: pratinjau generator QR tidak mengunduh file sungguhan."
+msgstr "Tutorial mode: the QR generator preview does not download real files."
+
+msgid "Mode tutorial: unggahan contoh tidak menyimpan file ke server."
+msgstr "Tutorial mode: sample uploads do not save files to the server."
+
+msgid "Mode tutorial: keputusan banding contoh tidak disimpan ke database."
+msgstr "Tutorial mode: sample appeal decisions are not saved to the database."

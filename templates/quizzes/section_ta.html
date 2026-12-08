@@ -15,13 +15,13 @@
     <p class="subtitle">{{ students|length }} {% trans "mahasiswa terdaftar" %} · {{ quizzes|length }} {% trans "kuis dibuat" %}</p>
   </div>
   <div class="page-actions">
-    <a class="btn btn-primary" href="{% url 'quiz_create' section.pk %}"><i class="bi bi-plus-lg"></i>{% trans "Buat Kuis Baru" %}</a>
+    <a class="btn btn-primary" data-tour="create-quiz-btn" href="{% if is_tutorial_demo %}{{ tutorial_create_url }}{% else %}{% url 'quiz_create' section.pk %}{% endif %}"><i class="bi bi-plus-lg"></i>{% trans "Buat Kuis Baru" %}</a>
   </div>
 </div>
 
 <div class="row g-3">
   <div class="col-lg-8">
-    <div class="card mb-3">
+    <div class="card mb-3" data-tour="section-quiz-table">
       <div class="card-head">
         <h3><i class="bi bi-clipboard2-check me-2 text-primary"></i>{% trans "Daftar Kuis" %}</h3>
         <span class="hint">{% trans "Klik kuis untuk unggah lembar & koreksi" %}</span>
@@ -32,7 +32,7 @@
           <tbody>
             {% for q in quizzes %}
             <tr>
-              <td data-label="{% trans 'Judul' %}" class="fw-600"><a href="{% url 'quiz_detail' q.pk %}">{{ q.title }}</a></td>
+              <td data-label="{% trans 'Judul' %}" class="fw-600"><a href="{% if is_tutorial_demo %}{{ tutorial_detail_url }}{% else %}{% url 'quiz_detail' q.pk %}{% endif %}">{{ q.title }}</a></td>
               <td data-label="{% trans 'Maks.' %}">{{ q.max_score|score }}</td>
               <td data-label="{% trans 'Progres' %}" class="small">
                 <span class="tag">{{ q.doc_count }} {% trans "diunggah" %}</span>
@@ -41,9 +41,11 @@
               </td>
               <td data-label="{% trans 'Dibuat' %}" class="small text-muted">{{ q.created_at|date:"j M Y" }}</td>
               <td data-label="" class="actions">
-                <a href="{% url 'quiz_prepare' q.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Persiapan Kuis (Denah & QR)' %}"><i class="bi bi-grid-3x3-gap"></i>{% trans "Persiapan" %}</a>
+                <a href="{% if is_tutorial_demo %}{{ tutorial_prepare_url }}{% else %}{% url 'quiz_prepare' q.pk %}{% endif %}" class="btn btn-light-k btn-sm" {% if forloop.first %}data-tour="quiz-prepare-btn"{% endif %} title="{% trans 'Persiapan Kuis (Denah & QR)' %}"><i class="bi bi-grid-3x3-gap"></i>{% trans "Persiapan" %}</a>
+                {% if not is_tutorial_demo %}
                 <a href="{% url 'quiz_stats' q.pk %}" class="btn btn-light-k btn-sm" title="{% trans 'Statistik' %}"><i class="bi bi-bar-chart"></i></a>
-                <a href="{% url 'quiz_detail' q.pk %}" class="btn btn-primary btn-sm">{% trans "Koreksi" %}</a>
+                {% endif %}
+                <a href="{% if is_tutorial_demo %}{{ tutorial_detail_url }}{% else %}{% url 'quiz_detail' q.pk %}{% endif %}" class="btn btn-primary btn-sm" {% if forloop.first %}data-tour="quiz-grade-btn"{% endif %}>{% trans "Koreksi" %}</a>
               </td>
             </tr>
             {% empty %}
@@ -55,7 +57,7 @@
     </div>
   </div>
 
-  <div class="col-lg-4 d-flex flex-column gap-3">
+  <div class="col-lg-4 d-flex flex-column gap-3" data-tour="section-roster">
     <div class="card">
       <div class="card-head"><h3>{% trans "Asisten Dosen Pengampu" %}</h3></div>
       <ul class="list-k">

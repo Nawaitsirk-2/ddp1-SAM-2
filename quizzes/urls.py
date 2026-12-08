@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import annotation, stats, views
+from . import annotation, stats, tutorial, views
 
 urlpatterns = [
     path('kelas-saya/', views.my_classes, name='my_classes'),
@@ -11,6 +11,13 @@ urlpatterns = [
     path('asdos/kelola/', views.ta_quizzes, name='ta_quizzes'),
     path('asdos/arsip/', views.ta_archive, name='ta_archive'),
     path('asdos/statistik/', stats.ta_stats_overview, name='ta_stats_overview'),
+
+    path('asdos/tutorial/kelas/', tutorial.tutorial_demo_section, name='tutorial_demo_section'),
+    path('asdos/tutorial/kelas/buat-kuis/', tutorial.tutorial_demo_quiz_create, name='tutorial_demo_quiz_create'),
+    path('asdos/tutorial/kuis/persiapan/', tutorial.tutorial_demo_quiz_prepare, name='tutorial_demo_quiz_prepare'),
+    path('asdos/tutorial/kuis/soal-qr/', tutorial.tutorial_demo_quiz_qr, name='tutorial_demo_quiz_qr'),
+    path('asdos/tutorial/kuis/koreksi/', tutorial.tutorial_demo_quiz_detail, name='tutorial_demo_quiz_detail'),
+    path('asdos/tutorial/banding/tinjau/', tutorial.tutorial_demo_appeal_review, name='tutorial_demo_appeal_review'),
 
     path('kelas/<int:section_id>/', views.section_detail, name='section_detail'),
     path('kelas/<int:section_id>/buat/', views.quiz_create, name='quiz_create'),

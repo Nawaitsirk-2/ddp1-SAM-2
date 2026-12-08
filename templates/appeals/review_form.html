@@ -15,13 +15,18 @@
     <p class="subtitle">{{ doc.quiz.title }} · {% trans "Diajukan" %} {{ appeal.created_at|date:"j M Y H:i" }}</p>
   </div>
   <div class="page-actions">
+    {% if not is_tutorial_demo %}
     <a href="{% url 'workspace_edit' doc.pk %}" class="btn btn-soft"><i class="bi bi-pen"></i>{% trans "Buka Ruang Koreksi" %}</a>
     <a href="{% url 'document_file' doc.pk %}" target="_blank" class="btn btn-light-k"><i class="bi bi-file-earmark-pdf"></i>{% trans "Dokumen Asli" %}</a>
+    {% else %}
+    <span class="btn btn-soft disabled"><i class="bi bi-pen"></i>{% trans "Buka Ruang Koreksi" %}</span>
+    <span class="btn btn-light-k disabled"><i class="bi bi-file-earmark-pdf"></i>{% trans "Dokumen Asli" %}</span>
+    {% endif %}
   </div>
 </div>
 
-<div class="row g-3">
-  <div class="col-lg-6">
+<div class="row g-3" data-tour="appeal-review-panel">
+  <div class="col-lg-6" data-tour="appeal-info-panel">
     <div class="card-k mb-3">
       <h2 class="h6 mb-3">{% trans "Informasi Mahasiswa & Nilai" %}</h2>
       <dl class="dl-k mb-3">
@@ -43,7 +48,7 @@
             {{ r|revision_badge }}
             <span class="text-muted">{{ r.created_at|date:"j M Y H:i" }}</span>
           </div>
-          <div class="t-score">{{ r.old_score|score }} &rarr; {{ r.new_score|score }}</div>
+          <div class="t-score">{% if r.old_score is not None %}{{ r.old_score|score }} &rarr; {% endif %}{{ r.new_score|score }}</div>
           <div class="t-reason">{{ r.reason }}</div>
         </li>
         {% endfor %}
@@ -52,7 +57,7 @@
     {% endif %}
   </div>
 
-  <div class="col-lg-6">
+  <div class="col-lg-6" data-tour="appeal-decision-panel">
     <div class="card-k">
       <h2 class="h6 mb-3">{% trans "Keputusan Asisten Dosen" %}</h2>
       <form method="post" data-loading>{% csrf_token %}

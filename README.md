@@ -1,5 +1,4 @@
 # Digital Quiz Management System — Kuis Digital (`ddp1-SAM-2`)
-
 Aplikasi Django berbahasa Indonesia untuk membantu asisten dosen (asdos) dan mahasiswa mengelola, mengoreksi, memublikasikan, serta meninjau banding hasil kuis secara digital.
 
 ## Menjalankan
@@ -14,19 +13,15 @@ python manage.py backup_data      # membuat arsip cadangan ZIP di folder backups
 ```
 Variabel environment opsional: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`1`/`0`), `DJANGO_ALLOWED_HOSTS` (dipisah koma), `DJANGO_BACKUP_KEEP` (jumlah arsip cadangan yang disimpan, default `10`).
 
-## Status Fitur
-| Fitur | Status |
-|---|---|
-| Login lokal, beranda per peran (mahasiswa, asdos, peran ganda), akses per kelas | Selesai |
-| Kelas, mata kuliah, enrollment, penugasan asdos | Selesai |
-| Buat kuis, unggah foto/PDF satuan, beri nilai, publikasi | Selesai |
-| Ruang koreksi digital: pena, stabilo, centang/silang, teks, penghapus, geser, urungkan/ulangi, zoom, lompat halaman | Selesai |
-| Unduh PDF hasil koreksi (dokumen asli tidak pernah ditimpa) | Selesai |
-| Banding dan revisi nilai (membedakan *Revisi melalui banding* & *Koreksi oleh asdos*) | Selesai |
-| Statistik kelas, grafik distribusi nilai, ekspor CSV, statistik pribadi, kalkulator nilai | Selesai |
-| QR Code lembar jawaban per mahasiswa, pengenalan QR, unggah banyak PDF & pemisahan otomatis (impor scan ADF) | Selesai |
-| Rubrik penilaian per kuis (penjumlahan otomatis ke nilai) | Selesai |
-| Pencarian & filter pada kuis, arsip dokumen, banding, pengguna, dan riwayat aktivitas | Selesai |
-| Manajemen pengguna, riwayat aktivitas, pengaturan & cadangan data otomatis (`backup_data` + UI admin) | Selesai |
-| Deteksi kemiripan tugas berbasis teks, anotasi mode offline | Rencana |
-| SSO UI / SCELE / SLCM / SIASISTEN | Belum, menunggu akses integrasi |
+## Dependensi Python (requirements.txt)
+Django==6.1.3 — Framework web utama
+asgiref==3.13.0 — Antarmuka ASGI untuk Django
+sqlparse==0.6.1 — Parser SQL (dependensi Django)
+tzdata==2026.6 — Data zona waktu (Asia/Jakarta)
+PyMuPDF==2.2 — Pemrosesan PDF/gambar (render halaman, penggabungan, penanaman QR, dan flattening anotasi)
+numpy — Digunakan oleh modul QR encoder/decoder internal (quizzes/qr.py); umumnya terpasang bersama PyMuPDF atau dapat diinstal terpisah jika belum tersedia
+
+## Prasyarat Sistem & Frontend
+Python 3 (disarankan Python 3.10+ / 3.13) dan pip
+SQLite (bawaan Python/Django, digunakan sebagai database default db.sqlite3)
+Koneksi internet saat menjalankan UI di browser untuk memuat CDN Bootstrap 5.3.3, Bootstrap Icons 1.11.3, dan font Plus Jakarta Sans

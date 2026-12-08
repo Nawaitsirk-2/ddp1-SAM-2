@@ -103,7 +103,7 @@
             {{ r|revision_badge }}
             <span class="text-muted">{{ r.created_at|date:"j M Y H:i" }}</span>
           </div>
-          <div class="t-score">{{ r.old_score|score }} &rarr; {{ r.new_score|score }}</div>
+          <div class="t-score">{% if r.old_score is not None %}{{ r.old_score|score }} &rarr; {% endif %}{{ r.new_score|score }}</div>
           <div class="t-reason">{{ r.reason }}{% if r.revised_by %} · {% trans "oleh" %} {{ r.revised_by.display_name }}{% endif %}</div>
         </li>
         {% endfor %}
