@@ -15,8 +15,8 @@ msgstr "Main navigation"
 msgid "Portal Koreksi Akademik"
 msgstr "Academic Grading Portal"
 
-msgid "Kuis Digital · Sistem Manajemen & Koreksi Kuis Akademik"
-msgstr "Kuis Digital · Digital Quiz Management & Grading System"
+msgid "SI-Quiz Digital · Sistem Manajemen & Koreksi Kuis Akademik"
+msgstr "SI-Quiz Digital · Digital Quiz Management & Grading System"
 
 msgid "Umum"
 msgstr "General"
