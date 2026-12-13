@@ -136,3 +136,11 @@ Pengembangan proyek dilakukan secara bertahap oleh tim dengan riwayat commit yan
 - **Nawaitsirk-2 / Bagus (`yohanes.bagus@ui.ac.id`)** — Inisialisasi repository, fitur tutorial asisten dosen, serta kelengkapan dokumentasi `README.md`.
 - **Emilio Gwayne Harrison Lukman (`emilio.gwayne@ui.ac.id`)** — Inisialisasi proyek & aplikasi Django, redesain UI biru-merah, portal login terpisah, fitur QR/ADF/rubrik/backup, dukungan dwibahasa, serta pembaruan branding **SI-Quiz Digital**.
 - **ReginregerU1 (`maria.regina61@ui.ac.id`)** — Tampilan kode asdos, fitur *seating arrangement* & nomor absen, pembaruan UI *manage quizzes*, serta perapihan fitur generator QR soal.
+
+## Dokumentasi penggunaan AI 
+
+Semua penggunaan AI dalam pengembangan proyek dilampirkan berikut dalam bentuk chatlog dan dokumen PDF (Google Drive): 
+**Chatlog** 
+- Claude:  https://claude.ai/share/5ed8e282-67d3-461d-a92a-a70d26754de8
+- ChatGPT: https://chatgpt.com/share/6b1e06f0-687c-83ec-8f1b-b9c5de7673b4
+- Antigravity  : 
