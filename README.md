@@ -140,7 +140,6 @@ Pengembangan proyek dilakukan secara bertahap oleh tim dengan riwayat commit yan
 ## Dokumentasi penggunaan AI 
 
 Semua penggunaan AI dalam pengembangan proyek dilampirkan berikut dalam bentuk chatlog dan dokumen PDF (Google Drive): 
-**Chatlog** 
-- Claude:  https://claude.ai/share/5ed8e282-67d3-461d-a92a-a70d26754de8
-- ChatGPT: https://chatgpt.com/share/6b1e06f0-687c-83ec-8f1b-b9c5de7673b4
-- Antigravity  : 
+- Claude       : https://claude.ai/share/5ed8e282-67d3-461d-a92a-a70d26754de8
+- ChatGPT      : https://chatgpt.com/share/6b1e06f0-687c-83ec-8f1b-b9c5de7673b4
+- Antigravity  : https://drive.google.com/drive/folders/1NRlkv9ceOVoiO2tZ-EvHP1l96c-Brd4h?
